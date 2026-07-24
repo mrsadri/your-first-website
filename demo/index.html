@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Seven Day Weather</title>
+  </head>
+  <body>
+    <main>
+      <h1>Seven Day Weather</h1>
+      <p>Type a city and see the temperatures for the week ahead.</p>
+
+      <div class="search">
+        <label for="city-input">City</label>
+        <input id="city-input" type="text" placeholder="Berlin">
+        <button id="search-button" type="button">Show forecast</button>
+      </div>
+
+      <p id="status"></p>
+
+      <div id="results">
+        <p class="empty">Type a city above to see the week ahead.</p>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
