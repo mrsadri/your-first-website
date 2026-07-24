@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/style.css">
+    <title>Chapter 5: Talking to an API — Build and Publish Your First Website</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <div class="layout">
+    <details class="sidebar" open>
+      <summary class="sidebar-summary">Chapters</summary>
+      <a class="site-title" href="index.html">Build and Publish Your First Website</a>
+      <nav aria-label="Chapters">
+        <ol class="chapter-list">
+        <li><a href="index.html">Introduction</a></li>
+        <li><a href="01-setting-up-your-computer.html"><span class="chapter-number">1.</span> Setting up your computer</a></li>
+        <li><a href="02-your-first-html-file.html"><span class="chapter-number">2.</span> Your first HTML file</a></li>
+        <li><a href="03-styling-with-css.html"><span class="chapter-number">3.</span> Styling with CSS</a></li>
+        <li><a href="04-adding-javascript.html"><span class="chapter-number">4.</span> Adding JavaScript</a></li>
+        <li><a href="05-talking-to-an-api.html" aria-current="page"><span class="chapter-number">5.</span> Talking to an API</a></li>
+        <li><a href="06-loading-and-error-states.html"><span class="chapter-number">6.</span> Loading and error states</a></li>
+        <li><a href="07-git-and-github.html"><span class="chapter-number">7.</span> Git and GitHub</a></li>
+        <li><a href="08-publishing-with-github-pages.html"><span class="chapter-number">8.</span> Publishing with GitHub Pages</a></li>
+        <li><a href="09-where-to-go-next.html"><span class="chapter-number">9.</span> Where to go next</a></li>
+        </ol>
+      </nav>
+    </details>
+      <main id="content">
+        <article>
+<h1>Chapter 5: Talking to an API</h1>
+<p>Your page reacts to you but it invents nothing and knows nothing. In this chapter it starts asking another computer for real weather data and showing it.</p>
+<p>This is the longest chapter, and the most important. Take it slowly.</p>
+<h2>What an API is</h2>
+<p>You already know how to ask another computer for something, because you do it every time you type an address into your browser. You send a request, a server somewhere sends a page back, and your browser draws it.</p>
+<p>An <strong>API</strong> works the same way, with one difference: the response is not a page meant for human eyes. It is raw data meant for a program.</p>
+<p>API stands for Application Programming Interface. Ignore the words again. What it means in practice is: <strong>a web address you can send a request to, which answers with data instead of a page.</strong></p>
+<p>A useful comparison. A restaurant&#39;s website is designed for you: pictures, prices, a nice layout. If you were writing a program that compared prices across a hundred restaurants, that layout would be an obstacle. What you want is the raw list of dishes and prices in a plain, predictable form. That is what an API gives you.</p>
+<h3>Requests and responses</h3>
+<p>Every exchange has two parts.</p>
+<p>A <strong>request</strong> is what you send: an address, plus any details of what you want. In the kind of request you are about to make, those details go into the address itself, after a question mark:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang" aria-hidden="true"></span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code>https://api.open-meteo.com/v1/forecast?latitude=52.52&amp;longitude=13.41</code></pre>
+</div>
+<p>Everything after the <code>?</code> is a list of <strong>parameters</strong>, each written as <code>name=value</code>, joined by <code>&amp;</code> signs. Here you are saying: give me a forecast, for latitude 52.52, longitude 13.41. That address is a complete request. You can paste it into your browser&#39;s address bar right now and see the answer.</p>
+<p>A <strong>response</strong> is what comes back: the data, plus a <strong>status code</strong>, a three digit number saying how it went. The ones worth knowing:</p>
+<ul>
+<li><strong>200</strong> means fine, here is your data.</li>
+<li><strong>404</strong> means there is nothing at that address.</li>
+<li><strong>400</strong> means your request was malformed, usually a missing or misspelled parameter.</li>
+<li><strong>429</strong> means you are asking too often and should slow down.</li>
+<li><strong>500</strong> and anything else beginning with 5 means the other computer broke. Not your fault, but still your problem to handle.</li>
+</ul>
+<p>The pattern is simple: 2 is success, 4 is your mistake, 5 is their mistake.</p>
+<h3>JSON</h3>
+<p>The data comes back as <strong>JSON</strong>, which stands for JavaScript Object Notation. It is a plain text format for structured data, and it is readable by humans without any training:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">json</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-json">{
+  "latitude": 52.52,
+  "longitude": 13.41,
+  "daily": {
+    "time": ["2026-07-24", "2026-07-25", "2026-07-26"],
+    "temperature_2m_max": [24.8, 26.1, 22.4]
+  }
+}</code></pre>
+</div>
+<p>Three shapes appear here and there are no others:</p>
+<ul>
+<li><strong>Objects</strong>, in curly braces, are collections of labelled values. You reach into one by name: <code>data.latitude</code> gives <code>52.52</code>.</li>
+<li><strong>Arrays</strong>, in square brackets, are ordered lists. You reach into one by position, counting from zero: <code>data.daily.time[0]</code> gives <code>&quot;2026-07-24&quot;</code>.</li>
+<li><strong>Values</strong>, which are text in double quotes, numbers, <code>true</code>, <code>false</code>, or <code>null</code> meaning deliberately empty.</li>
+</ul>
+<p>Notice the structure of that <code>daily</code> object, because it is how this particular weather service answers and it catches people out. It does not give you a list of days, each with its own temperature. It gives you <strong>parallel arrays</strong>: one list of dates, and a separate list of temperatures, matched up by position. The temperature for <code>time[3]</code> is <code>temperature_2m_max[3]</code>. When you display them, you will walk through the positions and read from both lists at once.</p>
+<h2>Choosing the API</h2>
+<p>For a beginner project, the choice of weather service matters more than it looks, so here is the reasoning rather than just the answer.</p>
+<p>This tutorial uses <strong>Open-Meteo</strong>, at <code>open-meteo.com</code>, for four reasons:</p>
+<p><strong>It needs no key.</strong> Most weather services require you to sign up, receive a secret string called an API key, and include it in every request. That creates two problems for a project like yours. First, it is a wall between you and your first working request. Second, and worse, a key included in a JavaScript file is visible to anyone who opens your published site, so publishing this project in Chapter 8 would mean handing your key to the world. Teaching that as a first project would be teaching a bad habit. Open-Meteo has no key at all, so the problem does not arise.</p>
+<p><strong>It allows requests from a browser.</strong> By default, a web page is forbidden from reading data from a different website, a security rule called CORS. A server has to explicitly allow it. Many APIs do not, and their data can only be fetched by another server, not by your page. Open-Meteo allows it, so your page can call it directly.</p>
+<p><strong>It provides city lookup as well as weather.</strong> Your visitor types &quot;Berlin&quot;, but a weather service wants coordinates. Open-Meteo has a companion service that converts a place name into latitude and longitude. Turning a name into coordinates is called <strong>geocoding</strong>, and having both halves from the same provider keeps this project simple.</p>
+<p><strong>It is free for this scale and stable.</strong> It is a long running service, funded by national weather agency data, free for non commercial use, with no card and no account.</p>
+<p>The two addresses you will use:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang" aria-hidden="true"></span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code>https://geocoding-api.open-meteo.com/v1/search
+https://api.open-meteo.com/v1/forecast</code></pre>
+</div>
+<h3>Look at the data before you write any code</h3>
+<p>Do this now. It is a habit that will serve you for the rest of your working life: before writing code against an API, look at what it actually returns.</p>
+<p>Paste this into your browser&#39;s address bar:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang" aria-hidden="true"></span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code>https://geocoding-api.open-meteo.com/v1/search?name=Berlin&amp;count=1&amp;language=en&amp;format=json</code></pre>
+</div>
+<p>You get back an object with a <code>results</code> array. Inside the first entry are <code>name</code>, <code>country</code>, <code>latitude</code> and <code>longitude</code>. Those coordinates are what you need next.</p>
+<p>Now paste this:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang" aria-hidden="true"></span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code>https://api.open-meteo.com/v1/forecast?latitude=52.52&amp;longitude=13.41&amp;daily=temperature_2m_max,temperature_2m_min&amp;forecast_days=7&amp;timezone=auto</code></pre>
+</div>
+<p>You get a <code>daily</code> object containing <code>time</code>, <code>temperature_2m_max</code> and <code>temperature_2m_min</code>, each an array of seven entries.</p>
+<p>The parameters, since you will be building this address in code:</p>
+<ul>
+<li><code>latitude</code> and <code>longitude</code>: where.</li>
+<li><code>daily=temperature_2m_max,temperature_2m_min</code>: which daily measurements you want. The <code>2m</code> means two metres above the ground, the standard height for measuring air temperature. Ask only for what you need, since every extra field makes the response larger and slower.</li>
+<li><code>forecast_days=7</code>: how many days.</li>
+<li><code>timezone=auto</code>: work out the local time zone from the coordinates, so that a &quot;day&quot; means a day in that city rather than in Greenwich.</li>
+</ul>
+<p>So your program has to do two requests in order: name to coordinates, then coordinates to forecast. That dependency, where the second request needs the first one&#39;s answer, is the reason the next section exists.</p>
+<h2>Asking, and waiting</h2>
+<p>A request over the internet takes time. Perhaps a tenth of a second, perhaps three seconds on a poor connection. In computing terms that is an eternity, and your page cannot simply stop and wait, because a frozen page cannot even redraw itself.</p>
+<p>So requests are <strong>asynchronous</strong>: your code starts the request, carries on, and deals with the answer when it arrives.</p>
+<p>JavaScript expresses this with two keywords.</p>
+<p><strong><code>await</code></strong> means &quot;pause here until this finishes, and then give me the result&quot;. It only pauses the function it is in. The rest of the page stays alive and responsive.</p>
+<p><strong><code>async</code></strong> marks a function as one that contains waiting. Any function using <code>await</code> must be declared <code>async</code>. Think of it as a label on the door saying this function may take a while.</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">js</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-js">async function getForecast() {
+  const response = await fetch(someUrl);
+  const data = await response.json();
+  return data;
+}</code></pre>
+</div>
+<p><strong><code>fetch(url)</code></strong> is the built in function that sends the request. It gives you back a response object once the server replies.</p>
+<p>Note that there are two <code>await</code>s. The first waits for the server to respond at all, with its status code and headers. The second waits for the body of the response to arrive and be converted from text into usable JavaScript values. <code>response.json()</code> is what does that conversion.</p>
+<p>The word for the not yet arrived value is a <strong>promise</strong>: an object representing a result that will exist later. <code>await</code> is how you unwrap one. You will meet promises properly when you go further with JavaScript, but for now the pattern above is all you need.</p>
+<h2>Writing it</h2>
+<p>Replace the entire contents of <code>script.js</code> with this:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">js</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-js">const cityInput = document.getElementById("city-input");
+const searchButton = document.getElementById("search-button");
+const results = document.getElementById("results");
+
+const GEOCODING_URL = "https://geocoding-api.open-meteo.com/v1/search";
+const FORECAST_URL = "https://api.open-meteo.com/v1/forecast";
+
+async function findCity(cityName) {
+  const url =
+    GEOCODING_URL +
+    "?name=" + encodeURIComponent(cityName) +
+    "&amp;count=1&amp;language=en&amp;format=json";
+
+  const response = await fetch(url);
+  const data = await response.json();
+
+  return data.results[0];
+}
+
+async function getForecast(latitude, longitude) {
+  const url =
+    FORECAST_URL +
+    "?latitude=" + latitude +
+    "&amp;longitude=" + longitude +
+    "&amp;daily=temperature_2m_max,temperature_2m_min" +
+    "&amp;forecast_days=7" +
+    "&amp;timezone=auto";
+
+  const response = await fetch(url);
+  const data = await response.json();
+
+  return data.daily;
+}
+
+function formatDay(dateText) {
+  const date = new Date(dateText + "T12:00:00");
+  return date.toLocaleDateString("en-US", {
+    weekday: "short",
+    day: "numeric",
+    month: "short"
+  });
+}
+
+function renderForecast(place, daily) {
+  let html = '&lt;p class="place"&gt;' + place.name + ", " + place.country + "&lt;/p&gt;";
+  html += '&lt;ul class="day-list"&gt;';
+
+  for (let i = 0; i &lt; daily.time.length; i++) {
+    html +=
+      '&lt;li class="day"&gt;' +
+      '&lt;p class="day-name"&gt;' + formatDay(daily.time[i]) + "&lt;/p&gt;" +
+      '&lt;p class="day-high"&gt;' + Math.round(daily.temperature_2m_max[i]) + "&amp;deg;&lt;/p&gt;" +
+      '&lt;p class="day-low"&gt;' + Math.round(daily.temperature_2m_min[i]) + "&amp;deg;&lt;/p&gt;" +
+      "&lt;/li&gt;";
+  }
+
+  html += "&lt;/ul&gt;";
+
+  results.innerHTML = html;
+  playFadeIn();
+}
+
+function playFadeIn() {
+  results.classList.remove("fade-in");
+  void results.offsetWidth;
+  results.classList.add("fade-in");
+}
+
+async function handleSearch() {
+  const cityName = cityInput.value.trim();
+  if (cityName === "") {
+    return;
+  }
+
+  const place = await findCity(cityName);
+  const daily = await getForecast(place.latitude, place.longitude);
+  renderForecast(place, daily);
+}
+
+searchButton.addEventListener("click", handleSearch);</code></pre>
+</div>
+<p>Add these rules to the end of <code>style.css</code>:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">css</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-css">.place {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+
+.day-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.day {
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+}
+
+.day-name {
+  margin: 0 0 8px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.day-high {
+  margin: 0;
+  font-size: 22px;
+}
+
+.day-low {
+  margin: 0;
+  color: #5b7280;
+  font-size: 14px;
+}</code></pre>
+</div>
+<p>Save both, reload, type Berlin, and press the button. Seven cards of real temperatures appear, fetched live from a server in another country.</p>
+<h2>What you just wrote</h2>
+<p><strong>The two <code>const</code> addresses at the top</strong>
+Base addresses stored once, in capital letters by convention to signal that they are fixed configuration rather than working values. If the address ever changes, you change it in one place.</p>
+<p><strong><code>encodeURIComponent(cityName)</code></strong>
+Web addresses cannot contain spaces or certain punctuation. This function converts anything unsafe into a code the server will understand, so that &quot;New York&quot; becomes <code>New%20York</code>. Without it, a two word city name breaks the request. Use it around any user typed text you put into an address, always.</p>
+<p><strong><code>data.results[0]</code></strong>
+Reach into the <code>results</code> array and take the first entry, since positions count from zero. You asked for <code>count=1</code>, so this is the best match.</p>
+<p><strong><code>for (let i = 0; i &lt; daily.time.length; i++)</code></strong>
+A <strong>loop</strong>, which repeats a block of code. Read the three parts in the parentheses as: start with <code>i</code> at 0; keep going while <code>i</code> is less than the number of days; add one to <code>i</code> each time round. Inside the loop, <code>i</code> is the position you are currently at, which is exactly how you read matching entries out of the parallel arrays.</p>
+<p><strong><code>daily.time.length</code></strong>
+The number of entries in an array. Using the real length rather than writing <code>7</code> means the code still works if you later ask for a different number of days.</p>
+<p><strong><code>Math.round(...)</code></strong>
+The service reports temperatures like <code>24.8</code>. Rounding gives <code>25</code>, which is what people want on a weather card. Precision that nobody needs is just noise.</p>
+<p><strong>Building <code>html</code> as text, then <code>results.innerHTML = html</code></strong>
+<code>innerHTML</code> replaces everything inside an element with HTML parsed from a piece of text. So you assemble the markup as a string in a loop and hand the whole thing over at once. This is why the CSS classes you are writing here, <code>day-list</code>, <code>day</code>, <code>day-name</code>, appear in a JavaScript file: the JavaScript is generating HTML.</p>
+<p><code>let html</code> uses <code>let</code> rather than <code>const</code> because the value genuinely changes on every pass through the loop, with <code>+=</code> meaning &quot;add this to the end of what is already there&quot;.</p>
+<blockquote>
+<p><strong>One honest caveat.</strong> Putting text that came from somewhere else into <code>innerHTML</code> is a real security risk in larger applications, because HTML inside that text will be treated as HTML rather than shown as characters. Here the text comes from a reputable weather service and the risk is negligible, and <code>innerHTML</code> is by far the clearest way to show the idea. The safer approaches, <code>document.createElement</code> and <code>textContent</code>, are worth learning as your next step, and Chapter 9 points you at them.</p>
+</blockquote>
+<p><strong><code>formatDay</code></strong>
+The service gives dates as <code>&quot;2026-07-24&quot;</code>, which is precise and unfriendly. <code>new Date(...)</code> turns text into a date object, and <code>toLocaleDateString</code> formats it for humans, here as <code>Fri, 24 Jul</code>.</p>
+<p>The <code>+ &quot;T12:00:00&quot;</code> is a small piece of defensiveness. A bare date like <code>&quot;2026-07-24&quot;</code> is interpreted as midnight in Greenwich, so anyone west of it sees the previous day&#39;s name. Anchoring to midday keeps every time zone on the correct date. This kind of thing is why experienced developers are wary of dates.</p>
+<h2>Complete code at the end of this chapter</h2>
+<p><strong><code>index.html</code></strong> is unchanged from Chapter 4.</p>
+<p><strong><code>style.css</code></strong></p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">css</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-css">body {
+  font-family: system-ui, sans-serif;
+  background-color: #f2f5f7;
+  color: #1c2b33;
+  margin: 0;
+  padding: 32px 16px;
+}
+
+main {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 32px;
+  margin: 0 0 8px;
+}
+
+.search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 24px 0;
+}
+
+.search input {
+  flex: 1 1 200px;
+  padding: 10px 12px;
+  font-size: 16px;
+  border: 1px solid #b9c6ce;
+  border-radius: 6px;
+  background-color: #ffffff;
+}
+
+.search button {
+  padding: 10px 16px;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  background-color: #0b6b8f;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.search button:hover {
+  background-color: #095670;
+}
+
+#results {
+  margin-top: 24px;
+}
+
+.place {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+
+.day-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.day {
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+}
+
+.day-name {
+  margin: 0 0 8px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.day-high {
+  margin: 0;
+  font-size: 22px;
+}
+
+.day-low {
+  margin: 0;
+  color: #5b7280;
+  font-size: 14px;
+}
+
+.fade-in {
+  animation: fade-in 400ms ease-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    animation: none;
+  }
+}</code></pre>
+</div>
+<p><strong><code>script.js</code></strong> is the full listing given above in this chapter.</p>
+<h2>Common mistakes</h2>
+<p><strong><code>Uncaught (in promise) TypeError: Cannot read properties of undefined (reading &#39;latitude&#39;)</code></strong>
+The city lookup found nothing, so <code>data.results</code> was undefined and <code>[0]</code> gave you nothing. Usually a misspelled city or an invented one. Chapter 6 handles this properly; for now, try a large well known city.</p>
+<p><strong>Searching for a two word city fails</strong>
+You left out <code>encodeURIComponent</code>.</p>
+<p><strong>Nothing happens and the Console shows a CORS error</strong>
+The address is wrong, or you have changed it to a different service that does not allow browser requests. Check the address character by character against the ones printed above.</p>
+<p><strong><code>SyntaxError: Unexpected token &lt; in JSON at position 0</code></strong>
+You asked for JSON and received HTML, which nearly always means the server returned an error page. Paste the exact address into your browser to see what actually comes back.</p>
+<p><strong>Seven cards appear, all showing <code>NaN</code></strong>
+<code>NaN</code> means &quot;not a number&quot;. You have misspelled a field name, so <code>daily.temperature_2m_max[i]</code> is undefined and rounding it produces nothing sensible. Field names must match the API exactly.</p>
+<p><strong>All the dates are one day earlier than expected</strong>
+You left out the <code>+ &quot;T12:00:00&quot;</code> in <code>formatDay</code>.</p>
+<p><strong>The cards appear in one long column instead of a grid</strong>
+<code>style.css</code> was not saved, or the class name in the generated HTML does not match the CSS selector.</p>
+<p><strong>The Console shows <code>await is only valid in async functions</code></strong>
+You used <code>await</code> inside a function you did not mark <code>async</code>.</p>
+<p><strong>It works once, then stops working after many rapid clicks</strong>
+You may be hitting the service&#39;s rate limit and getting 429 responses. Wait a minute. This is exactly the kind of failure Chapter 6 teaches you to handle visibly rather than silently.</p>
+<h2>By now you should be able to</h2>
+<ul class="checklist">
+<li><input id="check-05-1" type="checkbox"><label for="check-05-1">Explain what an API is and how it differs from a web page.</label></li>
+<li><input id="check-05-2" type="checkbox"><label for="check-05-2">Read a JSON response and pick a value out of a nested object or array.</label></li>
+<li><input id="check-05-3" type="checkbox"><label for="check-05-3">Explain what parallel arrays are and how to read matching values from them.</label></li>
+<li><input id="check-05-4" type="checkbox"><label for="check-05-4">Say what status codes 200, 404 and 500 mean.</label></li>
+<li><input id="check-05-5" type="checkbox"><label for="check-05-5">Explain why asynchronous code exists, and what <code>async</code> and <code>await</code> do.</label></li>
+<li><input id="check-05-6" type="checkbox"><label for="check-05-6">Build a request address with parameters, safely encoding user input.</label></li>
+<li><input id="check-05-7" type="checkbox"><label for="check-05-7">Chain two requests where the second depends on the first.</label></li>
+<li><input id="check-05-8" type="checkbox"><label for="check-05-8">Loop over data and generate HTML from it.</label></li>
+<li><input id="check-05-9" type="checkbox"><label for="check-05-9">Explain why an API that needs no key is the right choice for a public front end project.</label></li>
+</ul>
+<p>Next: <a href="06-loading-and-error-states.html">Chapter 6, Loading and error states</a></p>
+        </article>
+    <nav class="chapter-nav" aria-label="Chapter navigation">
+      <a class="nav-prev" href="04-adding-javascript.html"><span class="nav-direction">Previous</span>Adding JavaScript</a>
+      <a class="nav-next" href="06-loading-and-error-states.html"><span class="nav-direction">Next</span>Loading and error states</a>
+    </nav>
+
+      </main>
+    </div>
+    <script src="assets/copy.js"></script>
+  </body>
+</html>

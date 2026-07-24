@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/style.css">
+    <title>Chapter 1: Setting up your computer — Build and Publish Your First Website</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <div class="layout">
+    <details class="sidebar" open>
+      <summary class="sidebar-summary">Chapters</summary>
+      <a class="site-title" href="index.html">Build and Publish Your First Website</a>
+      <nav aria-label="Chapters">
+        <ol class="chapter-list">
+        <li><a href="index.html">Introduction</a></li>
+        <li><a href="01-setting-up-your-computer.html" aria-current="page"><span class="chapter-number">1.</span> Setting up your computer</a></li>
+        <li><a href="02-your-first-html-file.html"><span class="chapter-number">2.</span> Your first HTML file</a></li>
+        <li><a href="03-styling-with-css.html"><span class="chapter-number">3.</span> Styling with CSS</a></li>
+        <li><a href="04-adding-javascript.html"><span class="chapter-number">4.</span> Adding JavaScript</a></li>
+        <li><a href="05-talking-to-an-api.html"><span class="chapter-number">5.</span> Talking to an API</a></li>
+        <li><a href="06-loading-and-error-states.html"><span class="chapter-number">6.</span> Loading and error states</a></li>
+        <li><a href="07-git-and-github.html"><span class="chapter-number">7.</span> Git and GitHub</a></li>
+        <li><a href="08-publishing-with-github-pages.html"><span class="chapter-number">8.</span> Publishing with GitHub Pages</a></li>
+        <li><a href="09-where-to-go-next.html"><span class="chapter-number">9.</span> Where to go next</a></li>
+        </ol>
+      </nav>
+    </details>
+      <main id="content">
+        <article>
+<h1>Chapter 1: Setting up your computer</h1>
+<p>Before you can build anything, you need two tools and one folder. This chapter gets you all three. Nothing here is difficult, but read the explanations rather than skipping to the instructions, because the ideas in this chapter are the ground everything else stands on.</p>
+<h2>What a website actually is</h2>
+<p>Start with the most important idea in this whole tutorial, because it is the one that surprises people most:</p>
+<p><strong>A website is just files.</strong></p>
+<p>Not a program you install. Not something that lives inside a special box. A website is a small set of ordinary files sitting in an ordinary folder. Your browser reads those files and draws a page based on what they say.</p>
+<p>A normal small website has three kinds of file:</p>
+<ul>
+<li>An <strong>HTML</strong> file, which holds the content and the structure: this is a heading, this is a paragraph, this is a button.</li>
+<li>A <strong>CSS</strong> file, which holds the appearance: this heading is large and dark blue, this button has rounded corners.</li>
+<li>A <strong>JavaScript</strong> file, which holds the behaviour: when someone clicks this button, do this.</li>
+</ul>
+<p>That is the whole model. Structure, appearance, behaviour. You are going to write one of each.</p>
+<p>When a website is &quot;on the internet&quot;, it means those exact same files have been copied onto a computer that is always switched on and connected, so that anyone in the world can ask that computer for them. That computer is called a <strong>server</strong>, which is just a name for a computer whose job is handing files to other computers when they ask. In Chapter 8 you will put your files on a free server and get an address for them.</p>
+<h2>What a code editor is</h2>
+<p>Code is plain text. That means, in principle, you could write a website in TextEdit. In practice nobody does, because a <strong>code editor</strong> is a text editor that understands what you are typing. It colours your code so mistakes stand out, closes brackets for you, and shows you your project folder down the side.</p>
+<p>You are going to use <strong>Visual Studio Code</strong>, usually called VS Code. It is free, made by Microsoft, and it is what a very large share of professional developers use every day.</p>
+<h3>Installing VS Code</h3>
+<ol>
+<li>Go to <code>https://code.visualstudio.com</code> in your browser.</li>
+<li>Click the big download button. The site detects that you are on a Mac and offers you the Mac version.</li>
+<li>When the download finishes, you will have a file in your Downloads folder. Double click it if it does not unzip itself. You will get an application called <strong>Visual Studio Code</strong>.</li>
+<li>Drag that application into your <strong>Applications</strong> folder. This matters: if you leave it in Downloads, macOS will treat it as an untrusted download every time you open it.</li>
+<li>Open it. The first time, macOS may ask whether you are sure you want to open an application downloaded from the internet. Click Open.</li>
+</ol>
+<p>You will see a welcome screen. Ignore it entirely for now. Close any tabs it opened.</p>
+<h2>What the Terminal is</h2>
+<p>Here is the part that makes people nervous, so let us take it slowly.</p>
+<p>You are used to telling your computer what to do by pointing at things: you double click a folder to open it, you drag a file to move it. That is the graphical way, and it is a layer built on top of something older and more direct.</p>
+<p>The <strong>Terminal</strong> is the other way. It is a window where you type an instruction as a line of text, press Return, and the computer carries it out and tells you what happened. That is all. It is not for experts, it is not dangerous by nature, and it is not doing anything mysterious. When you type a command that means &quot;make a folder called weather-site&quot;, it makes a folder called weather-site, exactly as if you had right clicked and chosen New Folder.</p>
+<p>There are two reasons you cannot skip it:</p>
+<ol>
+<li>Some tools have no buttons at all. Git, the tool you will use in Chapter 7 to save and publish your work, is one of them.</li>
+<li>Typing instructions is precise and repeatable. When you get stuck and ask someone for help, &quot;run this command&quot; is unambiguous in a way that &quot;click the thing in the corner&quot; never is.</li>
+</ol>
+<h3>Opening the Terminal</h3>
+<p>Press <code>Command + Space</code> to open Spotlight, type <code>terminal</code>, and press Return.</p>
+<p>A window opens with some text and then a line ending in a <code>%</code> or a <code>$</code> sign, with a blinking cursor. That line is called the <strong>prompt</strong>. It is the Terminal saying &quot;I am ready, tell me something&quot;.</p>
+<p>It will look roughly like this:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang" aria-hidden="true"></span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code>yourname@MacBook-Pro ~ %</code></pre>
+</div>
+<p>That means: you are logged in as <code>yourname</code>, on a machine called <code>MacBook-Pro</code>, and you are currently &quot;in&quot; the folder shown as <code>~</code>.</p>
+<h3>The one concept you need: where you are</h3>
+<p>The Terminal is always <strong>inside one folder</strong>, and every command you type applies to that folder. This trips up every beginner exactly once, and then never again. Think of it as standing in a room. If you say &quot;list what is here&quot;, you get the contents of the room you are standing in, not the whole house.</p>
+<p>The <code>~</code> symbol is shorthand for your <strong>home folder</strong>, the one with your name on it that contains Documents, Downloads, Desktop and so on.</p>
+<h3>Four commands, and that is genuinely all for now</h3>
+<p>Type each of these, press Return after each one, and watch what happens.</p>
+<p><strong>1. Where am I?</strong></p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">pwd</code></pre>
+</div>
+<p><code>pwd</code> stands for &quot;print working directory&quot;. &quot;Directory&quot; is the older word for folder, and you will see it constantly. It prints the full path of the folder you are currently in, something like <code>/Users/yourname</code>.</p>
+<p><strong>2. What is in here?</strong></p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">ls</code></pre>
+</div>
+<p><code>ls</code> is short for &quot;list&quot;. It prints the names of the files and folders in your current folder. You should recognise them: Desktop, Documents, Downloads, Pictures.</p>
+<p><strong>3. Go somewhere else</strong></p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">cd Desktop</code></pre>
+</div>
+<p><code>cd</code> stands for &quot;change directory&quot;. This moves you into the Desktop folder. Notice that your prompt changes to show <code>~/Desktop</code>. Run <code>ls</code> again and you will see the things sitting on your desktop.</p>
+<p>To go back up one level, to the folder that contains the one you are in:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">cd ..</code></pre>
+</div>
+<p>Two dots means &quot;the folder above this one&quot;. One dot, <code>.</code>, means &quot;the folder I am in right now&quot;. You will see both again.</p>
+<p><strong>4. Make a folder</strong></p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">mkdir practice</code></pre>
+</div>
+<p><code>mkdir</code> is &quot;make directory&quot;. Run <code>ls</code> and you will see <code>practice</code> in the list. Open Finder and look: the folder is really there. Nothing magic happened. You told the computer to make a folder in plain words instead of clicking.</p>
+<p>You can delete that practice folder from Finder in the normal way.</p>
+<blockquote>
+<p><strong>A note on typing in the Terminal:</strong> your mouse mostly does not work there. Use the left and right arrow keys to move along a line. Press the up arrow to bring back the previous command, which saves an enormous amount of typing. Press <code>Tab</code> while typing a file or folder name and the Terminal will finish the name for you if it can, which also prevents spelling mistakes.</p>
+</blockquote>
+<h2>Creating the project</h2>
+<p>Now make the real folder, the one you will work in for the rest of this tutorial.</p>
+<p>Go to your home folder, make a folder for the project, and move into it:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">cd ~
+mkdir weather-site
+cd weather-site</code></pre>
+</div>
+<p>Check where you are:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">pwd</code></pre>
+</div>
+<p>You should see something ending in <code>/weather-site</code>.</p>
+<p>Now create the three empty files:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">touch index.html style.css script.js</code></pre>
+</div>
+<p><code>touch</code> creates an empty file if it does not exist. You listed three names separated by spaces, so it made three files at once. Confirm:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">ls</code></pre>
+</div>
+<p>You should see:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang" aria-hidden="true"></span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code>index.html	script.js	style.css</code></pre>
+</div>
+<h3>Why those three names</h3>
+<ul>
+<li><code>index.html</code> is a special name. When a server is asked for a folder rather than a specific file, it hands over the file called <code>index.html</code> by default. If you name your page anything else, your published site in Chapter 8 will not appear. Use exactly this name, all lowercase.</li>
+<li><code>style.css</code> and <code>script.js</code> could be called anything, but these are the conventional names for a small project, and conventions are worth following when you have no reason not to.</li>
+</ul>
+<p>File extensions matter enormously. The <code>.html</code>, <code>.css</code> and <code>.js</code> at the end of each name is how everything else knows what kind of file it is dealing with.</p>
+<h2>Opening the project in VS Code</h2>
+<p>From inside your project folder, type:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">code .</code></pre>
+</div>
+<p>Remember that <code>.</code> means &quot;the folder I am in right now&quot;. So this says: open VS Code, and open this folder in it.</p>
+<p><strong>If that command does not work</strong> and you get <code>command not found: code</code>, the shortcut has not been installed yet. Fix it once and it works forever:</p>
+<ol>
+<li>Open VS Code.</li>
+<li>Press <code>Command + Shift + P</code>. A search box appears at the top. This is the Command Palette, VS Code&#39;s way of running any of its features by name.</li>
+<li>Type <code>shell command</code> and choose <strong>Shell Command: Install &#39;code&#39; command in PATH</strong>.</li>
+<li>Close and reopen your Terminal window, then try <code>code .</code> again.</li>
+</ol>
+<p>Alternatively, just open VS Code, choose File, Open Folder, and pick your <code>weather-site</code> folder.</p>
+<p>Either way, you should now see VS Code with a sidebar on the left listing your three files. Click <code>index.html</code>. It opens, and it is empty. That is correct. You are about to fill it.</p>
+<h2>Complete code at the end of this chapter</h2>
+<p>There is none yet, deliberately. What you have is a structure:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang" aria-hidden="true"></span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code>weather-site/
+├── index.html   (empty)
+├── style.css    (empty)
+└── script.js    (empty)</code></pre>
+</div>
+<h2>Common mistakes</h2>
+<p><strong><code>zsh: command not found: mkdir</code> or similar for a command you just typed</strong>
+You have a typo, or an extra character. Commands are case sensitive and space sensitive. <code>Mkdir</code> is not <code>mkdir</code>, and <code>cd~</code> is not <code>cd ~</code>.</p>
+<p><strong><code>cd: no such file or directory: weather-site</code></strong>
+You are not in the folder you think you are in. Run <code>pwd</code> to see where you actually are, then <code>ls</code> to see what is available to move into. The most common cause is having already moved into <code>weather-site</code> and then trying to move into it again from the inside.</p>
+<p><strong>You created the folder but Finder does not show it</strong>
+You almost certainly made it somewhere other than where you were looking. Run <code>pwd</code> in the Terminal to see the true location, then use Finder&#39;s Go, Go to Folder menu and paste that path in.</p>
+<p><strong>Your files are named <code>index.html.txt</code></strong>
+This happens if you create files in TextEdit rather than with <code>touch</code> or VS Code. macOS hides extensions by default, so the file looks correctly named while actually being a text file. In Finder, open Settings, Advanced, and switch on &quot;Show all filename extensions&quot;. Then rename the file properly. Nothing in this tutorial will work with the wrong extension.</p>
+<p><strong><code>code .</code> opens an empty VS Code window</strong>
+You ran it from the wrong folder, or you typed <code>code</code> without the dot. Check with <code>pwd</code> first, then run it again.</p>
+<p><strong>The Terminal shows a <code>&gt;</code> on a new line and will not run anything</strong>
+You have an unclosed quote mark somewhere. The Terminal is waiting for you to finish the sentence. Press <code>Control + C</code> to cancel and start the line again.</p>
+<h2>By now you should be able to</h2>
+<ul class="checklist">
+<li><input id="check-01-1" type="checkbox"><label for="check-01-1">Explain, in one sentence, what a website is made of.</label></li>
+<li><input id="check-01-2" type="checkbox"><label for="check-01-2">Open VS Code and the Terminal.</label></li>
+<li><input id="check-01-3" type="checkbox"><label for="check-01-3">Say what folder your Terminal is currently in, and prove it with <code>pwd</code>.</label></li>
+<li><input id="check-01-4" type="checkbox"><label for="check-01-4">Move between folders with <code>cd</code>, and list their contents with <code>ls</code>.</label></li>
+<li><input id="check-01-5" type="checkbox"><label for="check-01-5">Create a folder with <code>mkdir</code> and empty files with <code>touch</code>.</label></li>
+<li><input id="check-01-6" type="checkbox"><label for="check-01-6">Open a project folder in VS Code and see your files in the sidebar.</label></li>
+</ul>
+<p>Next: <a href="02-your-first-html-file.html">Chapter 2, Your first HTML file</a></p>
+        </article>
+    <nav class="chapter-nav" aria-label="Chapter navigation">
+      <a class="nav-prev" href="index.html"><span class="nav-direction">Previous</span>Introduction</a>
+      <a class="nav-next" href="02-your-first-html-file.html"><span class="nav-direction">Next</span>Your first HTML file</a>
+    </nav>
+
+      </main>
+    </div>
+    <script src="assets/copy.js"></script>
+  </body>
+</html>

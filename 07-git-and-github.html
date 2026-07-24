@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/style.css">
+    <title>Chapter 7: Git and GitHub — Build and Publish Your First Website</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <div class="layout">
+    <details class="sidebar" open>
+      <summary class="sidebar-summary">Chapters</summary>
+      <a class="site-title" href="index.html">Build and Publish Your First Website</a>
+      <nav aria-label="Chapters">
+        <ol class="chapter-list">
+        <li><a href="index.html">Introduction</a></li>
+        <li><a href="01-setting-up-your-computer.html"><span class="chapter-number">1.</span> Setting up your computer</a></li>
+        <li><a href="02-your-first-html-file.html"><span class="chapter-number">2.</span> Your first HTML file</a></li>
+        <li><a href="03-styling-with-css.html"><span class="chapter-number">3.</span> Styling with CSS</a></li>
+        <li><a href="04-adding-javascript.html"><span class="chapter-number">4.</span> Adding JavaScript</a></li>
+        <li><a href="05-talking-to-an-api.html"><span class="chapter-number">5.</span> Talking to an API</a></li>
+        <li><a href="06-loading-and-error-states.html"><span class="chapter-number">6.</span> Loading and error states</a></li>
+        <li><a href="07-git-and-github.html" aria-current="page"><span class="chapter-number">7.</span> Git and GitHub</a></li>
+        <li><a href="08-publishing-with-github-pages.html"><span class="chapter-number">8.</span> Publishing with GitHub Pages</a></li>
+        <li><a href="09-where-to-go-next.html"><span class="chapter-number">9.</span> Where to go next</a></li>
+        </ol>
+      </nav>
+    </details>
+      <main id="content">
+        <article>
+<h1>Chapter 7: Git and GitHub</h1>
+<p>Your project is finished and exists in exactly one place: a folder on your laptop. If the laptop is lost, so is the project. Nobody else can see it. And if you break something tomorrow while experimenting, there is no way back to today&#39;s working version.</p>
+<p>This chapter solves all three problems with one tool.</p>
+<h2>Git and GitHub are two different things</h2>
+<p>This confuses everyone at the start, so get it straight now.</p>
+<p><strong>Git</strong> is a program on your computer that records the history of a folder. Every time you tell it to, it takes a snapshot of every file and stores it, with a note from you saying what changed. You can look at any past snapshot, compare two of them, or go back to one. Git works entirely offline and has nothing to do with the internet.</p>
+<p><strong>GitHub</strong> is a website that stores copies of Git projects online. It is one of several such sites, and Git works perfectly well without it. You are using it because it is free, because it is where most of the world&#39;s open source code lives, and because it will publish your site for you in Chapter 8.</p>
+<p>The relationship: Git is the thing that records history. GitHub is a place to keep a copy of that history where other computers can reach it.</p>
+<h3>The words you need</h3>
+<ul>
+<li>A <strong>repository</strong>, almost always shortened to <strong>repo</strong>, is a folder that Git is tracking. Your <code>weather-site</code> folder is about to become one.</li>
+<li>A <strong>commit</strong> is one snapshot, with a message describing it. This is the fundamental unit of Git. History is a chain of commits.</li>
+<li><strong>Staging</strong> is choosing which changes go into the next commit. Git deliberately separates &quot;I changed this file&quot; from &quot;I want this change in the next snapshot&quot;, so you can commit two unrelated fixes as two separate, clearly labelled commits.</li>
+<li>The <strong>remote</strong> is the copy that lives elsewhere, on GitHub. Its default name is <code>origin</code>.</li>
+<li><strong>Pushing</strong> is sending your commits from your machine to the remote. <strong>Pulling</strong> is bringing changes the other way.</li>
+<li>A <strong>branch</strong> is one line of history. You will use one, called <code>main</code>.</li>
+</ul>
+<h2>Installing and configuring Git</h2>
+<p>Check whether you already have it. Macs often do:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">git --version</code></pre>
+</div>
+<p>If you see a version number, you are set. If macOS offers to install developer tools, accept, wait for it to finish, and run the command again.</p>
+<p>Now tell Git who you are. Every commit is stamped with a name and an email address, so Git refuses to work until it knows them:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">git config --global user.name "Your Name"
+git config --global user.email "you@example.com"</code></pre>
+</div>
+<p><code>--global</code> means these apply to every project on this machine, not just this one. Use the same email you will use for your GitHub account, so that your commits are linked to your profile there.</p>
+<p>Set the default branch name too, which avoids a warning later:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">git config --global init.defaultBranch main</code></pre>
+</div>
+<p>Check that it all took:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">git config --global --list</code></pre>
+</div>
+<h2>Turning your folder into a repository</h2>
+<p>Make sure you are in your project folder:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">cd ~/weather-site
+pwd</code></pre>
+</div>
+<p>Then:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">git init</code></pre>
+</div>
+<p>Git replies that it initialised an empty repository. What actually happened is that it created a hidden folder called <code>.git</code> inside your project, where it will keep the entire history. The dot at the start of the name is what makes it hidden. You will never need to open it, and you should never edit anything inside it, but it is worth knowing that your project&#39;s whole history lives in that one folder. Copy the project folder and you copy its history with it.</p>
+<p>Ask Git how things stand:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">git status</code></pre>
+</div>
+<p>It reports that you are on branch <code>main</code>, that there are no commits yet, and that it can see three untracked files. <strong>Untracked</strong> means Git has noticed them but is not yet recording them.</p>
+<p><code>git status</code> is the most useful command in Git. Run it constantly. Whenever you are unsure what state you are in, run it, and it will tell you plainly, usually including the exact command you probably want next.</p>
+<h3>Ignoring files you do not want</h3>
+<p>macOS scatters invisible <code>.DS_Store</code> files into folders to remember icon positions. These have nothing to do with your project and should not be in its history. Tell Git to ignore them by creating a file that lists what to skip:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">touch .gitignore</code></pre>
+</div>
+<p>Open it in VS Code and put this inside:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang" aria-hidden="true"></span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code>.DS_Store</code></pre>
+</div>
+<p>A <code>.gitignore</code> file lists patterns of files Git should pretend it cannot see. On real projects it grows to include secret keys, log files and anything generated automatically. Getting into the habit now is worth it, mostly because of that word &quot;secret&quot;: the single most common security accident in software is committing a password or key into a repository and then publishing it.</p>
+<h2>Your first commit</h2>
+<p>Two steps, always in this order: stage, then commit.</p>
+<p><strong>Stage everything:</strong></p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">git add .</code></pre>
+</div>
+<p>Remember that <code>.</code> means &quot;the folder I am in&quot;. So this stages every changed file. Run <code>git status</code> again and the files are now listed in green as changes to be committed.</p>
+<p><strong>Commit:</strong></p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">git commit -m "Add weather site with forecast, loading and error states"</code></pre>
+</div>
+<p><code>-m</code> introduces the message. Git prints a summary: the branch, a short code identifying the commit, and how many files changed.</p>
+<p>That short code is the commit&#39;s unique identifier, a <strong>hash</strong>. It is how you refer to a specific point in history later.</p>
+<h3>On commit messages</h3>
+<p>Write the message for the person who reads it in six months, which is you. A good message says what changed and, when it is not obvious, why.</p>
+<p><code>&quot;Fix bug&quot;</code> is useless. <code>&quot;Handle empty geocoding results so unknown cities show a message&quot;</code> is a note from a colleague who cared.</p>
+<p>The usual convention is to write in the imperative, as an instruction: &quot;Add&quot;, &quot;Fix&quot;, &quot;Remove&quot;. It reads oddly for one sentence and makes sense once you are scrolling through a hundred of them.</p>
+<p>See your history:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">git log --oneline</code></pre>
+</div>
+<p>One commit so far. That is the entire idea of Git, and everything else is elaboration on it: work, stage, commit, repeat.</p>
+<h2>Creating a GitHub account</h2>
+<ol>
+<li>Go to <code>https://github.com</code> and choose Sign up.</li>
+<li>Use the same email address you gave to <code>git config</code>.</li>
+<li>Choose a username with some care. It appears in the address of everything you publish, including the site you are about to put online. <code>sarah-builds-things</code> will look better in five years than <code>xXcoderXx</code>.</li>
+<li>Verify your email address. Some features, including publishing a site, will not work until you do.</li>
+<li>Switch on two factor authentication when offered. GitHub requires it for most accounts anyway, and an account with your work in it is worth protecting.</li>
+</ol>
+<h3>Creating the repository on GitHub</h3>
+<ol>
+<li>Click the <code>+</code> in the top right, then <strong>New repository</strong>.</li>
+<li><strong>Repository name:</strong> <code>weather-site</code>. Matching your folder name is not required, but it saves confusion.</li>
+<li><strong>Description:</strong> one line, such as &quot;A simple seven day weather site built with plain HTML, CSS and JavaScript&quot;.</li>
+<li><strong>Public.</strong> It must be public for free publishing in Chapter 8, and there is nothing private in it.</li>
+<li><strong>Do not</strong> tick &quot;Add a README file&quot;, and leave the <code>.gitignore</code> and licence dropdowns alone. Those options create a first commit on GitHub&#39;s side, which then conflicts with the commit you already made locally. You want an empty repository to push into.</li>
+<li>Create repository.</li>
+</ol>
+<p>You land on a page of setup instructions. The part you need is the section headed &quot;push an existing repository from the command line&quot;. Keep the page open.</p>
+<h2>Authentication: the Personal Access Token</h2>
+<p>Here is the step that stops more beginners than any other.</p>
+<p>When you push to GitHub over <code>https</code>, Git asks for a username and a password. Your GitHub account password will be rejected. GitHub stopped accepting account passwords for this in 2021, because a password unlocks everything you own, while what a program needs is permission to do one specific job.</p>
+<p>The replacement is a <strong>Personal Access Token</strong>, or PAT. It is a long generated string that acts as a password but with two important differences: you choose exactly what it is allowed to do, and you can destroy it at any time without touching your account.</p>
+<h3>Creating one</h3>
+<ol>
+<li>Click your profile picture, top right, then <strong>Settings</strong>.</li>
+<li>Scroll to the very bottom of the left sidebar and click <strong>Developer settings</strong>.</li>
+<li>Click <strong>Personal access tokens</strong>, then <strong>Tokens (classic)</strong>.</li>
+<li>Click <strong>Generate new token</strong>, then <strong>Generate new token (classic)</strong>. Confirm your password if asked.</li>
+<li><strong>Note:</strong> something you will recognise later, such as <code>macbook-git-push</code>. If you ever need to revoke access from one machine, this name is how you know which token to destroy.</li>
+<li><strong>Expiration:</strong> 90 days is a sensible choice. An indefinite token that leaks stays dangerous forever.</li>
+<li><strong>Scopes:</strong> tick <strong>repo</strong>. That is the whole first group and it covers everything you need for pushing. Tick nothing else. A token should be able to do its job and nothing more, which is a principle called least privilege and it applies far beyond GitHub.</li>
+<li>Click <strong>Generate token</strong> at the bottom.</li>
+</ol>
+<p><strong>The token now appears once.</strong> GitHub will never show it to you again. If you navigate away without copying it, you cannot recover it, and you will have to delete it and generate a new one. Copy it now and paste it somewhere safe for the next few minutes. Your password manager is the right place. A note on your desktop is not.</p>
+<p>A token is a password. Never put one in your code, never paste one into a chat or an issue, and never commit one to a repository. Automated systems scan public repositories for leaked tokens continuously, and a leaked one is typically found and abused within minutes.</p>
+<h3>Storing it so you only type it once</h3>
+<p>macOS has a secure store for passwords, the Keychain, and Git can use it:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">git config --global credential.helper osxkeychain</code></pre>
+</div>
+<p>You will now be asked for the token exactly once. After that Git retrieves it from the Keychain automatically.</p>
+<h2>Connecting and pushing</h2>
+<p>Tell Git where the remote copy lives. Use the address from your GitHub page, which is your username and repository name:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">git remote add origin https://github.com/YOUR-USERNAME/weather-site.git</code></pre>
+</div>
+<p>Read it as: add a remote, name it <code>origin</code>, and here is its address. Check it worked:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">git remote -v</code></pre>
+</div>
+<p>You should see your address listed twice, once for fetching and once for pushing.</p>
+<p>Make sure your branch is called <code>main</code>:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">git branch -M main</code></pre>
+</div>
+<p>Now push:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">git push -u origin main</code></pre>
+</div>
+<p>Git asks for credentials.</p>
+<ul>
+<li><strong>Username:</strong> your GitHub username.</li>
+<li><strong>Password:</strong> paste the <strong>token</strong>, not your account password. Nothing appears as you paste. The Terminal deliberately shows nothing while you type a password, not even dots. Paste it and press Return.</li>
+</ul>
+<p>Git uploads your files and prints a summary. Reload your repository page on GitHub and your three files are there, along with your commit message.</p>
+<p>Your work now exists in two places. That is the point.</p>
+<h3>About <code>-u origin main</code></h3>
+<p>The <code>-u</code> sets up a permanent link between your local <code>main</code> branch and the one on GitHub. You only need it the first time. From now on, <code>git push</code> on its own is enough, because Git knows where this branch belongs.</p>
+<h2>The everyday cycle</h2>
+<p>This is the loop you will use forever:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">git status                     # see what changed
+git add .                      # stage the changes
+git commit -m "Describe it"    # snapshot them
+git push                       # send them to GitHub</code></pre>
+</div>
+<p>Try it now, so it is not new when it matters. Open <code>index.html</code>, change the paragraph under the heading, save, then run those four commands. Refresh GitHub and your change is there, with two commits in the history.</p>
+<p>Commit often. A commit is cheap and small commits are far easier to understand and undo than one enormous one at the end of a week.</p>
+<h2>The alternative: SSH keys</h2>
+<p>You now have a working setup, so this section is optional. Read it so you recognise what people are talking about, and come back to it when you get tired of tokens expiring.</p>
+<p><strong>SSH</strong> is a different way of proving who you are, using a <strong>key pair</strong> instead of a password. You generate two matching files. The <strong>private key</strong> stays on your computer and must never leave it. The <strong>public key</strong> you give to GitHub freely. Anything signed by the private key can be verified with the public one, so GitHub can confirm it is you without either side ever transmitting a secret.</p>
+<p>The advantages: nothing expires, nothing needs pasting, and no token can be copied out of your Keychain.</p>
+<p>The trade off: more setup, and the private key file is tied to that one machine, so each computer you work on needs its own key.</p>
+<h3>Setting it up</h3>
+<p>Generate a key pair:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">ssh-keygen -t ed25519 -C "you@example.com"</code></pre>
+</div>
+<p><code>ed25519</code> is the current recommended type. The comment at the end is just a label so you can tell keys apart later. Press Return to accept the default location, then choose a passphrase, or press Return twice for none. A passphrase protects the key if someone gets your laptop; the Keychain can remember it for you.</p>
+<p>Start the agent that holds keys in memory, and add yours to it:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">eval "$(ssh-agent -s)"
+ssh-add --apple-use-keychain ~/.ssh/id_ed25519</code></pre>
+</div>
+<p>Copy the <strong>public</strong> key to your clipboard:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">pbcopy &lt; ~/.ssh/id_ed25519.pub</code></pre>
+</div>
+<p>Note the <code>.pub</code> on the end. That is the public half, the one that is safe to share. The file without <code>.pub</code> is the private key and must never be copied anywhere.</p>
+<p>On GitHub: Settings, then <strong>SSH and GPG keys</strong>, then <strong>New SSH key</strong>. Give it a title naming the machine, paste, and save.</p>
+<p>Test it:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">ssh -T git@github.com</code></pre>
+</div>
+<p>Accept the fingerprint prompt the first time. You should get a message greeting you by username and noting that GitHub does not provide shell access. That message is a success, despite how it reads.</p>
+<h3>Switching an existing repository over</h3>
+<p>The remote address is different for SSH:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">git remote set-url origin git@github.com:YOUR-USERNAME/weather-site.git
+git remote -v</code></pre>
+</div>
+<p>Note the shape: <code>git@github.com:</code> with a colon, not <code>https://</code> with slashes. Push again and you will not be asked for anything.</p>
+<h2>Complete code at the end of this chapter</h2>
+<p>Your three project files are unchanged. You added one:</p>
+<p><strong><code>.gitignore</code></strong></p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang" aria-hidden="true"></span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code>.DS_Store</code></pre>
+</div>
+<p>And your project folder now looks like this:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang" aria-hidden="true"></span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code>weather-site/
+├── .git/          (hidden, Git's history)
+├── .gitignore
+├── index.html
+├── script.js
+└── style.css</code></pre>
+</div>
+<h2>Common mistakes</h2>
+<p><strong><code>fatal: not a git repository (or any of the parent directories): .git</code></strong>
+You are not in the project folder, or you never ran <code>git init</code>. Run <code>pwd</code> to check where you are.</p>
+<p><strong><code>Author identity unknown. Please tell me who you are.</code></strong>
+The <code>git config</code> name and email commands were not run.</p>
+<p><strong><code>remote: Support for password authentication was removed on August 13, 2021.</code></strong>
+You typed your account password instead of the token. Push again and paste the token at the password prompt.</p>
+<p><strong><code>remote: Invalid username or token. Password authentication is not supported.</code></strong>
+Either the token is wrong, or it has expired, or it lacks the <code>repo</code> scope. Tokens cannot be viewed after creation, so generate a new one rather than trying to recover it.</p>
+<p><strong>Git keeps using an old, wrong token and never asks again</strong>
+The Keychain saved it. Open the Keychain Access app, search for <code>github.com</code>, delete the entry, and push again to be prompted afresh.</p>
+<p><strong><code>error: remote origin already exists.</code></strong>
+You ran <code>git remote add origin</code> twice. Use <code>git remote set-url origin THE-ADDRESS</code> to change it instead.</p>
+<p><strong><code>Updates were rejected because the remote contains work that you do not have locally.</code></strong>
+You ticked &quot;Add a README&quot; when creating the repository, so GitHub has a commit you do not. The clean fix for a fresh project is <code>git pull origin main --allow-unrelated-histories</code>, then push again.</p>
+<p><strong><code>src refspec main does not match any</code></strong>
+You have made no commits yet, so there is no <code>main</code> branch to push. Run <code>git add .</code> and <code>git commit -m &quot;...&quot;</code> first.</p>
+<p><strong><code>fatal: &#39;origin&#39; does not appear to be a git repository</code></strong>
+The remote address has a typo, or the repository name on GitHub does not match. Check with <code>git remote -v</code> against the address on your GitHub page.</p>
+<p><strong>Nothing appears while typing your token at the password prompt</strong>
+That is intended. Terminal password prompts show nothing at all. Paste and press Return.</p>
+<p><strong><code>.DS_Store</code> shows up on GitHub anyway</strong>
+You committed it before creating <code>.gitignore</code>. Ignoring a file does not remove one already tracked. Run <code>git rm --cached .DS_Store</code>, then commit again.</p>
+<p><strong><code>Permission denied (publickey)</code> when using SSH</strong>
+The key was not added to the agent, or the public key was not added to GitHub, or you copied the private key by mistake. Only the <code>.pub</code> file goes to GitHub.</p>
+<h2>By now you should be able to</h2>
+<ul class="checklist">
+<li><input id="check-07-1" type="checkbox"><label for="check-07-1">Explain the difference between Git and GitHub in one sentence.</label></li>
+<li><input id="check-07-2" type="checkbox"><label for="check-07-2">Define repository, commit, staging, remote, push and branch.</label></li>
+<li><input id="check-07-3" type="checkbox"><label for="check-07-3">Configure Git with your name and email, and say why it needs them.</label></li>
+<li><input id="check-07-4" type="checkbox"><label for="check-07-4">Turn a folder into a repository and read <code>git status</code>.</label></li>
+<li><input id="check-07-5" type="checkbox"><label for="check-07-5">Use <code>.gitignore</code> and explain why it matters for secrets.</label></li>
+<li><input id="check-07-6" type="checkbox"><label for="check-07-6">Stage, commit with a meaningful message, and view history.</label></li>
+<li><input id="check-07-7" type="checkbox"><label for="check-07-7">Create a GitHub account and an empty public repository.</label></li>
+<li><input id="check-07-8" type="checkbox"><label for="check-07-8">Explain what a Personal Access Token is and why an account password is not accepted.</label></li>
+<li><input id="check-07-9" type="checkbox"><label for="check-07-9">Create a token with the narrowest useful scope, and store it in the Keychain.</label></li>
+<li><input id="check-07-10" type="checkbox"><label for="check-07-10">Connect a local repository to a remote and push to it.</label></li>
+<li><input id="check-07-11" type="checkbox"><label for="check-07-11">Run the everyday cycle of status, add, commit, push without looking it up.</label></li>
+<li><input id="check-07-12" type="checkbox"><label for="check-07-12">Explain how SSH keys differ from tokens, and when you might prefer them.</label></li>
+</ul>
+<p>Next: <a href="08-publishing-with-github-pages.html">Chapter 8, Publishing with GitHub Pages</a></p>
+        </article>
+    <nav class="chapter-nav" aria-label="Chapter navigation">
+      <a class="nav-prev" href="06-loading-and-error-states.html"><span class="nav-direction">Previous</span>Loading and error states</a>
+      <a class="nav-next" href="08-publishing-with-github-pages.html"><span class="nav-direction">Next</span>Publishing with GitHub Pages</a>
+    </nav>
+
+      </main>
+    </div>
+    <script src="assets/copy.js"></script>
+  </body>
+</html>

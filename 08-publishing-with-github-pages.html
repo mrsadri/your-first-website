@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/style.css">
+    <title>Chapter 8: Publishing with GitHub Pages — Build and Publish Your First Website</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <div class="layout">
+    <details class="sidebar" open>
+      <summary class="sidebar-summary">Chapters</summary>
+      <a class="site-title" href="index.html">Build and Publish Your First Website</a>
+      <nav aria-label="Chapters">
+        <ol class="chapter-list">
+        <li><a href="index.html">Introduction</a></li>
+        <li><a href="01-setting-up-your-computer.html"><span class="chapter-number">1.</span> Setting up your computer</a></li>
+        <li><a href="02-your-first-html-file.html"><span class="chapter-number">2.</span> Your first HTML file</a></li>
+        <li><a href="03-styling-with-css.html"><span class="chapter-number">3.</span> Styling with CSS</a></li>
+        <li><a href="04-adding-javascript.html"><span class="chapter-number">4.</span> Adding JavaScript</a></li>
+        <li><a href="05-talking-to-an-api.html"><span class="chapter-number">5.</span> Talking to an API</a></li>
+        <li><a href="06-loading-and-error-states.html"><span class="chapter-number">6.</span> Loading and error states</a></li>
+        <li><a href="07-git-and-github.html"><span class="chapter-number">7.</span> Git and GitHub</a></li>
+        <li><a href="08-publishing-with-github-pages.html" aria-current="page"><span class="chapter-number">8.</span> Publishing with GitHub Pages</a></li>
+        <li><a href="09-where-to-go-next.html"><span class="chapter-number">9.</span> Where to go next</a></li>
+        </ol>
+      </nav>
+    </details>
+      <main id="content">
+        <article>
+<h1>Chapter 8: Publishing with GitHub Pages</h1>
+<p>Your files are on GitHub, but GitHub is showing them as code, not running them as a website. If you click <code>index.html</code> there you see the markup, not the page.</p>
+<p>This chapter turns that repository into a live website with a public address. It takes about two minutes of clicking and then a few minutes of waiting.</p>
+<h2>What publishing actually means</h2>
+<p>Recall the idea from Chapter 1: a website is just files, and a server is a computer that hands files to anyone who asks.</p>
+<p><strong>GitHub Pages</strong> is a free service that takes the files in your repository and serves them as a website. Nothing about your files changes. The same <code>index.html</code> that opens from your desktop opens from a public address, for anyone.</p>
+<p>This works because your site is <strong>static</strong>: three files that never change on their own. A static site needs nothing from the server except delivery. This is why publishing is trivial and free, and why enormous numbers of real sites, including documentation, blogs and portfolios, are built exactly this way.</p>
+<p>Your weather data is dynamic, in the sense that it changes daily. But that work happens in the visitor&#39;s browser, which calls the weather API directly. GitHub only has to hand over three files and let your JavaScript do the rest. That architecture, a static front end talking to an API, is genuinely modern and is how a great many professional applications are built.</p>
+<h2>Switching it on</h2>
+<ol>
+<li>Go to your repository on GitHub.</li>
+<li>Click <strong>Settings</strong>, in the row of tabs across the top of the repository. This is the repository&#39;s settings, not your account settings.</li>
+<li>In the left sidebar, click <strong>Pages</strong>.</li>
+<li>Under <strong>Build and deployment</strong>, find <strong>Source</strong> and make sure it is set to <strong>Deploy from a branch</strong>.</li>
+<li>Under <strong>Branch</strong>, choose <strong>main</strong> from the first dropdown, and leave the folder as <strong>/ (root)</strong>. Root means the top level of the repository, which is where your <code>index.html</code> sits.</li>
+<li>Click <strong>Save</strong>.</li>
+</ol>
+<p>The page reloads and tells you that your site is being built. This is the moment it goes from stored files to a served website.</p>
+<h2>Waiting, and finding your address</h2>
+<p>The first publish takes a minute or two. Later updates are usually faster.</p>
+<p>Watch it happen if you like: click the <strong>Actions</strong> tab of your repository. You will see a workflow running, with a yellow dot while it works and a green tick when it succeeds. GitHub is running an automated job that copies your files onto its servers. That is all a <strong>deployment</strong> is.</p>
+<p>When it finishes, return to Settings, Pages, and you will see a banner with your address. It follows a fixed pattern:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang" aria-hidden="true"></span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code>https://YOUR-USERNAME.github.io/weather-site/</code></pre>
+</div>
+<p>Your username, then <code>.github.io</code>, then the repository name. Click it.</p>
+<p>Your site loads. Type a city, press the button, and watch real weather arrive on a real website with a real address. Send it to someone. It works on their phone, on the other side of the world, with nothing running on your laptop.</p>
+<p>That address is permanent. As long as the repository exists and Pages is on, it works.</p>
+<blockquote>
+<p><strong>One special case worth knowing.</strong> If you ever name a repository exactly <code>YOUR-USERNAME.github.io</code>, it is published at <code>https://YOUR-USERNAME.github.io/</code> with no folder on the end. Each account gets one of these, and it is the usual home for a personal site or portfolio.</p>
+</blockquote>
+<h2>Updating your live site</h2>
+<p>There is no separate publish step. Publishing is a consequence of pushing.</p>
+<p>Try it. Open <code>index.html</code>, change the heading text, then run the cycle from Chapter 7:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">git add .
+git commit -m "Reword the page heading"
+git push</code></pre>
+</div>
+<p>Refresh your live address after a minute and the change is there.</p>
+<p>That is the whole workflow of professional web development in miniature: edit locally, check it locally, commit, push, and the live site follows. Everything else you will ever learn about deployment is elaboration on this loop.</p>
+<p>If the change does not appear, wait another minute and then reload the page bypassing the cache with <code>Command + Shift + R</code>. Browsers hold on to copies of files to save time, and a stale copy is by far the most common reason an update seems to have vanished.</p>
+<h2>A few things worth knowing about your live site</h2>
+<p><strong>It is served over https.</strong> Notice the padlock in the address bar. GitHub provides encryption automatically. This is not optional politeness: your page calls the weather API over <code>https</code>, and a browser will block a secure request made from an insecure page. Had your site been served over plain <code>http</code>, the weather would silently fail to load.</p>
+<p><strong>Everything in the repository is public.</strong> Not just what is displayed, but every file and the entire commit history. Anyone can read your JavaScript. This is normal and fine for this project, and it is the reason Chapter 5 chose an API that needs no key: there is nowhere in a front end project to hide a secret.</p>
+<p><strong>Case sensitivity is real now.</strong> Your Mac does not usually care whether you write <code>Style.css</code> or <code>style.css</code>. The server does. A link that worked locally can break once published purely because of a capital letter. If something loads on your machine and not on the live site, check the spelling and case of every filename.</p>
+<p><strong>Paths must be relative.</strong> Your <code>href=&quot;style.css&quot;</code> and <code>src=&quot;script.js&quot;</code> work because they are relative to the page. If you had written <code>/style.css</code> with a leading slash, it would mean &quot;from the very top of the domain&quot;, which is <code>YOUR-USERNAME.github.io</code>, not your project folder, and it would break. This catches people out constantly.</p>
+<h2>Checking it properly</h2>
+<p>Do not just glance at the home page. Do the full check:</p>
+<ul>
+<li>Open the live address in a browser you have never used for this project, or in a private window. This proves you are seeing the published version and not a cached local copy.</li>
+<li>Open it on your phone. Your <code>viewport</code> line from Chapter 2 and the <code>flex-wrap</code> and grid rules from Chapters 3 and 5 should make it usable on a small screen.</li>
+<li>Search a city with a space in the name, like New York, to confirm your encoding works.</li>
+<li>Search nonsense to confirm the error state appears on the live site too.</li>
+<li>Open the Console on the live site and confirm there are no red errors.</li>
+</ul>
+<h2>Complete code at the end of this chapter</h2>
+<p>Not a line of your code changed in this chapter. Your project is exactly as it was at the end of Chapter 6, plus the <code>.gitignore</code> from Chapter 7:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang" aria-hidden="true"></span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code>weather-site/
+├── .git/
+├── .gitignore
+├── index.html
+├── script.js
+└── style.css</code></pre>
+</div>
+<p>The difference is that it now also exists at a public address.</p>
+<h2>Common mistakes</h2>
+<p><strong>Your address shows a 404 page</strong>
+The most common cause by far is that your main file is not named exactly <code>index.html</code>, all lowercase, or that it is inside a subfolder while Pages is set to serve from the root. The second most common cause is impatience: the first build takes a couple of minutes.</p>
+<p><strong>The page appears but is completely unstyled</strong>
+Your CSS is not being found. Check the filename case, confirm <code>style.css</code> is in the same folder as <code>index.html</code> in the repository, and make sure the <code>href</code> has no leading slash. Open the Console and look at the Network tab: a red 404 line for <code>style.css</code> tells you immediately.</p>
+<p><strong>The page appears and looks right, but the button does nothing</strong>
+Same problem, for <code>script.js</code>. Check the Console for a 404 or a path error.</p>
+<p><strong>Your changes are not showing up</strong>
+Three suspects in order. Did the push actually work? Check the repository on GitHub and confirm your commit is there. Has the deployment finished? Check the Actions tab. Are you looking at a cached copy? Reload with <code>Command + Shift + R</code>.</p>
+<p><strong><code>Mixed Content: The page at &#39;https://...&#39; was loaded over HTTPS, but requested an insecure resource</code></strong>
+You have written <code>http://</code> somewhere in an address. Change it to <code>https://</code>.</p>
+<p><strong>The site works on your laptop but the weather never loads on the live version</strong>
+Open the Console on the live site. If the error mentions CORS, you have changed the API address. If it mentions mixed content, see above.</p>
+<p><strong>Settings, Pages does not offer your branch</strong>
+You have not pushed anything yet, so there is no branch to publish. Push first.</p>
+<p><strong>You want to take the site down</strong>
+Settings, Pages, set Source to None. The repository stays, the site stops being served.</p>
+<h2>By now you should be able to</h2>
+<ul class="checklist">
+<li><input id="check-08-1" type="checkbox"><label for="check-08-1">Explain what a static site is and why it can be hosted for free.</label></li>
+<li><input id="check-08-2" type="checkbox"><label for="check-08-2">Switch on GitHub Pages for a repository and choose the right branch and folder.</label></li>
+<li><input id="check-08-3" type="checkbox"><label for="check-08-3">Predict what your published address will be.</label></li>
+<li><input id="check-08-4" type="checkbox"><label for="check-08-4">Update a live site by pushing a commit, with no separate publish step.</label></li>
+<li><input id="check-08-5" type="checkbox"><label for="check-08-5">Explain why <code>index.html</code> must be named exactly that.</label></li>
+<li><input id="check-08-6" type="checkbox"><label for="check-08-6">Say why filename case and relative paths matter more on a server than on your Mac.</label></li>
+<li><input id="check-08-7" type="checkbox"><label for="check-08-7">Explain why https matters for a page that calls an API.</label></li>
+<li><input id="check-08-8" type="checkbox"><label for="check-08-8">Recognise that everything in a public repository, including code and history, is visible.</label></li>
+<li><input id="check-08-9" type="checkbox"><label for="check-08-9">Test a published site properly, including on a phone and in a private window.</label></li>
+</ul>
+<p>Next: <a href="09-where-to-go-next.html">Chapter 9, Where to go next</a></p>
+        </article>
+    <nav class="chapter-nav" aria-label="Chapter navigation">
+      <a class="nav-prev" href="07-git-and-github.html"><span class="nav-direction">Previous</span>Git and GitHub</a>
+      <a class="nav-next" href="09-where-to-go-next.html"><span class="nav-direction">Next</span>Where to go next</a>
+    </nav>
+
+      </main>
+    </div>
+    <script src="assets/copy.js"></script>
+  </body>
+</html>

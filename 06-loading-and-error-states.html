@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/style.css">
+    <title>Chapter 6: Loading and error states — Build and Publish Your First Website</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <div class="layout">
+    <details class="sidebar" open>
+      <summary class="sidebar-summary">Chapters</summary>
+      <a class="site-title" href="index.html">Build and Publish Your First Website</a>
+      <nav aria-label="Chapters">
+        <ol class="chapter-list">
+        <li><a href="index.html">Introduction</a></li>
+        <li><a href="01-setting-up-your-computer.html"><span class="chapter-number">1.</span> Setting up your computer</a></li>
+        <li><a href="02-your-first-html-file.html"><span class="chapter-number">2.</span> Your first HTML file</a></li>
+        <li><a href="03-styling-with-css.html"><span class="chapter-number">3.</span> Styling with CSS</a></li>
+        <li><a href="04-adding-javascript.html"><span class="chapter-number">4.</span> Adding JavaScript</a></li>
+        <li><a href="05-talking-to-an-api.html"><span class="chapter-number">5.</span> Talking to an API</a></li>
+        <li><a href="06-loading-and-error-states.html" aria-current="page"><span class="chapter-number">6.</span> Loading and error states</a></li>
+        <li><a href="07-git-and-github.html"><span class="chapter-number">7.</span> Git and GitHub</a></li>
+        <li><a href="08-publishing-with-github-pages.html"><span class="chapter-number">8.</span> Publishing with GitHub Pages</a></li>
+        <li><a href="09-where-to-go-next.html"><span class="chapter-number">9.</span> Where to go next</a></li>
+        </ol>
+      </nav>
+    </details>
+      <main id="content">
+        <article>
+<h1>Chapter 6: Loading and error states</h1>
+<p>Your app works, as long as everything goes well. Everything does not always go well.</p>
+<p>Try these three things with what you built in Chapter 5:</p>
+<ol>
+<li>Search for <code>asdfgh</code>. Nothing happens. The page sits there looking exactly as it did before, giving you no reason to believe anything occurred at all.</li>
+<li>Turn off your wifi and search for Berlin. Same silence.</li>
+<li>Search on a slow connection. For two long seconds the page looks broken, and then results appear.</li>
+</ol>
+<p>In all three cases the code did what it was told. The problem is that the person looking at the screen has no idea what is happening. This chapter fixes that, and it is the chapter that separates a demo from something you would let another human use.</p>
+<h2>The states a screen can be in</h2>
+<p>Any part of an interface that gets its data from somewhere else can be in one of four states:</p>
+<p><strong>Empty</strong>, before anything has been asked for. The screen should say what to do next.</p>
+<p><strong>Loading</strong>, while the request is in flight. The screen should show that something is happening, and ideally what.</p>
+<p><strong>Success</strong>, when data has arrived. This is the state you built in Chapter 5, and it is the only one most beginners build.</p>
+<p><strong>Error</strong>, when something went wrong. The screen should say what failed and what the person can do about it.</p>
+<p>Designing only the success state is the most common failure in beginner projects, and it is not a small omission. Most of the frustration people feel with software comes from the other three states being missing or badly done.</p>
+<h3>What good state messages sound like</h3>
+<p>Three rules, and they are worth more than they look:</p>
+<p><strong>Say what happened, not that you are sorry.</strong> &quot;We could not find a city called asdfgh&quot; is useful. &quot;Oops! Something went wrong :(&quot; is not, because it tells the person nothing they can act on.</p>
+<p><strong>Say what to do next.</strong> If the city was not found, suggest checking the spelling. An error message that ends without a next step leaves the person stuck.</p>
+<p><strong>Never blame the person.</strong> &quot;That city was not found&quot; is a statement about the search. &quot;Invalid input&quot; is an accusation.</p>
+<p>Also: never leave a screen blank while something is happening. Silence is the worst possible feedback, because it is indistinguishable from being broken.</p>
+<h2>Handling failure in code</h2>
+<p>To show an error you first have to notice one, and there are three separate ways a request can fail. Your Chapter 5 code notices none of them.</p>
+<p><strong>The request never arrives.</strong> No connection, the server is down, the address is wrong. <code>fetch</code> itself fails. In JavaScript, that is called <strong>throwing an error</strong>.</p>
+<p><strong>The request arrives and the server says no.</strong> You get a response, but with a status code like 404 or 500. This one surprises people: <code>fetch</code> treats this as success, because the exchange worked. You reached the server and it answered. You have to check the status yourself, which is what <code>response.ok</code> is for. It is true for any 200 range status and false otherwise.</p>
+<p><strong>The request succeeds and the data is not what you expected.</strong> The lookup returned an empty list because that city does not exist. Nothing is broken; the answer is simply &quot;nothing found&quot;. Only you can decide that this counts as a problem worth telling the user about.</p>
+<h3>throw, try and catch</h3>
+<p>JavaScript&#39;s mechanism for this has three keywords.</p>
+<p><strong><code>throw new Error(&quot;message&quot;)</code></strong> stops the current function immediately and sends an error object upward to whoever called it. Use it when a function cannot do its job. Write the message for a human to read, because in this app it goes straight onto the screen.</p>
+<p><strong><code>try { } catch (error) { }</code></strong> is how you deal with one. Code inside <code>try</code> runs normally; if anything inside it throws, execution jumps straight to <code>catch</code>, and the error object is handed to you as <code>error</code>. Its <code>message</code> property holds the text you wrote.</p>
+<p>The great advantage of this arrangement is that failure travels on its own path. Your success code stays a clean straight line of what should happen, and every possible failure lands in one place at the bottom.</p>
+<p><strong><code>finally { }</code></strong> is an optional third block that runs afterwards no matter what, whether things succeeded or failed. It is exactly right for cleanup, like switching the button back on.</p>
+<h2>Writing it</h2>
+<p>Replace <code>script.js</code> with this. The structure is the same as Chapter 5; the additions are the checks, the status messages and the try block.</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">js</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-js">const cityInput = document.getElementById("city-input");
+const searchButton = document.getElementById("search-button");
+const statusBox = document.getElementById("status");
+const results = document.getElementById("results");
+
+const GEOCODING_URL = "https://geocoding-api.open-meteo.com/v1/search";
+const FORECAST_URL = "https://api.open-meteo.com/v1/forecast";
+
+function setStatus(message, type) {
+  statusBox.textContent = message;
+  statusBox.className = type ? "is-" + type : "";
+}
+
+function setBusy(isBusy) {
+  searchButton.disabled = isBusy;
+  searchButton.textContent = isBusy ? "Loading" : "Show forecast";
+  cityInput.disabled = isBusy;
+}
+
+async function findCity(cityName) {
+  const url =
+    GEOCODING_URL +
+    "?name=" + encodeURIComponent(cityName) +
+    "&amp;count=1&amp;language=en&amp;format=json";
+
+  let response;
+  try {
+    response = await fetch(url);
+  } catch (networkError) {
+    throw new Error("No connection. Check your internet and try again.");
+  }
+
+  if (!response.ok) {
+    throw new Error("The city search is unavailable right now. Try again in a moment.");
+  }
+
+  const data = await response.json();
+
+  if (!data.results || data.results.length === 0) {
+    throw new Error('No city called "' + cityName + '" was found. Check the spelling.');
+  }
+
+  return data.results[0];
+}
+
+async function getForecast(latitude, longitude) {
+  const url =
+    FORECAST_URL +
+    "?latitude=" + latitude +
+    "&amp;longitude=" + longitude +
+    "&amp;daily=temperature_2m_max,temperature_2m_min" +
+    "&amp;forecast_days=7" +
+    "&amp;timezone=auto";
+
+  let response;
+  try {
+    response = await fetch(url);
+  } catch (networkError) {
+    throw new Error("No connection. Check your internet and try again.");
+  }
+
+  if (!response.ok) {
+    throw new Error("The weather service is unavailable right now. Try again in a moment.");
+  }
+
+  const data = await response.json();
+
+  if (!data.daily || !data.daily.time) {
+    throw new Error("The weather service sent data we could not read.");
+  }
+
+  return data.daily;
+}
+
+function formatDay(dateText) {
+  const date = new Date(dateText + "T12:00:00");
+  return date.toLocaleDateString("en-US", {
+    weekday: "short",
+    day: "numeric",
+    month: "short"
+  });
+}
+
+function renderForecast(place, daily) {
+  let html = '&lt;p class="place"&gt;' + place.name + ", " + place.country + "&lt;/p&gt;";
+  html += '&lt;ul class="day-list"&gt;';
+
+  for (let i = 0; i &lt; daily.time.length; i++) {
+    html +=
+      '&lt;li class="day"&gt;' +
+      '&lt;p class="day-name"&gt;' + formatDay(daily.time[i]) + "&lt;/p&gt;" +
+      '&lt;p class="day-high"&gt;' + Math.round(daily.temperature_2m_max[i]) + "&amp;deg;&lt;/p&gt;" +
+      '&lt;p class="day-low"&gt;' + Math.round(daily.temperature_2m_min[i]) + "&amp;deg;&lt;/p&gt;" +
+      "&lt;/li&gt;";
+  }
+
+  html += "&lt;/ul&gt;";
+
+  results.innerHTML = html;
+  playFadeIn();
+}
+
+function playFadeIn() {
+  results.classList.remove("fade-in");
+  void results.offsetWidth;
+  results.classList.add("fade-in");
+}
+
+async function handleSearch() {
+  const cityName = cityInput.value.trim();
+
+  if (cityName === "") {
+    setStatus("Type a city name first.", "error");
+    return;
+  }
+
+  results.innerHTML = "";
+  setBusy(true);
+  setStatus("Looking up " + cityName, "loading");
+
+  try {
+    const place = await findCity(cityName);
+
+    setStatus("Fetching the forecast for " + place.name, "loading");
+    const daily = await getForecast(place.latitude, place.longitude);
+
+    renderForecast(place, daily);
+    setStatus("", null);
+  } catch (error) {
+    setStatus(error.message, "error");
+  } finally {
+    setBusy(false);
+  }
+}
+
+searchButton.addEventListener("click", handleSearch);
+
+cityInput.addEventListener("keydown", function (event) {
+  if (event.key === "Enter") {
+    handleSearch();
+  }
+});</code></pre>
+</div>
+<p>Now the empty state. In <code>index.html</code>, put a line inside the results container so the page is not blank on arrival:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">html</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-html">      &lt;div id="results"&gt;
+        &lt;p class="empty"&gt;Type a city above to see the week ahead.&lt;/p&gt;
+      &lt;/div&gt;</code></pre>
+</div>
+<p>And add the styles for the new states to the end of <code>style.css</code>:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">css</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-css">#status {
+  min-height: 24px;
+  margin: 0;
+  font-size: 14px;
+}
+
+#status.is-loading {
+  color: #5b7280;
+}
+
+#status.is-error {
+  color: #a11b1b;
+}
+
+.empty {
+  color: #5b7280;
+  margin: 0;
+}
+
+.search button:disabled {
+  background-color: #9db4bf;
+  cursor: not-allowed;
+}</code></pre>
+</div>
+<h2>What the new pieces do</h2>
+<p><strong><code>setStatus(message, type)</code></strong>
+One function that owns the status line. It sets the text and sets a class describing what kind of message it is, which lets CSS colour it differently. Having a single function responsible for a piece of the screen is a habit worth forming early: when the status behaves oddly, there is exactly one place to look.</p>
+<p>The <code>type ? &quot;is-&quot; + type : &quot;&quot;</code> part uses the <strong>conditional operator</strong>, a compact <code>if</code>. Read it as: if <code>type</code> has a value, use <code>&quot;is-&quot; + type</code>, otherwise use an empty piece of text. Passing <code>null</code> therefore clears the class.</p>
+<p>The class names begin with <code>is-</code> by convention, marking a class that describes a temporary state rather than a permanent kind of thing. It is a small readability habit with a good return.</p>
+<p><strong><code>setBusy(isBusy)</code></strong>
+Switches the whole interface between working and idle: disables the button so it cannot be pressed twice, changes its label so the change is visible, and disables the input so the text cannot be edited mid request. One function, one concept, called with <code>true</code> at the start and <code>false</code> at the end.</p>
+<p>Disabling the button matters more than it seems. Without it, an impatient person clicks five times, five requests go out, and five sets of results race each other to the screen in unpredictable order.</p>
+<p><strong><code>min-height: 24px</code> on the status line</strong>
+This is a small detail with a real effect. Without it, the status paragraph has zero height when empty, so the entire page jumps down when a message appears and back up when it clears. Reserving the space keeps everything still. Layout that shifts under the reader is one of the most irritating things an interface can do.</p>
+<p><strong><code>let response;</code> before the try block</strong>
+<code>let</code> is used here, not <code>const</code>, because the variable is declared first and assigned inside the <code>try</code>. Declaring it outside means it is still in scope on the lines below the block, where you check <code>response.ok</code>.</p>
+<p><strong>Why <code>fetch</code> gets its own small try</strong>
+Wrapping only the <code>fetch</code> call means you can turn a raw technical failure into a plain sentence about the connection. If you let it fall through to the outer <code>catch</code>, the user would see the browser&#39;s own wording, which is written for developers. Catching close to the problem lets you translate it into language the reader understands.</p>
+<p><strong><code>if (!data.results || data.results.length === 0)</code></strong>
+The <code>!</code> means &quot;not&quot;, and <code>||</code> means &quot;or&quot;. Read it as: if there is no results list at all, or there is one but it is empty, then there is nothing to show. Both cases are possible from this service, so both are checked. This is defensive coding, and it is what stops the confusing <code>undefined</code> error from Chapter 5.</p>
+<p><strong><code>results.innerHTML = &quot;&quot;</code> at the start of a search</strong>
+Clears the previous city&#39;s results before the new search begins. Without this, the old forecast stays on screen underneath a &quot;Loading&quot; message, which reads as though those numbers apply to the new city.</p>
+<p><strong><code>setStatus(&quot;&quot;, null)</code> on success</strong>
+The status message has done its job. Clearing it means the successful state is the data itself, not data plus a leftover message. Remove instructions once they are no longer needed.</p>
+<p><strong>The Enter key listener</strong>
+Anyone typing in a text box expects Enter to submit. <code>keydown</code> fires whenever a key goes down, and <code>event.key</code> tells you which one. This is three lines and it removes a real irritation. Small courtesies like this are most of what separates software that feels considered from software that does not.</p>
+<h2>Test every state deliberately</h2>
+<p>Do not assume this works. Check each state on purpose. This is a professional habit, not an optional exercise.</p>
+<p><strong>Empty:</strong> reload the page. You should see the invitation to type a city, not a blank area.</p>
+<p><strong>Loading:</strong> search for a real city and watch. The button greys out and reads &quot;Loading&quot;, the status line shows what is happening, then results appear. On a fast connection this flashes past. To see it properly, open the browser&#39;s developer tools, go to the Network tab, and set the throttling dropdown to a slow profile. Everything becomes visible in slow motion. This tool is how you check loading states properly, since your own connection is usually too good to reveal problems your users will hit.</p>
+<p><strong>City not found:</strong> search for <code>asdfgh</code>. You should get a red message naming what you searched for and suggesting you check the spelling.</p>
+<p><strong>Empty input:</strong> clear the box and press the button. You should be told to type a city first, with no request sent.</p>
+<p><strong>No connection:</strong> turn off your wifi and search. You should get the connection message, not a silent failure. Turn it back on and search again to confirm it recovers.</p>
+<p><strong>Double click:</strong> click the button twice quickly. The second click should do nothing, because the button is disabled.</p>
+<h2>Complete code at the end of this chapter</h2>
+<p><strong><code>index.html</code></strong></p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">html</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+    &lt;title&gt;Seven Day Weather&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;main&gt;
+      &lt;h1&gt;Seven Day Weather&lt;/h1&gt;
+      &lt;p&gt;Type a city and see the temperatures for the week ahead.&lt;/p&gt;
+
+      &lt;div class="search"&gt;
+        &lt;label for="city-input"&gt;City&lt;/label&gt;
+        &lt;input id="city-input" type="text" placeholder="Berlin"&gt;
+        &lt;button id="search-button" type="button"&gt;Show forecast&lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;p id="status"&gt;&lt;/p&gt;
+
+      &lt;div id="results"&gt;
+        &lt;p class="empty"&gt;Type a city above to see the week ahead.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/main&gt;
+
+    &lt;script src="script.js"&gt;&lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</div>
+<p><strong><code>style.css</code></strong></p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">css</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-css">body {
+  font-family: system-ui, sans-serif;
+  background-color: #f2f5f7;
+  color: #1c2b33;
+  margin: 0;
+  padding: 32px 16px;
+}
+
+main {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 32px;
+  margin: 0 0 8px;
+}
+
+.search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 24px 0;
+}
+
+.search input {
+  flex: 1 1 200px;
+  padding: 10px 12px;
+  font-size: 16px;
+  border: 1px solid #b9c6ce;
+  border-radius: 6px;
+  background-color: #ffffff;
+}
+
+.search button {
+  padding: 10px 16px;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  background-color: #0b6b8f;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.search button:hover {
+  background-color: #095670;
+}
+
+.search button:disabled {
+  background-color: #9db4bf;
+  cursor: not-allowed;
+}
+
+#status {
+  min-height: 24px;
+  margin: 0;
+  font-size: 14px;
+}
+
+#status.is-loading {
+  color: #5b7280;
+}
+
+#status.is-error {
+  color: #a11b1b;
+}
+
+#results {
+  margin-top: 24px;
+}
+
+.empty {
+  color: #5b7280;
+  margin: 0;
+}
+
+.place {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+
+.day-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.day {
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+}
+
+.day-name {
+  margin: 0 0 8px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.day-high {
+  margin: 0;
+  font-size: 22px;
+}
+
+.day-low {
+  margin: 0;
+  color: #5b7280;
+  font-size: 14px;
+}
+
+.fade-in {
+  animation: fade-in 400ms ease-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    animation: none;
+  }
+}</code></pre>
+</div>
+<p><strong><code>script.js</code></strong> is the full listing given above in this chapter.</p>
+<p>Your application is finished. Chapters 7 and 8 do not change a line of it. They put it on the internet.</p>
+<div class="demo-callout">
+  <p>See it running: <a href="demo/index.html">open the live demo</a>. It is the exact code from Chapter 6, working end to end.</p>
+</div>
+
+<h2>Common mistakes</h2>
+<p><strong>Error messages appear but are not red</strong>
+The class is applied but the CSS rule is missing or misspelled. Check <code>#status.is-error</code> and note there is no space between the two parts, because you are selecting an element that has both the id and the class.</p>
+<p><strong>The status message never clears after a successful search</strong>
+You left out <code>setStatus(&quot;&quot;, null)</code> after <code>renderForecast</code>.</p>
+<p><strong>The button stays disabled forever after an error</strong>
+Your <code>setBusy(false)</code> is inside the <code>try</code> block instead of <code>finally</code>. When an error is thrown, the rest of the <code>try</code> is skipped. That is exactly the situation <code>finally</code> exists for.</p>
+<p><strong><code>Uncaught (in promise) Error: ...</code></strong>
+An error was thrown but nobody caught it. Your <code>await</code> call is outside the <code>try</code> block.</p>
+<p><strong>The old results stay on screen during the next search</strong>
+<code>results.innerHTML = &quot;&quot;</code> is missing from the start of <code>handleSearch</code>.</p>
+<p><strong>The page jumps up and down as messages appear and disappear</strong>
+<code>min-height</code> on <code>#status</code> is missing.</p>
+<p><strong>Pressing Enter reloads the page and clears everything</strong>
+Your button or input is inside a <code>&lt;form&gt;</code> element without <code>type=&quot;button&quot;</code> on the button. In this project there is no form, so if you see this, one has crept in.</p>
+<p><strong>You cannot make the loading state appear long enough to see it</strong>
+Use the Network throttling setting in developer tools. Do not add an artificial delay to your code to make a spinner visible; that is a real habit some people fall into, and it makes the app slower for everyone.</p>
+<h2>By now you should be able to</h2>
+<ul class="checklist">
+<li><input id="check-06-1" type="checkbox"><label for="check-06-1">Name the four states of any data driven screen and say what each should show.</label></li>
+<li><input id="check-06-2" type="checkbox"><label for="check-06-2">Write an error message that says what happened and what to do next.</label></li>
+<li><input id="check-06-3" type="checkbox"><label for="check-06-3">Explain why <code>fetch</code> does not throw on a 404, and how <code>response.ok</code> covers it.</label></li>
+<li><input id="check-06-4" type="checkbox"><label for="check-06-4">Distinguish a network failure, a bad status, and an empty result, and handle each.</label></li>
+<li><input id="check-06-5" type="checkbox"><label for="check-06-5">Use <code>throw</code>, <code>try</code>, <code>catch</code> and <code>finally</code>, and say why cleanup belongs in <code>finally</code>.</label></li>
+<li><input id="check-06-6" type="checkbox"><label for="check-06-6">Disable controls during a request and explain what that prevents.</label></li>
+<li><input id="check-06-7" type="checkbox"><label for="check-06-7">Reserve space for messages so the layout does not jump.</label></li>
+<li><input id="check-06-8" type="checkbox"><label for="check-06-8">Deliberately test the empty, loading, error and success states of your own work.</label></li>
+</ul>
+<p>Next: <a href="07-git-and-github.html">Chapter 7, Git and GitHub</a></p>
+        </article>
+    <nav class="chapter-nav" aria-label="Chapter navigation">
+      <a class="nav-prev" href="05-talking-to-an-api.html"><span class="nav-direction">Previous</span>Talking to an API</a>
+      <a class="nav-next" href="07-git-and-github.html"><span class="nav-direction">Next</span>Git and GitHub</a>
+    </nav>
+
+      </main>
+    </div>
+    <script src="assets/copy.js"></script>
+  </body>
+</html>

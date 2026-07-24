@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/style.css">
+    <title>Chapter 3: Styling with CSS — Build and Publish Your First Website</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <div class="layout">
+    <details class="sidebar" open>
+      <summary class="sidebar-summary">Chapters</summary>
+      <a class="site-title" href="index.html">Build and Publish Your First Website</a>
+      <nav aria-label="Chapters">
+        <ol class="chapter-list">
+        <li><a href="index.html">Introduction</a></li>
+        <li><a href="01-setting-up-your-computer.html"><span class="chapter-number">1.</span> Setting up your computer</a></li>
+        <li><a href="02-your-first-html-file.html"><span class="chapter-number">2.</span> Your first HTML file</a></li>
+        <li><a href="03-styling-with-css.html" aria-current="page"><span class="chapter-number">3.</span> Styling with CSS</a></li>
+        <li><a href="04-adding-javascript.html"><span class="chapter-number">4.</span> Adding JavaScript</a></li>
+        <li><a href="05-talking-to-an-api.html"><span class="chapter-number">5.</span> Talking to an API</a></li>
+        <li><a href="06-loading-and-error-states.html"><span class="chapter-number">6.</span> Loading and error states</a></li>
+        <li><a href="07-git-and-github.html"><span class="chapter-number">7.</span> Git and GitHub</a></li>
+        <li><a href="08-publishing-with-github-pages.html"><span class="chapter-number">8.</span> Publishing with GitHub Pages</a></li>
+        <li><a href="09-where-to-go-next.html"><span class="chapter-number">9.</span> Where to go next</a></li>
+        </ol>
+      </nav>
+    </details>
+      <main id="content">
+        <article>
+<h1>Chapter 3: Styling with CSS</h1>
+<p>Your page works but looks like a legal document from 1996. In this chapter you write a second file that controls appearance, and you connect it to the first one. That connection is the single most important technical step in this chapter, so it gets its own section.</p>
+<h2>What CSS is</h2>
+<p><strong>CSS</strong> stands for Cascading Style Sheets. It is a separate language, with its own rules and its own file, whose only job is describing how things should look.</p>
+<p>The reason appearance lives in a separate file from content is worth understanding, because it is a principle you will meet again and again in software: <strong>separate what something is from how it looks</strong>. Your HTML says &quot;this is a heading&quot;. Your CSS says &quot;headings are 32 pixels and dark blue&quot;. Change your mind about the colour and you edit one line in one file, and every heading on every page changes at once. If the colour had been written inside the HTML next to each heading, you would be hunting through the whole site.</p>
+<h3>The shape of a CSS rule</h3>
+<p>Every rule has the same three parts:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">css</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-css">h1 {
+  font-size: 32px;
+  color: #1c2b33;
+}</code></pre>
+</div>
+<ul>
+<li><strong><code>h1</code></strong> is the <strong>selector</strong>. It answers &quot;which elements does this apply to?&quot; This one means every <code>h1</code> element on the page.</li>
+<li>The curly braces <code>{ }</code> hold the <strong>declaration block</strong>, the list of changes.</li>
+<li>Inside, each line is a <strong>declaration</strong>: a <strong>property</strong> (<code>font-size</code>), a colon, a <strong>value</strong> (<code>32px</code>), and a semicolon to end the line.</li>
+</ul>
+<p>The semicolon is not optional and forgetting it is the most common CSS mistake in existence. If a rule mysteriously stops working halfway down, look for a missing semicolon on the line above the point where things stopped.</p>
+<h3>Three kinds of selector</h3>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">css</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-css">h1        { }   /* every h1 element */
+.search   { }   /* every element with class="search" */
+#results  { }   /* the one element with id="results" */</code></pre>
+</div>
+<p>A plain word targets a tag. A dot targets a class. A hash targets an id. That is why Chapter 2 bothered to put classes and ids on things: you were labelling elements in advance so you could point at them now.</p>
+<p>The text between <code>/*</code> and <code>*/</code> is a <strong>comment</strong>. The browser ignores it entirely. Comments exist for humans reading the file later, and the human most likely to read your file later is you.</p>
+<h3>Why &quot;cascading&quot;</h3>
+<p>Several rules can apply to the same element at once, and they combine. If two rules set the same property to different values, the more specific selector wins, and if they are equally specific, the one written later in the file wins. That layering is the &quot;cascading&quot; in the name. For a file this small it will not cause you trouble, but it explains a symptom you will eventually hit: a style that refuses to apply because something more specific is overriding it.</p>
+<h2>Connecting the two files</h2>
+<p>Here is the part everything depends on. Your HTML file does not automatically know that <code>style.css</code> exists. Files in the same folder are not connected by proximity. You have to state the connection explicitly, inside the HTML, in the <code>head</code>.</p>
+<p>Add this one line to <code>index.html</code>, inside <code>&lt;head&gt;</code>, just above the <code>&lt;title&gt;</code> line:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">html</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-html">&lt;link rel="stylesheet" href="style.css"&gt;</code></pre>
+</div>
+<p>Read it as an instruction to the browser:</p>
+<ul>
+<li><strong><code>link</code></strong> means &quot;there is another file that belongs with this page&quot;.</li>
+<li><strong><code>rel=&quot;stylesheet&quot;</code></strong> describes the relationship: that other file is a stylesheet. This tells the browser what to do with it. A link can relate other kinds of file, so the browser needs to be told which kind this is.</li>
+<li><strong><code>href=&quot;style.css&quot;</code></strong> is where the file is. <code>href</code> stands for hypertext reference, which is a long way of saying &quot;address&quot;.</li>
+</ul>
+<p>The address <code>style.css</code> with nothing in front of it means &quot;a file called style.css sitting in the same folder as this HTML file&quot;. This is called a <strong>relative path</strong>, because it is described relative to where the current file is. If the file were inside a subfolder called <code>css</code>, you would write <code>href=&quot;css/style.css&quot;</code>.</p>
+<p>What happens next is worth picturing. When someone opens your page, the browser reads <code>index.html</code> from the top. When it reaches this <code>link</code> line it pauses, goes and fetches <code>style.css</code>, reads it, and then continues, applying those styles as it draws the page. Two separate files, two separate trips, one finished page.</p>
+<h2>Writing the stylesheet</h2>
+<p>Open <code>style.css</code> and write this.</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">css</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-css">body {
+  font-family: system-ui, sans-serif;
+  background-color: #f2f5f7;
+  color: #1c2b33;
+  margin: 0;
+  padding: 32px 16px;
+}
+
+main {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 32px;
+  margin: 0 0 8px;
+}
+
+.search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 24px 0;
+}
+
+.search input {
+  flex: 1 1 200px;
+  padding: 10px 12px;
+  font-size: 16px;
+  border: 1px solid #b9c6ce;
+  border-radius: 6px;
+  background-color: #ffffff;
+}
+
+.search button {
+  padding: 10px 16px;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  background-color: #0b6b8f;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.search button:hover {
+  background-color: #095670;
+}</code></pre>
+</div>
+<p>Save both files and reload the browser. The page now has a soft background, comfortable spacing, and a real button.</p>
+<h3>What each part is doing</h3>
+<p><strong><code>font-family: system-ui, sans-serif;</code></strong>
+A list of typefaces in order of preference. <code>system-ui</code> means &quot;whatever the operating system&#39;s own interface font is&quot;, which on a Mac is San Francisco. If that is unavailable, fall back to any sans serif font. Listing fallbacks is standard, because you cannot know what is installed on a stranger&#39;s computer.</p>
+<p><strong><code>background-color: #f2f5f7;</code></strong>
+That six character code is a <strong>hex colour</strong>. It is three pairs of digits giving the amount of red, green and blue, each from <code>00</code> (none) to <code>ff</code> (maximum). So <code>#ffffff</code> is white, <code>#000000</code> is black, and <code>#f2f5f7</code> is a very pale blue grey. You will get used to reading them faster than you expect.</p>
+<p><strong><code>margin: 0;</code> and <code>padding: 32px 16px;</code></strong>
+This is the most useful concept in CSS layout. Every element is a box, and that box has:</p>
+<ul>
+<li><strong>padding</strong>, the space <em>inside</em> the box, between the edge and the content;</li>
+<li><strong>border</strong>, the line drawn on the edge itself;</li>
+<li><strong>margin</strong>, the space <em>outside</em> the box, pushing other elements away.</li>
+</ul>
+<p>Padding is inside, margin is outside. Almost every spacing problem you will ever have comes down to using one where you meant the other.</p>
+<p>When two values are given, as in <code>32px 16px</code>, the first applies to top and bottom, the second to left and right. Browsers add a default margin to <code>body</code>, which is why the page content otherwise sits slightly away from the edge. Setting it to <code>0</code> takes control back.</p>
+<p><strong><code>max-width: 640px;</code> and <code>margin: 0 auto;</code></strong>
+<code>max-width</code> means &quot;grow to fill the space available, but never get wider than this&quot;. On a wide monitor a line of text stretching the full width is genuinely hard to read, because your eye loses its place returning to the start of the next line. <code>margin: 0 auto</code> then centres the block: zero margin top and bottom, and <code>auto</code> left and right, which tells the browser to split the leftover space equally on both sides.</p>
+<p>Together these two lines give you a readable column that still works on a phone. That is responsive design in its simplest honest form.</p>
+<p><strong><code>display: flex;</code></strong>
+By default, a <code>div</code> stacks its children vertically, one per line. <code>display: flex</code> switches it to a mode where children sit in a row, and gives you tools for arranging them. <code>gap: 8px</code> puts space between them without you having to add margins to each. <code>align-items: center</code> lines them up on their vertical centres so the label, box and button do not look ragged. <code>flex-wrap: wrap</code> allows them to drop onto a second line when there is not enough width, which is what saves this layout on a narrow phone.</p>
+<p><strong><code>flex: 1 1 200px;</code> on the input</strong>
+Roughly: this element would like to be 200 pixels wide, but it is allowed to grow to take up spare space and to shrink if space is tight. It is why the text box expands to fill the row while the button stays its natural size.</p>
+<p><strong><code>.search input</code></strong>
+Two selectors separated by a space means &quot;an input that is somewhere inside an element with class search&quot;. This is a <strong>descendant selector</strong>, and it lets you style things by where they are rather than labelling every single one.</p>
+<p><strong><code>border-radius: 6px;</code></strong>
+Rounds the corners. Small values look considered, large values look playful. This is a taste decision, not a technical one.</p>
+<p><strong><code>cursor: pointer;</code></strong>
+Changes the mouse pointer to the little hand when hovering the button. Browsers do this automatically for links but not for buttons, so you add it yourself. It is a small signal that says &quot;this is clickable&quot;, and leaving it out makes a page feel subtly dead.</p>
+<p><strong><code>.search button:hover</code></strong>
+The <code>:hover</code> part is a <strong>pseudo class</strong>, an extra condition on the selector. This rule means &quot;a button inside <code>.search</code>, but only while the mouse is over it&quot;. Give people visible feedback when they point at something interactive. It costs one rule and it makes an interface feel responsive.</p>
+<h2>Complete code at the end of this chapter</h2>
+<p><strong><code>index.html</code></strong></p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">html</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+    &lt;title&gt;Seven Day Weather&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;main&gt;
+      &lt;h1&gt;Seven Day Weather&lt;/h1&gt;
+      &lt;p&gt;Type a city and see the temperatures for the week ahead.&lt;/p&gt;
+
+      &lt;div class="search"&gt;
+        &lt;label for="city-input"&gt;City&lt;/label&gt;
+        &lt;input id="city-input" type="text" placeholder="Berlin"&gt;
+        &lt;button id="search-button" type="button"&gt;Show forecast&lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;p id="status"&gt;&lt;/p&gt;
+
+      &lt;div id="results"&gt;&lt;/div&gt;
+    &lt;/main&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</div>
+<p><strong><code>style.css</code></strong></p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">css</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-css">body {
+  font-family: system-ui, sans-serif;
+  background-color: #f2f5f7;
+  color: #1c2b33;
+  margin: 0;
+  padding: 32px 16px;
+}
+
+main {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 32px;
+  margin: 0 0 8px;
+}
+
+.search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 24px 0;
+}
+
+.search input {
+  flex: 1 1 200px;
+  padding: 10px 12px;
+  font-size: 16px;
+  border: 1px solid #b9c6ce;
+  border-radius: 6px;
+  background-color: #ffffff;
+}
+
+.search button {
+  padding: 10px 16px;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  background-color: #0b6b8f;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.search button:hover {
+  background-color: #095670;
+}</code></pre>
+</div>
+<p><code>script.js</code> is still empty.</p>
+<h2>Common mistakes</h2>
+<p><strong>Nothing changed at all after adding the CSS</strong>
+Work through these in order. Is the <code>link</code> line inside <code>&lt;head&gt;</code>? Is the filename spelled exactly <code>style.css</code>, matching the real file including case? Are the HTML file and the CSS file in the same folder? Did you save both files? Did you reload the browser? In practice it is almost always a spelling mismatch or an unsaved file.</p>
+<p><strong>Some styles apply and then everything below stops working</strong>
+A missing semicolon or an unclosed brace. CSS does not report errors; it silently ignores what it cannot parse and carries on. Scroll up from the first rule that stopped working and check the punctuation on every line above it.</p>
+<p><strong><code>background: #f2f5f7</code> written without the <code>#</code></strong>
+A hex colour needs the hash. Without it the value is meaningless and the declaration is discarded silently.</p>
+<p><strong>The page looks correct on your Mac but enormous on your phone</strong>
+Your <code>&lt;meta name=&quot;viewport&quot;&gt;</code> line from Chapter 2 is missing.</p>
+<p><strong>Everything is crammed against the left edge</strong>
+You styled <code>body</code> but forgot the <code>main</code> rule with <code>max-width</code> and <code>margin: 0 auto</code>.</p>
+<p><strong>You changed a colour and it did not take effect</strong>
+Another rule later in the file, or with a more specific selector, is overriding it. Right click the element in your browser and choose Inspect. The panel that opens shows every rule affecting that element, with overridden ones crossed out. This tool will save you hours over the coming years; get familiar with it now.</p>
+<h2>By now you should be able to</h2>
+<ul class="checklist">
+<li><input id="check-03-1" type="checkbox"><label for="check-03-1">Explain why appearance lives in a separate file from content.</label></li>
+<li><input id="check-03-2" type="checkbox"><label for="check-03-2">Write a CSS rule and name its three parts.</label></li>
+<li><input id="check-03-3" type="checkbox"><label for="check-03-3">Choose between a tag, class and id selector.</label></li>
+<li><input id="check-03-4" type="checkbox"><label for="check-03-4">Explain exactly what <code>&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;</code> does and why it is required.</label></li>
+<li><input id="check-03-5" type="checkbox"><label for="check-03-5">Describe the difference between padding and margin.</label></li>
+<li><input id="check-03-6" type="checkbox"><label for="check-03-6">Centre a column of content and cap its width.</label></li>
+<li><input id="check-03-7" type="checkbox"><label for="check-03-7">Put elements in a row using flex, with spacing between them.</label></li>
+<li><input id="check-03-8" type="checkbox"><label for="check-03-8">Open your browser&#39;s Inspect panel and see which rules apply to an element.</label></li>
+</ul>
+<p>Next: <a href="04-adding-javascript.html">Chapter 4, Adding JavaScript</a></p>
+        </article>
+    <nav class="chapter-nav" aria-label="Chapter navigation">
+      <a class="nav-prev" href="02-your-first-html-file.html"><span class="nav-direction">Previous</span>Your first HTML file</a>
+      <a class="nav-next" href="04-adding-javascript.html"><span class="nav-direction">Next</span>Adding JavaScript</a>
+    </nav>
+
+      </main>
+    </div>
+    <script src="assets/copy.js"></script>
+  </body>
+</html>

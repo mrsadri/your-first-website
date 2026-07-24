@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/style.css">
+    <title>Chapter 9: Where to go next — Build and Publish Your First Website</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <div class="layout">
+    <details class="sidebar" open>
+      <summary class="sidebar-summary">Chapters</summary>
+      <a class="site-title" href="index.html">Build and Publish Your First Website</a>
+      <nav aria-label="Chapters">
+        <ol class="chapter-list">
+        <li><a href="index.html">Introduction</a></li>
+        <li><a href="01-setting-up-your-computer.html"><span class="chapter-number">1.</span> Setting up your computer</a></li>
+        <li><a href="02-your-first-html-file.html"><span class="chapter-number">2.</span> Your first HTML file</a></li>
+        <li><a href="03-styling-with-css.html"><span class="chapter-number">3.</span> Styling with CSS</a></li>
+        <li><a href="04-adding-javascript.html"><span class="chapter-number">4.</span> Adding JavaScript</a></li>
+        <li><a href="05-talking-to-an-api.html"><span class="chapter-number">5.</span> Talking to an API</a></li>
+        <li><a href="06-loading-and-error-states.html"><span class="chapter-number">6.</span> Loading and error states</a></li>
+        <li><a href="07-git-and-github.html"><span class="chapter-number">7.</span> Git and GitHub</a></li>
+        <li><a href="08-publishing-with-github-pages.html"><span class="chapter-number">8.</span> Publishing with GitHub Pages</a></li>
+        <li><a href="09-where-to-go-next.html" aria-current="page"><span class="chapter-number">9.</span> Where to go next</a></li>
+        </ol>
+      </nav>
+    </details>
+      <main id="content">
+        <article>
+<h1>Chapter 9: Where to go next</h1>
+<p>You started with an empty folder and a slight fear of the Terminal. You now have a website on the internet that fetches live data from a weather service and behaves sensibly when things go wrong.</p>
+<p>This chapter is about what you actually learned, what to do with the project next, and where to go from here.</p>
+<h2>What you now know</h2>
+<p>Not &quot;what you did&quot;. What you know, which is different and much more portable.</p>
+<p><strong>How the web is put together.</strong> Structure in HTML, appearance in CSS, behaviour in JavaScript. Three files, three concerns, connected by two lines in the head and body of a page. This model does not change as projects grow. Large applications are built from the same three ingredients with more machinery around them.</p>
+<p><strong>How to make a browser do something.</strong> Find an element, listen for an event, run a function, change the page. Every interactive thing you have ever used is that pattern repeated.</p>
+<p><strong>How programs talk to each other.</strong> A request goes out to an address with parameters, a response comes back with a status code and JSON, and you read values out of the structure. That is the same regardless of whether you are asking for weather, payments or maps. You also learned why asynchronous code exists, which is one of the genuinely hard ideas in programming, and you learned it by needing it rather than by reading about it.</p>
+<p><strong>That the failure cases are the work.</strong> The happy path took a few lines. Empty, loading and error states took as many again. That ratio is normal, and noticing it puts you ahead of a lot of people who have been writing code for longer.</p>
+<p><strong>How to keep and share work.</strong> Commit history, a remote copy, and a public address, updated by pushing. That is how software is shipped, from a weekend project to an enormous team.</p>
+<h2>Make it yours</h2>
+<p>The best next step is not a new tutorial. It is changing this project, on your own, without instructions. You will get stuck, and getting unstuck is the skill.</p>
+<p>In rough order of difficulty:</p>
+<p><strong>Show what the weather actually is.</strong> You are only showing temperatures. Open-Meteo can also return <code>weather_code</code> in the <code>daily</code> list, a number meaning clear, cloudy, rain, snow and so on. Add it to the <code>daily=</code> parameter, then write a function that turns the number into a word or an emoji. Documentation for the codes is on the Open-Meteo site.</p>
+<p><strong>Add a unit switch.</strong> Add <code>&amp;temperature_unit=fahrenheit</code> to the forecast address and offer a toggle. Think about what should happen to results already on screen when the unit changes.</p>
+<p><strong>Remember the last city.</strong> Look up <code>localStorage</code>. Save the city on a successful search and load it automatically next time the page opens. This is your first taste of state that survives a reload.</p>
+<p><strong>Handle ambiguous places.</strong> There is more than one Springfield. Ask for <code>count=5</code> in the lookup and, when several come back, show them and let the visitor choose. This is a real product decision as much as a coding one.</p>
+<p><strong>Rebuild the results without <code>innerHTML</code>.</strong> As Chapter 5 warned, building HTML from text is not the safe way. Learn <code>document.createElement</code>, <code>textContent</code> and <code>append</code>, and rewrite <code>renderForecast</code> to build elements instead of strings. Do this one. It is the difference between code that works and code you would let someone else rely on.</p>
+<p><strong>Add a proper loading skeleton.</strong> Instead of a text message, show seven grey placeholder cards in the shape of the results. Watch how much faster the app feels even though nothing about the speed changed.</p>
+<h2>What to learn next</h2>
+<p>A rough order, with reasons rather than just names.</p>
+<p><strong>Finish JavaScript properly.</strong> You met variables, functions, conditions, loops, events, promises and error handling by using them. Now learn them deliberately: arrays and their methods like <code>map</code> and <code>filter</code>, objects, and modern syntax such as template literals and destructuring, which would have made several parts of your code much shorter. The Mozilla Developer Network at <code>developer.mozilla.org</code> is the reference professionals actually use, and it is free.</p>
+<p><strong>Learn CSS layout properly.</strong> You used flexbox and grid at a beginner level. They repay real study, along with responsive design and CSS custom properties, which let you define colours once and reuse them by name.</p>
+<p><strong>Learn to read documentation.</strong> You followed instructions here. Next time, get a new API working from its own documentation with nobody explaining it. That single skill is worth more than any framework.</p>
+<p><strong>Learn accessibility.</strong> You have already touched it: real labels, <code>lang</code>, respecting reduced motion. Go further into keyboard navigation, focus, colour contrast, and how screen readers announce changing content. Your status messages, for example, are invisible to a screen reader user because nothing tells it they changed. Look up <code>aria-live</code>.</p>
+<p><strong>Then, and only then, look at frameworks.</strong> React, Vue, Svelte and others exist to manage complexity that this project does not have. They are worth learning when you feel the pain they solve, which usually arrives when you are managing many pieces of changing data at once. Learning them before the fundamentals means you will not be able to tell whether a problem is yours or the framework&#39;s.</p>
+<p><strong>Learn a bit more Git.</strong> Branching, merging, and <code>git revert</code> when you need to undo something. Branching in particular changes how you work: you can try an idea without endangering the version that works.</p>
+<h2>When you get stuck</h2>
+<p>You will, constantly, and the difference between people who keep going and people who stop is mostly method rather than talent.</p>
+<ol>
+<li><strong>Read the error message.</strong> All of it, slowly. Beginners look away from errors. Errors are the most helpful thing on the screen, and they usually name the file and the line.</li>
+<li><strong>Check the Console and the Network tab.</strong> Between them they answer most questions: did my code run, did the request go out, what came back.</li>
+<li><strong>Print things.</strong> <code>console.log</code> before and after the suspicious line. Confirm what a value actually is instead of what you assume it is.</li>
+<li><strong>Cut it down.</strong> Comment out parts until it works, then add them back one at a time. The last thing you added is the problem.</li>
+<li><strong>Search the exact error text</strong>, with anything specific to you removed. Someone has hit it before.</li>
+<li><strong>Explain the problem out loud</strong> to a person, a pet or a rubber duck. Describing it in complete sentences finds the answer surprisingly often, because it forces you to state your assumptions.</li>
+<li><strong>Then ask.</strong> When you do, include what you expected, what happened, the exact error, and what you have already tried. You will get a better answer, faster.</li>
+</ol>
+<h2>One last thing</h2>
+<p>The gap between &quot;I have never coded&quot; and &quot;I have published a website that calls an API and handles its own errors&quot; is the widest gap in this whole field, and you have crossed it.</p>
+<p>Everything after this is variation. Bigger projects, better tools, more people, but the same loop: make something small, see what breaks, understand why, fix it, save your work, ship it.</p>
+<p>Go and change something in your weather site. That is the next chapter, and you are writing it.</p>
+<h2>By now you should be able to</h2>
+<ul class="checklist">
+<li><input id="check-09-1" type="checkbox"><label for="check-09-1">Describe what you built without reciting steps, in terms of the ideas involved.</label></li>
+<li><input id="check-09-2" type="checkbox"><label for="check-09-2">Choose a next feature and start it without a tutorial telling you how.</label></li>
+<li><input id="check-09-3" type="checkbox"><label for="check-09-3">Find and read official documentation for something you have not used before.</label></li>
+<li><input id="check-09-4" type="checkbox"><label for="check-09-4">Work through a bug methodically instead of guessing.</label></li>
+<li><input id="check-09-5" type="checkbox"><label for="check-09-5">Ask a good question when you are stuck.</label></li>
+<li><input id="check-09-6" type="checkbox"><label for="check-09-6">Explain why frameworks exist, and why you do not need one yet.</label></li>
+</ul>
+<p>Back to the <a href="index.html">table of contents</a>.</p>
+        </article>
+    <nav class="chapter-nav" aria-label="Chapter navigation">
+      <a class="nav-prev" href="08-publishing-with-github-pages.html"><span class="nav-direction">Previous</span>Publishing with GitHub Pages</a>
+    </nav>
+
+      </main>
+    </div>
+    <script src="assets/copy.js"></script>
+  </body>
+</html>

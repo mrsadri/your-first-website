@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/style.css">
+    <title>Chapter 4: Adding JavaScript — Build and Publish Your First Website</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <div class="layout">
+    <details class="sidebar" open>
+      <summary class="sidebar-summary">Chapters</summary>
+      <a class="site-title" href="index.html">Build and Publish Your First Website</a>
+      <nav aria-label="Chapters">
+        <ol class="chapter-list">
+        <li><a href="index.html">Introduction</a></li>
+        <li><a href="01-setting-up-your-computer.html"><span class="chapter-number">1.</span> Setting up your computer</a></li>
+        <li><a href="02-your-first-html-file.html"><span class="chapter-number">2.</span> Your first HTML file</a></li>
+        <li><a href="03-styling-with-css.html"><span class="chapter-number">3.</span> Styling with CSS</a></li>
+        <li><a href="04-adding-javascript.html" aria-current="page"><span class="chapter-number">4.</span> Adding JavaScript</a></li>
+        <li><a href="05-talking-to-an-api.html"><span class="chapter-number">5.</span> Talking to an API</a></li>
+        <li><a href="06-loading-and-error-states.html"><span class="chapter-number">6.</span> Loading and error states</a></li>
+        <li><a href="07-git-and-github.html"><span class="chapter-number">7.</span> Git and GitHub</a></li>
+        <li><a href="08-publishing-with-github-pages.html"><span class="chapter-number">8.</span> Publishing with GitHub Pages</a></li>
+        <li><a href="09-where-to-go-next.html"><span class="chapter-number">9.</span> Where to go next</a></li>
+        </ol>
+      </nav>
+    </details>
+      <main id="content">
+        <article>
+<h1>Chapter 4: Adding JavaScript</h1>
+<p>Your page has structure and appearance. It does not do anything. Pressing the button achieves precisely nothing, because nothing has been told to listen for the press.</p>
+<p>This chapter adds the third file and the third idea: behaviour.</p>
+<h2>What JavaScript is</h2>
+<p><strong>JavaScript</strong> is a full programming language that runs inside the browser. Where HTML describes what exists and CSS describes how it looks, JavaScript describes what happens.</p>
+<p>It can read what a visitor typed, change text on the page, add and remove elements, react to clicks and key presses, and, from Chapter 5 onwards, go and fetch data from another computer over the internet.</p>
+<p>The mental model to hold: HTML and CSS are read once when the page loads and then they sit there. JavaScript keeps running the whole time the page is open, waiting for things to happen.</p>
+<h2>Connecting the third file</h2>
+<p>Same problem as Chapter 3: the HTML does not know <code>script.js</code> exists until you say so. But the tag and its position are different.</p>
+<p>Add this line to <code>index.html</code>, immediately before the closing <code>&lt;/body&gt;</code> tag:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">html</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-html">    &lt;script src="script.js"&gt;&lt;/script&gt;</code></pre>
+</div>
+<p><code>src</code> stands for source, and works exactly like <code>href</code> did: a relative path to a file in the same folder.</p>
+<p>Two things about this line surprise people.</p>
+<p><strong>Why it needs a closing tag.</strong> A <code>script</code> element can hold code written directly between its tags. Because of that possibility, it always requires a closing tag, even when you have used <code>src</code> and left the middle empty. Writing <code>&lt;script src=&quot;script.js&quot;&gt;</code> alone will break your page in confusing ways.</p>
+<p><strong>Why it goes at the bottom.</strong> The browser reads the HTML from top to bottom, building the page as it goes. If the script ran while it was still near the top, the button would not exist yet, and your code would go looking for a button that has not been created. By putting the script last, you guarantee everything it needs is already there. This is the cause of a large share of &quot;it says my element is null&quot; problems, and putting the script at the bottom avoids it entirely.</p>
+<h2>Three ideas before you write code</h2>
+<p><strong>Variables.</strong> A variable is a name for a value, so you can refer to it later.</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">js</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-js">const cityInput = document.getElementById("city-input");</code></pre>
+</div>
+<p><code>const</code> creates a name that will not be reassigned. There is also <code>let</code> for names whose value changes. Prefer <code>const</code> and only reach for <code>let</code> when you actually need to change the value; it makes your intent obvious to whoever reads the code.</p>
+<p><strong>Finding elements.</strong> <code>document</code> represents your whole page. <code>document.getElementById(&quot;city-input&quot;)</code> searches it for the element whose id is <code>city-input</code> and hands it back to you. This is exactly why you put ids on things in Chapter 2. Without an id you have nothing to grab.</p>
+<p><strong>Functions and events.</strong> A <strong>function</strong> is a block of instructions with a name, saved up to be run later rather than immediately. An <strong>event</strong> is something that happens: a click, a key press, a page finishing loading. You connect the two by saying &quot;when this event happens on this element, run this function&quot;. That connection is called an <strong>event listener</strong>, and it is the heart of how interactive pages work.</p>
+<h2>Writing the script</h2>
+<p>Open <code>script.js</code> and write this:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">js</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-js">const cityInput = document.getElementById("city-input");
+const searchButton = document.getElementById("search-button");
+const results = document.getElementById("results");
+
+function handleSearch() {
+  const cityName = cityInput.value.trim();
+
+  if (cityName === "") {
+    alert("Type a city name first.");
+    return;
+  }
+
+  alert("You asked for the weather in " + cityName);
+
+  results.textContent = "The forecast for " + cityName + " will appear here.";
+  playFadeIn();
+}
+
+function playFadeIn() {
+  results.classList.remove("fade-in");
+  void results.offsetWidth;
+  results.classList.add("fade-in");
+}
+
+searchButton.addEventListener("click", handleSearch);</code></pre>
+</div>
+<p>Save, reload, type a city and press the button. A dialog appears. Dismiss it and a line of text has appeared below, fading gently into place.</p>
+<p>That is your first working interaction. Take a moment with it, because everything in the rest of the tutorial is a variation on this shape: something happens, code runs, the page changes.</p>
+<h3>Reading the code line by line</h3>
+<p><strong>The three <code>const</code> lines at the top</strong>
+Find the three elements you will need and keep a reference to each. Doing this once at the top, rather than searching the page again inside every function, is both faster and easier to read.</p>
+<p><strong><code>cityInput.value</code></strong>
+Every input element has a <code>value</code> property holding whatever is currently typed in it. Reading it gives you the text. Setting it would change what is in the box.</p>
+<p><strong><code>.trim()</code></strong>
+Removes spaces from the start and end of the text. People type stray spaces constantly, especially on phones where autocorrect adds one after a word. Without <code>trim</code>, a search for <code>&quot;Berlin &quot;</code> may fail against a service expecting <code>&quot;Berlin&quot;</code>. Trimming input is a habit worth forming immediately.</p>
+<p><strong><code>if (cityName === &quot;&quot;) { ... }</code></strong>
+An <code>if</code> statement runs the block in braces only when the condition in parentheses is true. <code>===</code> means &quot;is exactly equal to&quot;. Note that it is three equals signs; one is assignment and two is a looser comparison you should avoid. <code>&quot;&quot;</code> is an empty piece of text, so this reads: if the trimmed text is empty, do the following.</p>
+<p><strong><code>alert(...)</code></strong>
+Shows a blocking dialog box. It is crude, it freezes the whole page until dismissed, and no real website should use it for anything a user sees. It is included here for one reason: it is the fastest possible way to prove that your code ran. When you are learning, &quot;did this line execute at all?&quot; is a question you will ask constantly, and <code>alert</code> answers it instantly. In Chapter 6 you will replace both of these alerts with proper on page messages, which is how it should be done.</p>
+<p><strong><code>return;</code></strong>
+Stops the function immediately. Nothing after it runs. Here it means: the box was empty, we have complained about it, there is no point continuing. This pattern, checking for a bad case and leaving early, keeps the rest of the function simple because by the time you get past it you know you have a real value.</p>
+<p><strong><code>+</code> between pieces of text</strong>
+Joins them end to end. <code>&quot;Hello &quot; + &quot;world&quot;</code> produces <code>&quot;Hello world&quot;</code>. Watch your spaces, since <code>&quot;Hello&quot; + &quot;world&quot;</code> gives <code>&quot;Helloworld&quot;</code>.</p>
+<p><strong><code>results.textContent = &quot;...&quot;</code></strong>
+<code>textContent</code> is the text inside an element. Reading it tells you what is there; assigning to it replaces the contents. This is the simplest way to change what is on a page, and you just changed your page from JavaScript.</p>
+<p><strong><code>searchButton.addEventListener(&quot;click&quot;, handleSearch);</code></strong>
+The connection. Read it as: on <code>searchButton</code>, listen for the <code>click</code> event, and when it happens, run <code>handleSearch</code>.</p>
+<p>Notice there are no parentheses after <code>handleSearch</code> here. <code>handleSearch()</code> with parentheses means &quot;run this function right now and use its result&quot;. <code>handleSearch</code> without them means &quot;the function itself&quot;. You are handing over the function so the browser can run it later. Adding parentheses by mistake makes the code run once immediately on page load and then never again on click, which is a genuinely confusing bug the first time you meet it.</p>
+<h2>The motion</h2>
+<p>You called <code>playFadeIn()</code>, but you have not defined what fading in looks like. Motion is appearance, so it belongs in CSS. JavaScript&#39;s job is only to decide <em>when</em>.</p>
+<p>Add this to the end of <code>style.css</code>:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">css</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-css">#results {
+  margin-top: 24px;
+}
+
+.fade-in {
+  animation: fade-in 400ms ease-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    animation: none;
+  }
+}</code></pre>
+</div>
+<p><strong><code>@keyframes fade-in { from { } to { } }</code></strong>
+Defines an animation and gives it the name <code>fade-in</code>. <code>from</code> is the starting state and <code>to</code> is the ending state. The browser works out every frame in between for you.</p>
+<p><strong><code>opacity: 0</code> to <code>opacity: 1</code></strong>
+Opacity is how solid something is. Zero is fully transparent, one is fully solid. So the element starts invisible and becomes visible.</p>
+<p><strong><code>transform: translateY(8px)</code> to <code>translateY(0)</code></strong>
+Moves the element 8 pixels down at the start and back to its true position at the end, so it appears to drift upward into place. Fading alone is fine; a small movement alongside it reads as more intentional. Keep the distance small. Large movements draw attention to the animation rather than to the content.</p>
+<p><strong><code>animation: fade-in 400ms ease-out;</code></strong>
+Applies the named animation whenever an element has this class: run <code>fade-in</code>, take 400 milliseconds, and use <code>ease-out</code> timing, which starts quickly and slows at the end. That deceleration is what makes motion feel physical rather than mechanical. Four hundred milliseconds is a good default. Much longer and the interface feels sluggish.</p>
+<p><strong><code>@media (prefers-reduced-motion: reduce)</code></strong>
+A <strong>media query</strong> applies a set of rules only under certain conditions. This one asks the operating system whether the person has switched on the reduce motion accessibility setting, and if they have, it removes the animation. Some people get motion sick or find animation distracting to the point of being unusable, and they have told their computer so. Respecting that takes three lines. Include them in everything you ever build.</p>
+<h3>The strange line in the middle</h3>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">js</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-js">results.classList.remove("fade-in");
+void results.offsetWidth;
+results.classList.add("fade-in");</code></pre>
+</div>
+<p><code>classList</code> is the list of CSS classes on an element, and it has <code>add</code>, <code>remove</code>, <code>toggle</code> and <code>contains</code>. Adding a class from JavaScript is how you connect behaviour back to appearance: the code decides when, the stylesheet decides what.</p>
+<p>The awkward part is the middle line. An animation runs once when the class is added. If the class is already there from a previous search, adding it again changes nothing and no animation plays. So you remove it first. But browsers batch up changes for efficiency, and remove followed immediately by add gets collapsed into no change at all.</p>
+<p>Reading <code>offsetWidth</code> asks the browser a question it cannot answer without laying the page out right now. That forces the pending change to be applied, so the removal genuinely happens before the addition. <code>void</code> in front simply says &quot;I am reading this for the side effect and discarding the answer&quot;.</p>
+<p>You do not need to memorise this. You do need to know it exists, because the first time you write an animation that plays once and then never again, you will remember there was a trick, and you will find it.</p>
+<h2>Complete code at the end of this chapter</h2>
+<p><strong><code>index.html</code></strong></p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">html</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+    &lt;title&gt;Seven Day Weather&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;main&gt;
+      &lt;h1&gt;Seven Day Weather&lt;/h1&gt;
+      &lt;p&gt;Type a city and see the temperatures for the week ahead.&lt;/p&gt;
+
+      &lt;div class="search"&gt;
+        &lt;label for="city-input"&gt;City&lt;/label&gt;
+        &lt;input id="city-input" type="text" placeholder="Berlin"&gt;
+        &lt;button id="search-button" type="button"&gt;Show forecast&lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;p id="status"&gt;&lt;/p&gt;
+
+      &lt;div id="results"&gt;&lt;/div&gt;
+    &lt;/main&gt;
+
+    &lt;script src="script.js"&gt;&lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</div>
+<p><strong><code>style.css</code></strong></p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">css</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-css">body {
+  font-family: system-ui, sans-serif;
+  background-color: #f2f5f7;
+  color: #1c2b33;
+  margin: 0;
+  padding: 32px 16px;
+}
+
+main {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 32px;
+  margin: 0 0 8px;
+}
+
+.search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 24px 0;
+}
+
+.search input {
+  flex: 1 1 200px;
+  padding: 10px 12px;
+  font-size: 16px;
+  border: 1px solid #b9c6ce;
+  border-radius: 6px;
+  background-color: #ffffff;
+}
+
+.search button {
+  padding: 10px 16px;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  background-color: #0b6b8f;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.search button:hover {
+  background-color: #095670;
+}
+
+#results {
+  margin-top: 24px;
+}
+
+.fade-in {
+  animation: fade-in 400ms ease-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    animation: none;
+  }
+}</code></pre>
+</div>
+<p><strong><code>script.js</code></strong></p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">js</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-js">const cityInput = document.getElementById("city-input");
+const searchButton = document.getElementById("search-button");
+const results = document.getElementById("results");
+
+function handleSearch() {
+  const cityName = cityInput.value.trim();
+
+  if (cityName === "") {
+    alert("Type a city name first.");
+    return;
+  }
+
+  alert("You asked for the weather in " + cityName);
+
+  results.textContent = "The forecast for " + cityName + " will appear here.";
+  playFadeIn();
+}
+
+function playFadeIn() {
+  results.classList.remove("fade-in");
+  void results.offsetWidth;
+  results.classList.add("fade-in");
+}
+
+searchButton.addEventListener("click", handleSearch);</code></pre>
+</div>
+<h2>How to see errors</h2>
+<p>From here on your code can fail silently, so you need to be able to see what went wrong. Every browser has a built in panel for this.</p>
+<p>In your browser, right click anywhere on the page and choose <strong>Inspect</strong>, then click the <strong>Console</strong> tab. Alternatively press <code>Command + Option + J</code> in Chrome or <code>Command + Option + C</code> in Safari, after enabling the Develop menu in Safari&#39;s settings.</p>
+<p>The Console is where JavaScript reports its problems. If your code does nothing and you do not know why, the answer is nearly always sitting there in red.</p>
+<p>You can also print your own messages to it:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">js</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-js">console.log("The city was:", cityName);</code></pre>
+</div>
+<p>Nothing appears on the page, but the value shows up in the Console. This is the single most useful debugging technique in web development, and professionals use it every day.</p>
+<h2>Common mistakes</h2>
+<p><strong><code>Uncaught TypeError: Cannot read properties of null (reading &#39;addEventListener&#39;)</code></strong>
+Read it as: you asked for an element, got nothing back, and then tried to use that nothing. Either the id in your JavaScript does not exactly match the id in your HTML, including capital letters, or your <code>&lt;script&gt;</code> tag is in the <code>head</code> instead of at the bottom of the <code>body</code> and the element did not exist yet when the code ran.</p>
+<p><strong>Nothing at all happens when you click</strong>
+Check the Console first. If it is empty, your <code>script.js</code> is probably not connected: confirm the <code>&lt;script src=&quot;script.js&quot;&gt;&lt;/script&gt;</code> line exists, is spelled correctly, and has a closing tag.</p>
+<p><strong>The alert fires once as soon as the page loads, and never on click</strong>
+You wrote <code>addEventListener(&quot;click&quot;, handleSearch())</code> with parentheses. Remove them.</p>
+<p><strong><code>Uncaught SyntaxError: Unexpected token</code></strong>
+A missing bracket, brace or quote. The Console tells you the line number. The real mistake is often on the line before the one reported, because that is where the thing you failed to close was opened.</p>
+<p><strong>The animation plays the first time and never again</strong>
+You left out the <code>void results.offsetWidth</code> line, or the class was never removed.</p>
+<p><strong>The text appears but does not fade</strong>
+The class name in JavaScript and the selector in CSS do not match, or you forgot to save <code>style.css</code>.</p>
+<p><strong>Your code works but the Console shows a warning about the file being loaded twice</strong>
+You added the <code>script</code> tag in both the head and the body. Keep only the one at the bottom.</p>
+<h2>By now you should be able to</h2>
+<ul class="checklist">
+<li><input id="check-04-1" type="checkbox"><label for="check-04-1">Explain the roles of HTML, CSS and JavaScript in one sentence each.</label></li>
+<li><input id="check-04-2" type="checkbox"><label for="check-04-2">Link a JavaScript file to a page, and say why the tag goes at the bottom of the body.</label></li>
+<li><input id="check-04-3" type="checkbox"><label for="check-04-3">Store an element in a variable using <code>getElementById</code>.</label></li>
+<li><input id="check-04-4" type="checkbox"><label for="check-04-4">Read what a visitor typed with <code>.value</code>, and clean it up with <code>.trim()</code>.</label></li>
+<li><input id="check-04-5" type="checkbox"><label for="check-04-5">Write a function and attach it to a click with <code>addEventListener</code>.</label></li>
+<li><input id="check-04-6" type="checkbox"><label for="check-04-6">Explain why the function name has no parentheses in that call.</label></li>
+<li><input id="check-04-7" type="checkbox"><label for="check-04-7">Change text on the page from code.</label></li>
+<li><input id="check-04-8" type="checkbox"><label for="check-04-8">Trigger a CSS animation by adding a class from JavaScript.</label></li>
+<li><input id="check-04-9" type="checkbox"><label for="check-04-9">Open the Console and use <code>console.log</code> to inspect a value.</label></li>
+</ul>
+<p>Next: <a href="05-talking-to-an-api.html">Chapter 5, Talking to an API</a></p>
+        </article>
+    <nav class="chapter-nav" aria-label="Chapter navigation">
+      <a class="nav-prev" href="03-styling-with-css.html"><span class="nav-direction">Previous</span>Styling with CSS</a>
+      <a class="nav-next" href="05-talking-to-an-api.html"><span class="nav-direction">Next</span>Talking to an API</a>
+    </nav>
+
+      </main>
+    </div>
+    <script src="assets/copy.js"></script>
+  </body>
+</html>
