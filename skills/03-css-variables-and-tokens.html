@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>(function(){try{var t=localStorage.getItem("bde-theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script>
+    <link rel="stylesheet" href="../assets/style.css">
+    <title>Skill 03: CSS custom properties and design tokens — Becoming a Design Engineer</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Dark mode</button>
+    </header>
+    <div class="layout">
+      <details class="sidebar" open>
+        <summary class="sidebar-summary">Menu</summary>
+      <a class="site-title" href="../index.html">Becoming a Design Engineer</a>
+      <nav aria-label="Site">
+        <p class="nav-section" id="nav-site">Site</p>
+        <ol class="chapter-list" aria-labelledby="nav-site">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../curriculum.html">Curriculum</a></li>
+        </ol>
+        <p class="nav-section" id="nav-learn">Learn</p>
+        <ol class="chapter-list chapter-list-phases" aria-labelledby="nav-learn">
+          <li><a href="../phase-0.html" class="nav-phase-link">Phase 0 · The on-ramp</a></li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details" open data-current-phase>
+              <summary class="nav-phase-summary">Phase 1 · Front-end foundations</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-1">Why this phase</a></li>
+        <li><a href="../skills/01-modern-javascript.html"><span class="chapter-number">1.</span> Modern JavaScript (ES6+)</a></li>
+        <li><a href="../skills/02-modern-css-layout.html"><span class="chapter-number">2.</span> Modern CSS: Flexbox, Grid and responsive layout</a></li>
+        <li><a href="../skills/03-css-variables-and-tokens.html" aria-current="page"><span class="chapter-number">3.</span> CSS custom properties and design tokens</a></li>
+        <li><a href="../skills/04-accessibility-and-wcag.html"><span class="chapter-number">4.</span> Accessibility and WCAG in practice</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 2 · Working like an engineer</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-2">Why this phase</a></li>
+        <li><a href="../skills/05-git-and-github-for-teams.html"><span class="chapter-number">5.</span> Git and GitHub for teams</a></li>
+        <li><a href="../skills/06-command-line-node-npm.html"><span class="chapter-number">6.</span> The command line, Node and npm</a></li>
+        <li><a href="../skills/07-typescript-fundamentals.html"><span class="chapter-number">7.</span> TypeScript fundamentals</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 3 · Building with React</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-3">Why this phase</a></li>
+        <li><a href="../skills/08-react-fundamentals.html"><span class="chapter-number">8.</span> Thinking in components, and React fundamentals</a></li>
+        <li><a href="../skills/09-react-state-and-hooks.html"><span class="chapter-number">9.</span> State and interactivity with hooks</a></li>
+        <li><a href="../skills/10-fetching-data-in-react.html"><span class="chapter-number">10.</span> Fetching data in React</a></li>
+        <li><a href="../skills/11-react-with-typescript.html"><span class="chapter-number">11.</span> React with TypeScript</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 4 · Design systems & craft</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-4">Why this phase</a></li>
+        <li><a href="../skills/12-design-tokens-figma-to-code.html"><span class="chapter-number">12.</span> Design tokens end to end: Figma Variables to code</a></li>
+        <li><a href="../skills/13-component-library-storybook.html"><span class="chapter-number">13.</span> Component libraries with Storybook</a></li>
+        <li><a href="../skills/14-motion-and-microinteractions.html"><span class="chapter-number">14.</span> Motion and micro-interactions</a></li>
+        <li><a href="../skills/15-testing-components.html"><span class="chapter-number">15.</span> Testing components and accessibility</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 5 · Shipping</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-5">Why this phase</a></li>
+        <li><a href="../skills/16-nextjs-and-vercel.html"><span class="chapter-number">16.</span> Next.js and deploying on Vercel</a></li>
+        <li><a href="../skills/17-performance-web-vitals.html"><span class="chapter-number">17.</span> Performance and Core Web Vitals</a></li>
+        <li><a href="../skills/18-ai-assisted-prototyping.html"><span class="chapter-number">18.</span> AI-assisted prototyping and coding</a></li>
+              </ol>
+            </details>
+          </li>
+        </ol>
+        <p class="nav-section" id="nav-more">More</p>
+        <ol class="chapter-list" aria-labelledby="nav-more">
+        <li><a href="../journal/index.html">Journal</a></li>
+        <li><a href="../jobs.html" class="nav-link-planned">Job listings <span class="nav-badge">planned</span></a></li>
+        </ol>
+      </nav>
+      </details>
+      <main id="content">
+        <article>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../curriculum.html#phase-1">Phase 1 · Front-end foundations</a></li>
+      <li aria-current="page">CSS custom properties and design tokens</li>
+    </ol>
+  </nav>
+<h1>Skill 03: CSS custom properties and design tokens</h1>
+<p>Phase 1 · Front-end foundations, properly. Prerequisite: <a href="02-modern-css-layout.html">Skill 02, Modern CSS layout</a>. Next: <a href="04-accessibility-and-wcag.html">Skill 04, Accessibility and WCAG</a>.</p>
+<p>This is the first skill where your design background stops being a thing you are catching up from and becomes a genuine advantage. A <strong>design token</strong> is an idea you already own: a named design decision — "brand blue," "small spacing," "body text size" — stored once and reused everywhere. You have been building token systems in Figma for years. This skill is the code side of the same idea, and it is the bridge that Skill 12 walks across in full.</p>
+<h2>Why this matters for a product designer</h2>
+<p>The daily.dev hiring guide lists "CSS custom properties (design tokens implementation)" as a core requirement, and calls tokens "the translation layer between design and engineering." Figma's own Design Engineer-adjacent postings list "Variables" as a valued skill. When a job description says a designer should understand "the translation layer," this exact skill — Figma Variables on one side, CSS custom properties on the other — is what they mean.</p>
+<p>Concretely: a design system with hard-coded colours scattered across fifty files is unmaintainable, and every designer has watched a rebrand die because "changing the blue" meant hunting through code. Tokens fix that. Define the blue once; change it in one place; the whole product updates. Being the person who can set that system up in code, and keep it in sync with Figma, is a specific, hireable role — it is most of what a Design System Engineer does.</p>
+<h2>What a CSS custom property is</h2>
+<p>A <strong>custom property</strong> (also called a CSS variable) is a named value you define once and reuse. You declare it with two dashes, and read it back with <code>var()</code>.</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">css</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-css">:root {
+  --color-accent: #0b6b8f;
+  --space-md: 16px;
+}
+
+.button {
+  background-color: var(--color-accent);
+  padding: var(--space-md);
+}</code></pre>
+</div>
+<p><code>:root</code> is the whole document — the <code>&lt;html&gt;</code> element — so anything defined there is available everywhere. <code>--color-accent</code> is the token; <code>var(--color-accent)</code> uses it. Change the one line in <code>:root</code> and every button, link and border that referenced it updates at once. This is exactly the Figma Variable model: a value with a name, referenced by many things.</p>
+<p>You have already seen this. Open <code>assets/style.css</code> from the tutorial and look at the top: <code>--color-bg</code>, <code>--color-text</code>, <code>--color-accent</code>, <code>--space</code> values, all defined in <code>:root</code>. The entire site is already tokenised. This skill is understanding <em>why</em> that file is built the way it is.</p>
+<h2>Why <code>var()</code>, and not just a value</h2>
+<p>Three reasons, each of which maps to something a designer cares about.</p>
+<p><strong>One source of truth.</strong> The colour lives in one place. This is the same reason you use a Figma Variable instead of typing a hex code onto every layer.</p>
+<p><strong>Theming for free.</strong> Because a custom property is read at the moment it is used, you can redefine it under a condition and everything downstream changes. This is how the tutorial does dark mode:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">css</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-css">:root {
+  --color-bg: #f2f5f7;
+  --color-text: #1c2b33;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #14191c;
+    --color-text: #e7edf0;
+  }
+}</code></pre>
+</div>
+<p>Every element that used <code>var(--color-bg)</code> flips automatically in dark mode. You wrote the colours once and got two themes. Try doing that with hard-coded hex values and you would be maintaining two entire stylesheets.</p>
+<p><strong>Live, cascading overrides.</strong> Custom properties obey the cascade, so you can override a token for one section of the page by redefining it on a parent. Set <code>--color-accent: purple</code> on one card, and only that card's buttons turn purple. This is impossible with a preprocessor variable (Sass), and it is why native CSS custom properties matter even though Sass existed first.</p>
+<h2>The token vocabulary: primitive, semantic, component</h2>
+<p>A professional token system is layered, and the vocabulary comes up in interviews, so learn the three tiers.</p>
+<p><strong>Primitive (or global) tokens</strong> are the raw palette: every colour you own, with no opinion about where it is used.</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">css</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-css">:root {
+  --blue-500: #0b6b8f;
+  --blue-700: #095670;
+  --grey-100: #f2f5f7;
+  --grey-900: #1c2b33;
+}</code></pre>
+</div>
+<p><strong>Semantic tokens</strong> give those raw values a *role*. This is the important layer, because it names intent, not appearance.</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">css</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-css">:root {
+  --color-action: var(--blue-500);
+  --color-action-hover: var(--blue-700);
+  --color-surface: var(--grey-100);
+  --color-text: var(--grey-900);
+}</code></pre>
+</div>
+<p>Notice the semantic tokens point at primitives with <code>var()</code>. Now components only ever reference semantic tokens: a button uses <code>--color-action</code>, never <code>--blue-500</code>. The payoff is enormous — when the brand blue changes, you edit one primitive; when you decide actions should be green instead of blue, you re-point one semantic token. The distinction between "what colour it is" and "what the colour is *for*" is the core insight of design systems, and it is the same in Figma and in code.</p>
+<p><strong>Component tokens</strong> (optional, for large systems) go one level finer: <code>--button-primary-bg: var(--color-action)</code>. Useful at scale; overkill for a small project. Know the term.</p>
+<h2>Spacing and type scales</h2>
+<p>Tokens are not just colour. A consistent product needs a spacing scale and a type scale, defined once:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">css</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-css">:root {
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 2rem;
+}</code></pre>
+</div>
+<p>Now <code>padding: var(--space-md)</code> instead of <code>padding: 16px</code>, everywhere. Your layouts inherit rhythm automatically, and "make everything a little more generous" becomes a five-value edit rather than a hundred-value hunt. This is the 8-point grid you already use in Figma, expressed as code.</p>
+<h2>A worked example</h2>
+<p>A tiny themeable component library, fully tokenised, with a light/dark switch driven entirely by redefining tokens. Save as <code>tokens.html</code> and open it.</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">html</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Design tokens&lt;/title&gt;
+    &lt;style&gt;
+      /* --- Primitive tokens: the raw palette --- */
+      :root {
+        --blue-500: #0b6b8f;
+        --blue-700: #095670;
+        --grey-0:   #ffffff;
+        --grey-100: #f2f5f7;
+        --grey-900: #1c2b33;
+
+        /* --- Semantic tokens: roles --- */
+        --color-surface: var(--grey-100);
+        --color-card:    var(--grey-0);
+        --color-text:    var(--grey-900);
+        --color-action:  var(--blue-500);
+        --color-action-hover: var(--blue-700);
+
+        /* --- Scales --- */
+        --space-md: 16px;
+        --space-lg: 24px;
+        --radius: 12px;
+      }
+
+      /* Redefine only the semantic tokens for dark mode.
+         Primitives and components below never change. */
+      [data-theme="dark"] {
+        --color-surface: #14191c;
+        --color-card:    #1d2428;
+        --color-text:    #e7edf0;
+        --color-action:  #5ec3e8;
+        --color-action-hover: #8ad4f0;
+      }
+
+      body {
+        margin: 0; font-family: system-ui, sans-serif;
+        background: var(--color-surface);
+        color: var(--color-text);
+        padding: var(--space-lg);
+      }
+      .card {
+        background: var(--color-card);
+        padding: var(--space-lg);
+        border-radius: var(--radius);
+        max-width: 320px;
+      }
+      button {
+        border: none; border-radius: var(--radius);
+        padding: var(--space-md);
+        background: var(--color-action);
+        color: var(--grey-0);
+        cursor: pointer;
+      }
+      button:hover { background: var(--color-action-hover); }
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;div class="card"&gt;
+      &lt;h2&gt;Themeable card&lt;/h2&gt;
+      &lt;p&gt;This card and button reference only semantic tokens.&lt;/p&gt;
+      &lt;button onclick="
+        document.documentElement.dataset.theme =
+          document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'
+      "&gt;Toggle theme&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</div>
+<p>Press the button. The entire card and button re-theme because the components reference semantic tokens, and the theme switch only redefines those tokens. You did not touch a single component rule to get a second theme. That is the whole argument for tokens, demonstrated in one file.</p>
+<h2>Common mistakes</h2>
+<p><strong><code>var(--color-action)</code> shows nothing / the default black</strong> — the token is misspelled or defined on an element that is not an ancestor. Custom properties inherit down the tree; define shared ones on <code>:root</code>.</p>
+<p><strong>Dark mode only half-changes</strong> — some components reference primitives (<code>--blue-500</code>) directly instead of semantic tokens, so they miss the theme override. Components should only ever use semantic tokens.</p>
+<p><strong>You defined tokens with Sass <code>$variables</code></strong> — those are compiled away and cannot theme at runtime or cascade. For design systems, use native CSS custom properties (<code>--name</code>), not Sass variables.</p>
+<h2>Resources</h2>
+<ul>
+<li><strong>Written — <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_cascading_variables/Using_CSS_custom_properties">MDN: Using CSS custom properties (variables)</a></strong>. The authoritative, correct reference on syntax, inheritance and <code>var()</code> fallbacks. Chosen because MDN is what professionals actually cite, and it covers the cascade behaviour that makes tokens powerful.</li>
+<li><strong>Video — <a href="https://www.youtube.com/watch?v=40K1pvxEwlE">Master CSS Custom Properties — Kevin Powell</a></strong>. Chosen because Powell goes past "variables are nice" into the theming and real-world patterns that make this a design-system skill rather than a syntax trick.</li>
+</ul>
+<h2>Exercise</h2>
+<p>Take the tutorial's <code>assets/style.css</code> (or your own project) and refactor its colours and spacing into a proper two-tier token system.</p>
+<p>Acceptance criteria — you are done when:</p>
+<ul class="checklist">
+<li><input id="check-s03-1" type="checkbox"><label for="check-s03-1">All colours are defined as <strong>primitive</strong> tokens in <code>:root</code> (a named palette), and no component uses a raw hex value.</label></li>
+<li><input id="check-s03-2" type="checkbox"><label for="check-s03-2">A layer of <strong>semantic</strong> tokens (<code>--color-action</code>, <code>--color-surface</code>, <code>--color-text</code>, etc.) points at the primitives, and every component references only semantic tokens.</label></li>
+<li><input id="check-s03-3" type="checkbox"><label for="check-s03-3">A spacing scale exists as tokens and is used for padding/margins/gaps in at least three components.</label></li>
+<li><input id="check-s03-4" type="checkbox"><label for="check-s03-4">A working <strong>dark mode</strong> is achieved by redefining only the semantic tokens under <code>@media (prefers-color-scheme: dark)</code> or a <code>[data-theme="dark"]</code> selector — with no component rules duplicated.</label></li>
+<li><input id="check-s03-5" type="checkbox"><label for="check-s03-5">Changing one primitive token (e.g. the brand blue) visibly updates every action colour across the page.</label></li>
+</ul>
+<h2>By now you should be able to</h2>
+<ul class="checklist">
+<li><input id="check-s03-6" type="checkbox"><label for="check-s03-6">Declare and use a CSS custom property with <code>var()</code>.</label></li>
+<li><input id="check-s03-7" type="checkbox"><label for="check-s03-7">Explain the difference between primitive, semantic and component tokens, and why the semantic layer matters.</label></li>
+<li><input id="check-s03-8" type="checkbox"><label for="check-s03-8">Build a theme by redefining tokens rather than duplicating styles.</label></li>
+<li><input id="check-s03-9" type="checkbox"><label for="check-s03-9">Connect this idea to Figma Variables in one sentence.</label></li>
+</ul>
+<div class="my-notes">
+<h2>My notes</h2>
+<p><em>Fill these in by hand as you go.</em></p>
+<ul>
+<li><strong>Date learned:</strong></li>
+<li><strong>What clicked:</strong></li>
+<li><strong>Still unclear:</strong></li>
+</ul>
+</div>
+        </article>
+    <nav class="chapter-nav" aria-label="Chapter navigation">
+      <a class="nav-prev" href="02-modern-css-layout.html"><span class="nav-direction">Previous</span>Modern CSS: Flexbox, Grid and responsive layout</a>
+      <a class="nav-next" href="04-accessibility-and-wcag.html"><span class="nav-direction">Next</span>Accessibility and WCAG in practice</a>
+    </nav>
+
+      </main>
+    </div>
+    <script src="../assets/copy.js"></script>
+    <script src="../assets/theme.js"></script>
+    <script src="../assets/nav.js"></script>
+  </body>
+</html>

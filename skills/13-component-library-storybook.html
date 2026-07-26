@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>(function(){try{var t=localStorage.getItem("bde-theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script>
+    <link rel="stylesheet" href="../assets/style.css">
+    <title>Skill 13: Component libraries with Storybook — Becoming a Design Engineer</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Dark mode</button>
+    </header>
+    <div class="layout">
+      <details class="sidebar" open>
+        <summary class="sidebar-summary">Menu</summary>
+      <a class="site-title" href="../index.html">Becoming a Design Engineer</a>
+      <nav aria-label="Site">
+        <p class="nav-section" id="nav-site">Site</p>
+        <ol class="chapter-list" aria-labelledby="nav-site">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../curriculum.html">Curriculum</a></li>
+        </ol>
+        <p class="nav-section" id="nav-learn">Learn</p>
+        <ol class="chapter-list chapter-list-phases" aria-labelledby="nav-learn">
+          <li><a href="../phase-0.html" class="nav-phase-link">Phase 0 · The on-ramp</a></li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 1 · Front-end foundations</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-1">Why this phase</a></li>
+        <li><a href="../skills/01-modern-javascript.html"><span class="chapter-number">1.</span> Modern JavaScript (ES6+)</a></li>
+        <li><a href="../skills/02-modern-css-layout.html"><span class="chapter-number">2.</span> Modern CSS: Flexbox, Grid and responsive layout</a></li>
+        <li><a href="../skills/03-css-variables-and-tokens.html"><span class="chapter-number">3.</span> CSS custom properties and design tokens</a></li>
+        <li><a href="../skills/04-accessibility-and-wcag.html"><span class="chapter-number">4.</span> Accessibility and WCAG in practice</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 2 · Working like an engineer</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-2">Why this phase</a></li>
+        <li><a href="../skills/05-git-and-github-for-teams.html"><span class="chapter-number">5.</span> Git and GitHub for teams</a></li>
+        <li><a href="../skills/06-command-line-node-npm.html"><span class="chapter-number">6.</span> The command line, Node and npm</a></li>
+        <li><a href="../skills/07-typescript-fundamentals.html"><span class="chapter-number">7.</span> TypeScript fundamentals</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 3 · Building with React</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-3">Why this phase</a></li>
+        <li><a href="../skills/08-react-fundamentals.html"><span class="chapter-number">8.</span> Thinking in components, and React fundamentals</a></li>
+        <li><a href="../skills/09-react-state-and-hooks.html"><span class="chapter-number">9.</span> State and interactivity with hooks</a></li>
+        <li><a href="../skills/10-fetching-data-in-react.html"><span class="chapter-number">10.</span> Fetching data in React</a></li>
+        <li><a href="../skills/11-react-with-typescript.html"><span class="chapter-number">11.</span> React with TypeScript</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details" open data-current-phase>
+              <summary class="nav-phase-summary">Phase 4 · Design systems & craft</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-4">Why this phase</a></li>
+        <li><a href="../skills/12-design-tokens-figma-to-code.html"><span class="chapter-number">12.</span> Design tokens end to end: Figma Variables to code</a></li>
+        <li><a href="../skills/13-component-library-storybook.html" aria-current="page"><span class="chapter-number">13.</span> Component libraries with Storybook</a></li>
+        <li><a href="../skills/14-motion-and-microinteractions.html"><span class="chapter-number">14.</span> Motion and micro-interactions</a></li>
+        <li><a href="../skills/15-testing-components.html"><span class="chapter-number">15.</span> Testing components and accessibility</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 5 · Shipping</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-5">Why this phase</a></li>
+        <li><a href="../skills/16-nextjs-and-vercel.html"><span class="chapter-number">16.</span> Next.js and deploying on Vercel</a></li>
+        <li><a href="../skills/17-performance-web-vitals.html"><span class="chapter-number">17.</span> Performance and Core Web Vitals</a></li>
+        <li><a href="../skills/18-ai-assisted-prototyping.html"><span class="chapter-number">18.</span> AI-assisted prototyping and coding</a></li>
+              </ol>
+            </details>
+          </li>
+        </ol>
+        <p class="nav-section" id="nav-more">More</p>
+        <ol class="chapter-list" aria-labelledby="nav-more">
+        <li><a href="../journal/index.html">Journal</a></li>
+        <li><a href="../jobs.html" class="nav-link-planned">Job listings <span class="nav-badge">planned</span></a></li>
+        </ol>
+      </nav>
+      </details>
+      <main id="content">
+        <article>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../curriculum.html#phase-4">Phase 4 · Design systems & craft</a></li>
+      <li aria-current="page">Component libraries with Storybook</li>
+    </ol>
+  </nav>
+<h1>Skill 13: Component libraries with Storybook</h1>
+<p>Phase 4 · Design systems and production craft. Prerequisite: <a href="12-design-tokens-figma-to-code.html">Skill 12, Design tokens — Figma to code</a>. Next: <a href="14-motion-and-microinteractions.html">Skill 14, Motion and micro-interactions</a>.</p>
+<p>Storybook is where a design system stops being a Figma file and becomes a living, code-based library that a whole team builds from. If Skill 12 gave you shared tokens, Storybook is where you assemble those tokens into documented, reusable components — and it is the tool named most often when a job talks about maintaining a design system.</p>
+<h2>Why this matters for a product designer</h2>
+<p>The UXPin Design System Engineer guide lists "Set up and maintain tools like Storybook" as a core responsibility. The daily.dev hiring stack lists Storybook as a valued skill. For the design-system-facing roles this curriculum targets, it is close to a signature tool.</p>
+<p>Here is why it fits a designer so naturally. Storybook is, in effect, a code-based version of the component page you already build in Figma: every component, every variant, every state, laid out and documented so people can see what exists and how to use it. The difference is that Storybook's components are the <em>real, shipping</em> components, not a picture of them. When you own the Storybook, you own the bridge between the design system as designed and the design system as built — and you become the person who keeps them honest.</p>
+<h2>What Storybook is</h2>
+<p><strong>Storybook</strong> is a separate workshop that runs alongside your app and renders your components <em>in isolation</em> — one component at a time, outside any page, in every variant and state you define. You develop and document components there, then use them in your real app.</p>
+<p>Two problems it solves, both of which you have felt as a designer:</p>
+<p><strong>Isolation.</strong> To work on a <code>Button</code>'s disabled state today, you might have to click through your app to the one screen where a disabled button appears. Storybook lets you view that exact state directly, with no navigation. You build the component in a clean room, seeing every variant side by side — precisely the way you lay out a component's variants on a Figma page.</p>
+<p><strong>Documentation that cannot lie.</strong> A design system's docs usually drift from the real components. Storybook's "docs" <em>are</em> the real components rendered live, with their real props. It cannot show a variant that does not exist, because it is running the actual code. It is the single source of truth for "what components do we have and how do they behave," which is exactly what a component library needs.</p>
+<h2>Setting it up</h2>
+<p>Storybook installs into an existing React project (your Vite app from Phase 3) with one command, using the <code>npx</code> you learned in Skill 06:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">npx storybook@latest init</code></pre>
+</div>
+<p>It detects React and Vite, installs itself, adds a few example stories, and gives you a script to run it:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">npm run storybook</code></pre>
+</div>
+<p>That opens Storybook in your browser (usually <code>http://localhost:6006</code>), a sidebar of components on the left and the rendered component on the right. It runs separately from your app's <code>npm run dev</code>.</p>
+<h2>Writing a story</h2>
+<p>A <strong>story</strong> is a single rendered example of a component in one specific state. You write stories in a file next to the component, named <code>ComponentName.stories.tsx</code>. Take the typed <code>Button</code> from Skill 11:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">tsx</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-tsx">// Button.stories.tsx
+import type { Meta, StoryObj } from "@storybook/react";
+import { Button } from "./Button";
+
+// metadata: which component, and default controls
+const meta: Meta&lt;typeof Button&gt; = {
+  title: "Components/Button",
+  component: Button,
+};
+export default meta;
+
+type Story = StoryObj&lt;typeof Button&gt;;
+
+// each export below is a story — one state of the component
+export const Primary: Story = {
+  args: { label: "Show forecast", variant: "primary", onClick: () =&gt; {} },
+};
+
+export const Secondary: Story = {
+  args: { label: "Cancel", variant: "secondary", onClick: () =&gt; {} },
+};
+
+export const Disabled: Story = {
+  args: { label: "Show forecast", variant: "primary", disabled: true, onClick: () =&gt; {} },
+};</code></pre>
+</div>
+<p>Read what this does. <code>meta</code> says "these stories are for <code>Button</code>, filed under Components/Button in the sidebar." Each named export is one <strong>story</strong> — one configuration of the component, defined by its <code>args</code> (which are just the component's props). Storybook renders each in the sidebar: Primary, Secondary, Disabled, side by side. You have documented three variants by writing their props three times. And because <code>args</code> are typed props (Skill 11), Storybook gives you interactive <strong>controls</strong> — sliders and dropdowns to change the props live in the browser — for free.</p>
+<p>This is the moment your Phase 3 and Phase 4 work compounds: a typed component (Skill 11) whose props come from tokens (Skill 12), documented as stories here. The pieces were built to fit together.</p>
+<h2>Stories as documentation and testing</h2>
+<p>Stories earn their keep in three ways at once, which is why the tool is so valued:</p>
+<ul>
+<li><strong>A component catalogue.</strong> Anyone — designer, engineer, PM — can open Storybook and see every component and variant that exists, without reading code. This is the "living design system" the job descriptions mean.</li>
+<li><strong>A development environment.</strong> You build a component by writing its stories first, then developing against them, seeing every state instantly. It is faster than building inside the app.</li>
+<li><strong>A testing surface.</strong> Storybook can run accessibility checks on each story (the <code>axe</code> checks from Skill 04, via the a11y addon) and visual-regression tests, and Skill 15's tests can import stories directly. Documentation and testing from the same source.</li>
+</ul>
+<h2>A worked example</h2>
+<p>A documented <code>Badge</code> component with its stories, tokenised and typed — the full small loop. In your Vite React-TS app with Storybook initialised:</p>
+<p><code>src/Badge.tsx</code>:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">tsx</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-tsx">interface BadgeProps {
+  label: string;
+  tone?: "neutral" | "success" | "warning";
+}
+
+const toneColor: Record&lt;NonNullable&lt;BadgeProps["tone"]&gt;, string&gt; = {
+  neutral: "var(--color-surface, #e7edf0)",
+  success: "#1f7a3d",
+  warning: "#a15c1b",
+};
+
+export function Badge({ label, tone = "neutral" }: BadgeProps) {
+  const isColored = tone !== "neutral";
+  return (
+    &lt;span
+      style={{
+        display: "inline-block",
+        padding: "2px 10px",
+        borderRadius: 999,
+        fontSize: 13,
+        fontWeight: 600,
+        background: toneColor[tone],
+        color: isColored ? "#fff" : "#1c2b33",
+      }}
+    &gt;
+      {label}
+    &lt;/span&gt;
+  );
+}</code></pre>
+</div>
+<p><code>src/Badge.stories.tsx</code>:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">tsx</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-tsx">import type { Meta, StoryObj } from "@storybook/react";
+import { Badge } from "./Badge";
+
+const meta: Meta&lt;typeof Badge&gt; = {
+  title: "Components/Badge",
+  component: Badge,
+  argTypes: {
+    tone: { control: "select", options: ["neutral", "success", "warning"] },
+  },
+};
+export default meta;
+
+type Story = StoryObj&lt;typeof Badge&gt;;
+
+export const Neutral: Story = { args: { label: "Draft", tone: "neutral" } };
+export const Success: Story = { args: { label: "Published", tone: "success" } };
+export const Warning: Story = { args: { label: "Needs review", tone: "warning" } };</code></pre>
+</div>
+<p>Run <code>npm run storybook</code>. In the sidebar under Components/Badge you will see three stories, each rendering the badge in one tone, plus a <code>tone</code> dropdown control to switch between them live. You have built a real component and documented every variant of it — the same artefact you would produce as a Figma component page, except this one is the shipping code. Add the a11y addon and each story is also contrast-checked. That combination — real, documented, tested, in one place — is what makes Storybook the backbone of a design system.</p>
+<h2>Common mistakes</h2>
+<p><strong>A story renders blank</strong> — the component needs context (a theme provider, tokens, a router) that Storybook does not have. Add it in <code>.storybook/preview.tsx</code> as a global decorator, or import your tokens CSS there.</p>
+<p><strong>Tokens/styles missing in Storybook</strong> — Storybook does not automatically load your app's global CSS. Import your <code>tokens.css</code> / global stylesheet in <code>.storybook/preview.tsx</code> so components look right.</p>
+<p><strong>One giant story with every variant crammed in</strong> — defeats the point. One story per meaningful state, so each is independently viewable and testable.</p>
+<p><strong>Stories drift from real props</strong> — you hand-wrote <code>args</code> that no longer match the component. Because <code>args</code> are typed (Skill 11), TypeScript will flag the mismatch; heed it.</p>
+<h2>Resources</h2>
+<ul>
+<li><strong>Written — <a href="https://storybook.js.org/docs/get-started/install">Storybook: Get started</a></strong> and the <a href="https://storybook.js.org/tutorials/design-systems-for-developers/">Design Systems for Developers</a> tutorial. The official docs are clear and current; the tutorial is aimed squarely at building a design system. Chosen because they cover setup, stories, and the design-system workflow this skill is about, from the source.</li>
+<li><strong>Video — <a href="https://www.youtube.com/watch?v=lWk5SntifCU">Build and Document React Components With Storybook</a></strong>. A practical walkthrough of adding Storybook to a React app and writing stories for real components. Chosen because it shows the isolation-and-documentation loop in action rather than just the install.</li>
+</ul>
+<h2>Exercise</h2>
+<p>Add Storybook to your Phase 3 React app and document a small component set.</p>
+<p>Acceptance criteria — you are done when:</p>
+<ul class="checklist">
+<li><input id="check-s13-1" type="checkbox"><label for="check-s13-1">Storybook is installed and runs with <code>npm run storybook</code>.</label></li>
+<li><input id="check-s13-2" type="checkbox"><label for="check-s13-2">You have at least two components with a <code>.stories.tsx</code> file each, and each component has a story for <strong>every</strong> meaningful variant/state (e.g. all button variants plus disabled).</label></li>
+<li><input id="check-s13-3" type="checkbox"><label for="check-s13-3">Your design tokens / global styles (Skill 12) load in Storybook, so components render with the correct colours.</label></li>
+<li><input id="check-s13-4" type="checkbox"><label for="check-s13-4">Interactive <strong>controls</strong> appear for the components' props, and changing a control updates the rendered component live.</label></li>
+<li><input id="check-s13-5" type="checkbox"><label for="check-s13-5">(Stretch) The accessibility addon is installed and reports no violations on your stories.</label></li>
+</ul>
+<h2>By now you should be able to</h2>
+<ul class="checklist">
+<li><input id="check-s13-6" type="checkbox"><label for="check-s13-6">Explain what Storybook is and the two problems (isolation, honest docs) it solves.</label></li>
+<li><input id="check-s13-7" type="checkbox"><label for="check-s13-7">Install Storybook into a React project and run it.</label></li>
+<li><input id="check-s13-8" type="checkbox"><label for="check-s13-8">Write a <code>.stories.tsx</code> file with <code>meta</code> and multiple stories driven by <code>args</code>.</label></li>
+<li><input id="check-s13-9" type="checkbox"><label for="check-s13-9">Describe how stories serve as catalogue, dev environment and test surface at once.</label></li>
+<li><input id="check-s13-10" type="checkbox"><label for="check-s13-10">Connect a Storybook to tokens and typed props from earlier skills.</label></li>
+</ul>
+<div class="my-notes">
+<h2>My notes</h2>
+<p><em>Fill these in by hand as you go.</em></p>
+<ul>
+<li><strong>Date learned:</strong></li>
+<li><strong>What clicked:</strong></li>
+<li><strong>Still unclear:</strong></li>
+</ul>
+</div>
+        </article>
+    <nav class="chapter-nav" aria-label="Chapter navigation">
+      <a class="nav-prev" href="12-design-tokens-figma-to-code.html"><span class="nav-direction">Previous</span>Design tokens end to end: Figma Variables to code</a>
+      <a class="nav-next" href="14-motion-and-microinteractions.html"><span class="nav-direction">Next</span>Motion and micro-interactions</a>
+    </nav>
+
+      </main>
+    </div>
+    <script src="../assets/copy.js"></script>
+    <script src="../assets/theme.js"></script>
+    <script src="../assets/nav.js"></script>
+  </body>
+</html>

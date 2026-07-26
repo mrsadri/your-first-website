@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>(function(){try{var t=localStorage.getItem("bde-theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script>
+    <link rel="stylesheet" href="../assets/style.css">
+    <title>Skill 07: TypeScript fundamentals — Becoming a Design Engineer</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Dark mode</button>
+    </header>
+    <div class="layout">
+      <details class="sidebar" open>
+        <summary class="sidebar-summary">Menu</summary>
+      <a class="site-title" href="../index.html">Becoming a Design Engineer</a>
+      <nav aria-label="Site">
+        <p class="nav-section" id="nav-site">Site</p>
+        <ol class="chapter-list" aria-labelledby="nav-site">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../curriculum.html">Curriculum</a></li>
+        </ol>
+        <p class="nav-section" id="nav-learn">Learn</p>
+        <ol class="chapter-list chapter-list-phases" aria-labelledby="nav-learn">
+          <li><a href="../phase-0.html" class="nav-phase-link">Phase 0 · The on-ramp</a></li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 1 · Front-end foundations</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-1">Why this phase</a></li>
+        <li><a href="../skills/01-modern-javascript.html"><span class="chapter-number">1.</span> Modern JavaScript (ES6+)</a></li>
+        <li><a href="../skills/02-modern-css-layout.html"><span class="chapter-number">2.</span> Modern CSS: Flexbox, Grid and responsive layout</a></li>
+        <li><a href="../skills/03-css-variables-and-tokens.html"><span class="chapter-number">3.</span> CSS custom properties and design tokens</a></li>
+        <li><a href="../skills/04-accessibility-and-wcag.html"><span class="chapter-number">4.</span> Accessibility and WCAG in practice</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details" open data-current-phase>
+              <summary class="nav-phase-summary">Phase 2 · Working like an engineer</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-2">Why this phase</a></li>
+        <li><a href="../skills/05-git-and-github-for-teams.html"><span class="chapter-number">5.</span> Git and GitHub for teams</a></li>
+        <li><a href="../skills/06-command-line-node-npm.html"><span class="chapter-number">6.</span> The command line, Node and npm</a></li>
+        <li><a href="../skills/07-typescript-fundamentals.html" aria-current="page"><span class="chapter-number">7.</span> TypeScript fundamentals</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 3 · Building with React</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-3">Why this phase</a></li>
+        <li><a href="../skills/08-react-fundamentals.html"><span class="chapter-number">8.</span> Thinking in components, and React fundamentals</a></li>
+        <li><a href="../skills/09-react-state-and-hooks.html"><span class="chapter-number">9.</span> State and interactivity with hooks</a></li>
+        <li><a href="../skills/10-fetching-data-in-react.html"><span class="chapter-number">10.</span> Fetching data in React</a></li>
+        <li><a href="../skills/11-react-with-typescript.html"><span class="chapter-number">11.</span> React with TypeScript</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 4 · Design systems & craft</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-4">Why this phase</a></li>
+        <li><a href="../skills/12-design-tokens-figma-to-code.html"><span class="chapter-number">12.</span> Design tokens end to end: Figma Variables to code</a></li>
+        <li><a href="../skills/13-component-library-storybook.html"><span class="chapter-number">13.</span> Component libraries with Storybook</a></li>
+        <li><a href="../skills/14-motion-and-microinteractions.html"><span class="chapter-number">14.</span> Motion and micro-interactions</a></li>
+        <li><a href="../skills/15-testing-components.html"><span class="chapter-number">15.</span> Testing components and accessibility</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 5 · Shipping</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-5">Why this phase</a></li>
+        <li><a href="../skills/16-nextjs-and-vercel.html"><span class="chapter-number">16.</span> Next.js and deploying on Vercel</a></li>
+        <li><a href="../skills/17-performance-web-vitals.html"><span class="chapter-number">17.</span> Performance and Core Web Vitals</a></li>
+        <li><a href="../skills/18-ai-assisted-prototyping.html"><span class="chapter-number">18.</span> AI-assisted prototyping and coding</a></li>
+              </ol>
+            </details>
+          </li>
+        </ol>
+        <p class="nav-section" id="nav-more">More</p>
+        <ol class="chapter-list" aria-labelledby="nav-more">
+        <li><a href="../journal/index.html">Journal</a></li>
+        <li><a href="../jobs.html" class="nav-link-planned">Job listings <span class="nav-badge">planned</span></a></li>
+        </ol>
+      </nav>
+      </details>
+      <main id="content">
+        <article>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../curriculum.html#phase-2">Phase 2 · Working like an engineer</a></li>
+      <li aria-current="page">TypeScript fundamentals</li>
+    </ol>
+  </nav>
+<h1>Skill 07: TypeScript fundamentals</h1>
+<p>Phase 2 · Working like an engineer. Prerequisite: <a href="06-command-line-node-npm.html">Skill 06, The command line, Node and npm</a>. Next: <a href="08-react-fundamentals.html">Skill 08, React fundamentals</a>.</p>
+<p>TypeScript is JavaScript with the types written down. That one sentence is the whole idea. Everything below is detail on why writing the types down is worth it, and how to do it — and for you specifically, this is a skill where your background helps, because you have already reasoned about types in Swift.</p>
+<h2>Why this matters for a product designer</h2>
+<p>Cursor's Design Engineer posting lists "TypeScript, React" together, in that order. Aggregated UX Engineer listings ask for TypeScript to write "type-safe, efficient, and maintainable code." The daily.dev hiring stack lists it as a core requirement. On modern teams, React is written in TypeScript by default — the two are effectively one skill in the job market, which is why this comes right before the React phase.</p>
+<p>For you, there is a specific advantage worth naming. Your iOS/Swift background means object-oriented, statically-typed thinking is already familiar. TypeScript will feel less alien to you than to a designer coming from pure JavaScript. The concepts — declaring the shape of a value, the compiler catching a mismatch before it runs — are things you have seen in Swift. This skill is largely about mapping what you already know onto JavaScript's syntax.</p>
+<h2>What a type is, and the problem it solves</h2>
+<p>In plain JavaScript, a variable can hold anything, and nothing checks that you use it sensibly. This is freeing and dangerous. Consider a bug from the shape of your weather app:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">js</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-js">function formatTemp(temp) {
+  return Math.round(temp) + "°";
+}
+
+formatTemp("24.8");   // returns "25°" by luck — or breaks subtly elsewhere
+formatTemp();         // returns "NaN°" — silently wrong</code></pre>
+</div>
+<p>Nothing warned you that <code>formatTemp</code> expects a number. The mistake surfaces later, as a <code>NaN</code> on screen, far from its cause — exactly the kind of "seven cards all showing NaN" bug the Phase 0 tutorial warned about.</p>
+<p>A <strong>type</strong> is a written statement of what kind of value something is. TypeScript lets you declare that <code>temp</code> must be a number, and then *checks it before the code ever runs*:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">ts</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-ts">function formatTemp(temp: number): string {
+  return Math.round(temp) + "°";
+}
+
+formatTemp("24.8");   // Error, caught immediately: string is not a number
+formatTemp();         // Error, caught immediately: expected 1 argument</code></pre>
+</div>
+<p>The <code>: number</code> and <code>: string</code> are type annotations. TypeScript reads them, and the moment you misuse the function, your editor underlines it in red — before you run anything, before it reaches a user. That is the entire value proposition: <strong>bugs move from runtime, where users find them, to your editor, where you find them.</strong></p>
+<h2>The basic types</h2>
+<p>You will use a small set constantly.</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">ts</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-ts">let city: string = "Berlin";
+let high: number = 25;
+let isLoading: boolean = false;
+let tags: string[] = ["sunny", "warm"];   // an array of strings</code></pre>
+</div>
+<p>Two special ones matter early:</p>
+<ul>
+<li><strong><code>any</code></strong> switches type-checking off for a value. It is an escape hatch, and using it defeats the point of TypeScript. You will be tempted; resist. Seeing <code>any</code> in your code is usually a sign you have not yet described the real shape.</li>
+<li><strong><code>unknown</code></strong> is the safe version of <code>any</code>: a value you do not yet know the type of (like a fresh API response), which TypeScript forces you to check before using. This is what you should reach for when data comes in from outside.</li>
+</ul>
+<p>Often you do not need to write the type at all, because TypeScript <strong>infers</strong> it:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">ts</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-ts">let city = "Berlin";   // TypeScript already knows this is a string</code></pre>
+</div>
+<p>Good TypeScript leans on inference and annotates mainly at the boundaries — function inputs and outputs, and data shapes. You do not have to label everything.</p>
+<h2>Describing object shapes with <code>interface</code></h2>
+<p>The most useful thing TypeScript does for a designer is let you describe the <em>shape</em> of your data — which is really a spec for your components. You do this with an <code>interface</code> (or a <code>type</code>; they are near-interchangeable for objects):</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">ts</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-ts">interface Place {
+  name: string;
+  country: string;
+  latitude: number;
+  longitude: number;
+}</code></pre>
+</div>
+<p>That is a contract: a <code>Place</code> is an object with exactly these four fields, of these types. Now anywhere you use a <code>Place</code>, the editor autocompletes its fields and stops you misspelling them:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">ts</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-ts">function describe(place: Place): string {
+  return `${place.name}, ${place.country}`;
+}
+
+describe({ name: "Berlin", country: "Germany", latitude: 52.52, longitude: 13.41 }); // ok
+describe({ name: "Berlin" });   // Error: missing country, latitude, longitude</code></pre>
+</div>
+<p>Recall the Phase 0 weather bug where <code>data.results[0]</code> was undefined for a misspelled city. TypeScript makes you handle exactly that: if a field might be absent, you mark it optional with <code>?</code>, and then the compiler <em>forces</em> you to check for it before using it:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">ts</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-ts">interface Forecast {
+  high: number;
+  low: number;
+  description?: string;   // may be missing
+}</code></pre>
+</div>
+<p>This is TypeScript quietly teaching you to handle the failure cases — the very thing Phase 0 Chapter 9 said separates people who have coded a while from people who have not.</p>
+<h2>Union types</h2>
+<p>A <strong>union</strong> says a value is one of several specific options, written with <code>|</code>:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">ts</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-ts">type Status = "idle" | "loading" | "success" | "error";
+
+let status: Status = "loading";
+status = "loadng";   // Error: not one of the allowed values</code></pre>
+</div>
+<p>This is enormously useful and maps directly to product thinking. Your weather app has exactly those four states — the empty, loading, success and error states from Phase 0 Chapter 6. A union type makes those states official: the compiler will not let you set a state that does not exist, and it can force you to handle every one. You have been designing state machines in Figma; this is how you write them down so the code cannot drift from the design.</p>
+<h2>How you actually run it</h2>
+<p>TypeScript does not run in a browser directly; it is <em>compiled</em> down to plain JavaScript first (the tools in later skills do this automatically). To try it yourself, the fastest route needs no setup at all: the official <a href="https://www.typescriptlang.org/play">TypeScript Playground</a> runs it in your browser and shows errors live. For a real project, you install it with the npm skills you just learned:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">npm install -D typescript
+npx tsc --init      # creates a tsconfig.json, the TypeScript settings file
+npx tsc             # compiles your .ts files to .js</code></pre>
+</div>
+<p>The <code>-D</code> marks it a <em>dev dependency</em> — a tool used while building, not shipped to users. You rarely run <code>tsc</code> by hand on real projects, because React and Next.js run it for you, but knowing what it does removes the mystery.</p>
+<h2>A worked example</h2>
+<p>The weather app's data, typed properly. Paste this into the <a href="https://www.typescriptlang.org/play">TypeScript Playground</a> and watch it check your work.</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">ts</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-ts">// The shape of a place returned by the geocoding API
+interface Place {
+  name: string;
+  country: string;
+  latitude: number;
+  longitude: number;
+}
+
+// One day's forecast
+interface Day {
+  date: string;
+  high: number;
+  low: number;
+  description?: string;   // optional — may not always be present
+}
+
+// The four states the UI can be in
+type Status = "idle" | "loading" | "success" | "error";
+
+// A function whose inputs and output are all described
+function summarise(place: Place, days: Day[]): string {
+  const hottest = days.reduce((max, d) =&gt; (d.high &gt; max.high ? d : max), days[0]);
+  return `${place.name}, ${place.country}: hottest day is ${Math.round(hottest.high)}°`;
+}
+
+const berlin: Place = { name: "Berlin", country: "Germany", latitude: 52.52, longitude: 13.41 };
+
+const week: Day[] = [
+  { date: "2026-07-24", high: 24.8, low: 14.1 },
+  { date: "2026-07-25", high: 31.2, low: 20.7, description: "sunny" },
+  { date: "2026-07-26", high: 19.4, low: 12.0 },
+];
+
+console.log(summarise(berlin, week));
+
+// Now try breaking it and watch the editor catch you:
+// summarise(berlin, "not an array");          // Error
+// summarise({ name: "Berlin" }, week);        // Error: missing fields
+// let s: Status = "done";                      // Error: not a valid status</code></pre>
+</div>
+<p>Uncomment the three lines at the bottom one at a time. Each is a bug that, in plain JavaScript, would have reached a user as a broken screen. In TypeScript it is a red underline you fix in seconds. That is the day-to-day feel of the language: a strict, tireless reviewer sitting beside you.</p>
+<h2>Common mistakes</h2>
+<p><strong>Reaching for <code>any</code> when TypeScript complains</strong> — it silences the error without fixing the problem, and gives up the safety you added the types for. Describe the real shape instead, or use <code>unknown</code> and check it.</p>
+<p><strong>Fighting the compiler instead of reading it</strong> — TypeScript errors are wordy but precise; the fix is almost always in the message. Read to the end before guessing.</p>
+<p><strong>Annotating everything</strong> — you do not need <code>: string</code> on every obvious variable; let inference do it. Annotate function boundaries and data shapes.</p>
+<p><strong>Forgetting optional (<code>?</code>) fields exist</strong> — if an interface field is optional, the compiler makes you check it. That is not the tool being annoying; it is catching a real "what if it's missing" bug.</p>
+<h2>Resources</h2>
+<ul>
+<li><strong>Written — <a href="https://www.typescriptlang.org/docs/handbook/2/basic-types.html">The TypeScript Handbook: The Basics</a></strong>. The official, authoritative introduction, kept current with the language. Chosen because it is precise and short, and the accompanying Playground lets you try every example live.</li>
+<li><strong>Video — <a href="https://www.youtube.com/watch?v=SpwzRDUQ1GI">Learn TypeScript — Full Course for Beginners (freeCodeCamp)</a></strong>. A complete from-scratch course covering types, interfaces and unions. Chosen because it moves at a beginner's pace and connects each feature to the JavaScript problem it solves, which suits a designer strengthening the language.</li>
+</ul>
+<h2>Exercise</h2>
+<p>Type a real slice of your weather app in the TypeScript Playground.</p>
+<p>Acceptance criteria — you are done when:</p>
+<ul class="checklist">
+<li><input id="check-s07-1" type="checkbox"><label for="check-s07-1">You have written an <code>interface</code> describing an API response object with at least four fields, including one optional (<code>?</code>) field.</label></li>
+<li><input id="check-s07-2" type="checkbox"><label for="check-s07-2">You have a <code>type</code> union describing the possible UI states of your app (at least three), and the compiler rejects an invalid state.</label></li>
+<li><input id="check-s07-3" type="checkbox"><label for="check-s07-3">You have a function with typed parameters and a typed return value, and the editor flags an error when you call it with the wrong argument type.</label></li>
+<li><input id="check-s07-4" type="checkbox"><label for="check-s07-4">You handled the optional field correctly (checked it before using it) so the compiler is satisfied with no <code>any</code> anywhere in your code.</label></li>
+<li><input id="check-s07-5" type="checkbox"><label for="check-s07-5">You can explain, in one sentence, the difference between <code>any</code> and <code>unknown</code>.</label></li>
+</ul>
+<h2>By now you should be able to</h2>
+<ul class="checklist">
+<li><input id="check-s07-6" type="checkbox"><label for="check-s07-6">Say what TypeScript is in one sentence, and why moving errors to compile time matters.</label></li>
+<li><input id="check-s07-7" type="checkbox"><label for="check-s07-7">Annotate variables and function signatures with basic types.</label></li>
+<li><input id="check-s07-8" type="checkbox"><label for="check-s07-8">Describe an object's shape with an <code>interface</code>, including optional fields.</label></li>
+<li><input id="check-s07-9" type="checkbox"><label for="check-s07-9">Model a set of states with a union type.</label></li>
+<li><input id="check-s07-10" type="checkbox"><label for="check-s07-10">Read a TypeScript error and fix it without resorting to <code>any</code>.</label></li>
+</ul>
+<div class="my-notes">
+<h2>My notes</h2>
+<p><em>Fill these in by hand as you go.</em></p>
+<ul>
+<li><strong>Date learned:</strong></li>
+<li><strong>What clicked:</strong></li>
+<li><strong>Still unclear:</strong></li>
+</ul>
+</div>
+        </article>
+    <nav class="chapter-nav" aria-label="Chapter navigation">
+      <a class="nav-prev" href="06-command-line-node-npm.html"><span class="nav-direction">Previous</span>The command line, Node and npm</a>
+      <a class="nav-next" href="08-react-fundamentals.html"><span class="nav-direction">Next</span>Thinking in components, and React fundamentals</a>
+    </nav>
+
+      </main>
+    </div>
+    <script src="../assets/copy.js"></script>
+    <script src="../assets/theme.js"></script>
+    <script src="../assets/nav.js"></script>
+  </body>
+</html>

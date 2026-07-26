@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>(function(){try{var t=localStorage.getItem("bde-theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script>
+    <link rel="stylesheet" href="../assets/style.css">
+    <title>Skill 16: Next.js and deploying on Vercel — Becoming a Design Engineer</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Dark mode</button>
+    </header>
+    <div class="layout">
+      <details class="sidebar" open>
+        <summary class="sidebar-summary">Menu</summary>
+      <a class="site-title" href="../index.html">Becoming a Design Engineer</a>
+      <nav aria-label="Site">
+        <p class="nav-section" id="nav-site">Site</p>
+        <ol class="chapter-list" aria-labelledby="nav-site">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../curriculum.html">Curriculum</a></li>
+        </ol>
+        <p class="nav-section" id="nav-learn">Learn</p>
+        <ol class="chapter-list chapter-list-phases" aria-labelledby="nav-learn">
+          <li><a href="../phase-0.html" class="nav-phase-link">Phase 0 · The on-ramp</a></li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 1 · Front-end foundations</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-1">Why this phase</a></li>
+        <li><a href="../skills/01-modern-javascript.html"><span class="chapter-number">1.</span> Modern JavaScript (ES6+)</a></li>
+        <li><a href="../skills/02-modern-css-layout.html"><span class="chapter-number">2.</span> Modern CSS: Flexbox, Grid and responsive layout</a></li>
+        <li><a href="../skills/03-css-variables-and-tokens.html"><span class="chapter-number">3.</span> CSS custom properties and design tokens</a></li>
+        <li><a href="../skills/04-accessibility-and-wcag.html"><span class="chapter-number">4.</span> Accessibility and WCAG in practice</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 2 · Working like an engineer</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-2">Why this phase</a></li>
+        <li><a href="../skills/05-git-and-github-for-teams.html"><span class="chapter-number">5.</span> Git and GitHub for teams</a></li>
+        <li><a href="../skills/06-command-line-node-npm.html"><span class="chapter-number">6.</span> The command line, Node and npm</a></li>
+        <li><a href="../skills/07-typescript-fundamentals.html"><span class="chapter-number">7.</span> TypeScript fundamentals</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 3 · Building with React</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-3">Why this phase</a></li>
+        <li><a href="../skills/08-react-fundamentals.html"><span class="chapter-number">8.</span> Thinking in components, and React fundamentals</a></li>
+        <li><a href="../skills/09-react-state-and-hooks.html"><span class="chapter-number">9.</span> State and interactivity with hooks</a></li>
+        <li><a href="../skills/10-fetching-data-in-react.html"><span class="chapter-number">10.</span> Fetching data in React</a></li>
+        <li><a href="../skills/11-react-with-typescript.html"><span class="chapter-number">11.</span> React with TypeScript</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 4 · Design systems & craft</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-4">Why this phase</a></li>
+        <li><a href="../skills/12-design-tokens-figma-to-code.html"><span class="chapter-number">12.</span> Design tokens end to end: Figma Variables to code</a></li>
+        <li><a href="../skills/13-component-library-storybook.html"><span class="chapter-number">13.</span> Component libraries with Storybook</a></li>
+        <li><a href="../skills/14-motion-and-microinteractions.html"><span class="chapter-number">14.</span> Motion and micro-interactions</a></li>
+        <li><a href="../skills/15-testing-components.html"><span class="chapter-number">15.</span> Testing components and accessibility</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details" open data-current-phase>
+              <summary class="nav-phase-summary">Phase 5 · Shipping</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-5">Why this phase</a></li>
+        <li><a href="../skills/16-nextjs-and-vercel.html" aria-current="page"><span class="chapter-number">16.</span> Next.js and deploying on Vercel</a></li>
+        <li><a href="../skills/17-performance-web-vitals.html"><span class="chapter-number">17.</span> Performance and Core Web Vitals</a></li>
+        <li><a href="../skills/18-ai-assisted-prototyping.html"><span class="chapter-number">18.</span> AI-assisted prototyping and coding</a></li>
+              </ol>
+            </details>
+          </li>
+        </ol>
+        <p class="nav-section" id="nav-more">More</p>
+        <ol class="chapter-list" aria-labelledby="nav-more">
+        <li><a href="../journal/index.html">Journal</a></li>
+        <li><a href="../jobs.html" class="nav-link-planned">Job listings <span class="nav-badge">planned</span></a></li>
+        </ol>
+      </nav>
+      </details>
+      <main id="content">
+        <article>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../curriculum.html#phase-5">Phase 5 · Shipping</a></li>
+      <li aria-current="page">Next.js and deploying on Vercel</li>
+    </ol>
+  </nav>
+<h1>Skill 16: Next.js and deploying on Vercel</h1>
+<p>Phase 5 · Shipping and the modern workflow. Prerequisite: <a href="15-testing-components.html">Skill 15, Testing components</a>. Next: <a href="17-performance-web-vitals.html">Skill 17, Performance and Core Web Vitals</a>.</p>
+<p>Your React apps so far have been single pages running on your laptop. This skill is the step to a real, multi-page application, deployed on the internet at a professional standard. The framework is <strong>Next.js</strong>; the platform is <strong>Vercel</strong>. They are paired here because a specific, named Design Engineer job — Vercel's own — asks for exactly this combination.</p>
+<h2>Why this matters for a product designer</h2>
+<p>Vercel's Design Engineer posting lists "Next.js" directly, and describes a workflow where a designer "iterates with the design engineer directly in code" and "skips the traditional handoff entirely." Intercom's Senior Product Designer role lists "Vercel" among its tools. This framework-and-platform pairing is where the "designer who ships production front end" role is most concretely defined.</p>
+<p>Next.js is also, simply, the most common way React is built for real products now. Plain React (your Vite app) is great for learning and for single-page tools, but most shipping products use a framework on top of it that handles routing, performance and deployment. Next.js is that framework. Learning it is learning the environment the jobs actually work in — and Vercel makes deploying it as easy as the GitHub Pages step you already did in Phase 0.</p>
+<h2>What Next.js adds to React</h2>
+<p>Next.js is React plus the things every real app needs, which plain React makes you assemble yourself:</p>
+<ul>
+<li><strong>Routing by folders.</strong> In your Vite app, showing a second page meant wiring up a router by hand. In Next.js, a folder <em>is</em> a route. Make a folder <code>app/about/</code> with a <code>page.tsx</code> inside, and <code>/about</code> exists. This is the single biggest day-one difference, and it is delightfully simple.</li>
+<li><strong>Rendering on the server.</strong> Next.js can render pages on the server before sending them, so the user gets content instantly instead of a blank page that then loads. This is a large performance and SEO win, and it is mostly automatic. (It is why recruiters can Google a Next.js site and find its content — the page arrives already filled in.)</li>
+<li><strong>Built-in optimisation.</strong> Image optimisation, font loading, code-splitting and more come configured, feeding directly into the Web Vitals of Skill 17.</li>
+</ul>
+<p>You do not need to master all of this now. The two things to actually learn are: folder-based routing, and the deploy. The rest you grow into.</p>
+<h2>The App Router and Server Components</h2>
+<p>Modern Next.js uses the <strong>App Router</strong> — the <code>app/</code> folder — and by default its components are <strong>Server Components</strong>: they run on the server, which makes them fast and lets them fetch data directly. When a component needs interactivity (state, <code>onClick</code>, the hooks from Skill 9), you opt it into being a <strong>Client Component</strong> by putting <code>"use client"</code> at the top of the file.</p>
+<p>The rule of thumb that keeps this simple: <strong>components are server-rendered by default; add <code>"use client"</code> only to the ones that need state or event handlers.</strong> Your typed <code>Button</code> with an <code>onClick</code> needs <code>"use client"</code>. A static header does not. This is the one new concept in Next.js worth slowing down for, and it is a two-word annotation once you see it.</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">tsx</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-tsx">"use client";                // this component needs interactivity
+
+import { useState } from "react";
+
+export function Counter() {
+  const [n, setN] = useState(0);
+  return &lt;button onClick={() =&gt; setN(n + 1)}&gt;Clicked {n}&lt;/button&gt;;
+}</code></pre>
+</div>
+<h2>Creating and running a Next.js app</h2>
+<p>Using the <code>npx</code> scaffolding from Skill 06:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">npx create-next-app@latest my-app     # answer: yes to TypeScript, App Router
+cd my-app
+npm run dev</code></pre>
+</div>
+<p>Answer the prompts: yes to TypeScript (Skill 07), yes to the App Router. <code>npm run dev</code> starts it at <code>http://localhost:3000</code>. The structure you care about:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">text</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-text">app/
+  layout.tsx      # the shell wrapped around every page (nav, fonts, etc.)
+  page.tsx        # the home page  -&gt;  /
+  about/
+    page.tsx      # -&gt;  /about</code></pre>
+</div>
+<p>Adding a page is adding a folder with a <code>page.tsx</code>. That is the whole routing model.</p>
+<h2>Deploying on Vercel</h2>
+<p>This is the part that feels like magic after Phase 0's GitHub Pages steps — and it is made by the same company that makes Next.js, so the fit is seamless.</p>
+<ol>
+<li>Push your Next.js project to a GitHub repository (Skill 05).</li>
+<li>Go to <a href="https://vercel.com">vercel.com</a>, sign in with GitHub, and click "Import Project."</li>
+<li>Select your repository. Vercel detects Next.js automatically — no configuration.</li>
+<li>Click "Deploy." In under a minute you have a live URL.</li>
+</ol>
+<p>From then on, <strong>every push to your <code>main</code> branch deploys automatically</strong>, and every pull request gets its own live preview URL. This is the workflow the Vercel posting describes: you change code, push, and the change is live — no manual build, no upload. The preview-per-PR part is especially powerful for a designer, because a reviewer (or you) can <em>see the actual running change</em> on a real URL before merging, which is the code-native version of sharing a Figma prototype link.</p>
+<h2>A worked example</h2>
+<p>A minimal two-page Next.js app with a shared layout and one interactive component — enough to understand routing, the server/client split, and deployment. In a fresh <code>create-next-app</code> project:</p>
+<p><code>app/layout.tsx</code> (the shell around every page):</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">tsx</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-tsx">export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    &lt;html lang="en"&gt;
+      &lt;body style={{ fontFamily: "system-ui", maxWidth: 640, margin: "40px auto" }}&gt;
+        &lt;nav style={{ display: "flex", gap: 16, marginBottom: 24 }}&gt;
+          &lt;a href="/"&gt;Home&lt;/a&gt;
+          &lt;a href="/about"&gt;About&lt;/a&gt;
+        &lt;/nav&gt;
+        {children}
+      &lt;/body&gt;
+    &lt;/html&gt;
+  );
+}</code></pre>
+</div>
+<p><code>app/page.tsx</code> (a Server Component — no interactivity needed):</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">tsx</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-tsx">import { Counter } from "./Counter";
+
+export default function Home() {
+  return (
+    &lt;main&gt;
+      &lt;h1&gt;Becoming a Design Engineer&lt;/h1&gt;
+      &lt;p&gt;This page is rendered on the server. The button below is a Client Component.&lt;/p&gt;
+      &lt;Counter /&gt;
+    &lt;/main&gt;
+  );
+}</code></pre>
+</div>
+<p><code>app/Counter.tsx</code> (a Client Component — it has state):</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">tsx</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-tsx">"use client";
+import { useState } from "react";
+
+export function Counter() {
+  const [n, setN] = useState(0);
+  return &lt;button onClick={() =&gt; setN(n + 1)}&gt;Clicked {n} times&lt;/button&gt;;
+}</code></pre>
+</div>
+<p><code>app/about/page.tsx</code> (a second route, for free):</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">tsx</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-tsx">export default function About() {
+  return (
+    &lt;main&gt;
+      &lt;h1&gt;About&lt;/h1&gt;
+      &lt;p&gt;This page exists only because the folder app/about/ contains a page.tsx.&lt;/p&gt;
+    &lt;/main&gt;
+  );
+}</code></pre>
+</div>
+<p>Run <code>npm run dev</code> and visit <code>/</code> and <code>/about</code>. Two routes exist because two folders have a <code>page.tsx</code>. The home page is server-rendered (view source and its text is already there — that is the SEO win), while the <code>Counter</code> is interactive because of its <code>"use client"</code> line. Push it to GitHub, import to Vercel, deploy — and you have a live, professional-grade site. Compare the effort to Phase 0's GitHub Pages chapter: the concept is the same (push code, get a live URL), but now you are shipping a real React application with routing and server rendering, and every future push ships itself.</p>
+<h2>Common mistakes</h2>
+<p><strong><code>useState</code>/<code>onClick</code> throws an error about the server</strong> — the component uses interactivity but is a Server Component. Add <code>"use client"</code> at the very top of the file.</p>
+<p><strong>Everything is a Client Component</strong> — slapping <code>"use client"</code> on every file throws away the server-rendering benefit. Add it only where state or events are actually used; keep the rest on the server.</p>
+<p><strong>Confusing the two React worlds</strong> — your Vite app and a Next.js app are both React, but Next.js adds routing and the server/client split. Do not expect Vite patterns (like a hand-wired router) to carry over; use the Next.js way.</p>
+<p><strong>Deploy fails on Vercel but works locally</strong> — usually a TypeScript error the local dev server tolerated but the production build does not. Run <code>npm run build</code> locally first; it catches these before you push.</p>
+<h2>Resources</h2>
+<ul>
+<li><strong>Written — <a href="https://nextjs.org/learn">Next.js: Learn (the official interactive course)</a></strong>. A free, hands-on course that builds a real app with routing, data and deployment. Chosen because it is made by the Next.js team, stays current with the App Router, and ends with deploying to Vercel — the exact arc of this skill.</li>
+<li><strong>Video — <a href="https://www.youtube.com/watch?v=SJzBHY9DZJo">Next.js Full Course: Production Deployment to Vercel</a></strong>. A walkthrough that ends in a real Vercel deployment. Chosen because it connects the framework to the platform, which is the pairing the job market rewards.</li>
+</ul>
+<h2>Exercise</h2>
+<p>Build and deploy a small multi-page Next.js app.</p>
+<p>Acceptance criteria — you are done when:</p>
+<ul class="checklist">
+<li><input id="check-s16-1" type="checkbox"><label for="check-s16-1">You scaffolded a Next.js app with <code>create-next-app</code> (TypeScript, App Router) and it runs with <code>npm run dev</code>.</label></li>
+<li><input id="check-s16-2" type="checkbox"><label for="check-s16-2">It has at least two routes created by the folder structure (e.g. <code>/</code> and <code>/about</code>), sharing a layout with navigation.</label></li>
+<li><input id="check-s16-3" type="checkbox"><label for="check-s16-3">It has at least one <strong>Client Component</strong> (<code>"use client"</code>) with interactivity, and at least one Server Component, and you can explain why each is which.</label></li>
+<li><input id="check-s16-4" type="checkbox"><label for="check-s16-4">The project is on GitHub and deployed to Vercel at a live URL, with automatic deploys on push confirmed (push a change, watch it go live).</label></li>
+<li><input id="check-s16-5" type="checkbox"><label for="check-s16-5"><code>npm run build</code> completes locally with no errors before you deploy.</label></li>
+</ul>
+<h2>By now you should be able to</h2>
+<ul class="checklist">
+<li><input id="check-s16-6" type="checkbox"><label for="check-s16-6">Explain what Next.js adds on top of React.</label></li>
+<li><input id="check-s16-7" type="checkbox"><label for="check-s16-7">Create routes with the App Router's folder structure.</label></li>
+<li><input id="check-s16-8" type="checkbox"><label for="check-s16-8">Decide when a component needs <code>"use client"</code> and when it should stay a Server Component.</label></li>
+<li><input id="check-s16-9" type="checkbox"><label for="check-s16-9">Deploy a Next.js app to Vercel and rely on push-to-deploy.</label></li>
+<li><input id="check-s16-10" type="checkbox"><label for="check-s16-10">Describe the "no handoff" workflow the Vercel role hires for.</label></li>
+</ul>
+<div class="my-notes">
+<h2>My notes</h2>
+<p><em>Fill these in by hand as you go.</em></p>
+<ul>
+<li><strong>Date learned:</strong></li>
+<li><strong>What clicked:</strong></li>
+<li><strong>Still unclear:</strong></li>
+</ul>
+</div>
+        </article>
+    <nav class="chapter-nav" aria-label="Chapter navigation">
+      <a class="nav-prev" href="15-testing-components.html"><span class="nav-direction">Previous</span>Testing components and accessibility</a>
+      <a class="nav-next" href="17-performance-web-vitals.html"><span class="nav-direction">Next</span>Performance and Core Web Vitals</a>
+    </nav>
+
+      </main>
+    </div>
+    <script src="../assets/copy.js"></script>
+    <script src="../assets/theme.js"></script>
+    <script src="../assets/nav.js"></script>
+  </body>
+</html>

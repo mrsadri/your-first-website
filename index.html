@@ -3,130 +3,156 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>(function(){try{var t=localStorage.getItem("bde-theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script>
     <link rel="stylesheet" href="assets/style.css">
-    <title>Build and Publish Your First Website</title>
+    <title>Home — Becoming a Design Engineer</title>
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Dark mode</button>
+    </header>
     <div class="layout">
-    <details class="sidebar" open>
-      <summary class="sidebar-summary">Chapters</summary>
-      <a class="site-title" href="index.html">Build and Publish Your First Website</a>
-      <nav aria-label="Chapters">
-        <ol class="chapter-list">
-        <li><a href="index.html" aria-current="page">Introduction</a></li>
-        <li><a href="01-setting-up-your-computer.html"><span class="chapter-number">1.</span> Setting up your computer</a></li>
-        <li><a href="02-your-first-html-file.html"><span class="chapter-number">2.</span> Your first HTML file</a></li>
-        <li><a href="03-styling-with-css.html"><span class="chapter-number">3.</span> Styling with CSS</a></li>
-        <li><a href="04-adding-javascript.html"><span class="chapter-number">4.</span> Adding JavaScript</a></li>
-        <li><a href="05-talking-to-an-api.html"><span class="chapter-number">5.</span> Talking to an API</a></li>
-        <li><a href="06-loading-and-error-states.html"><span class="chapter-number">6.</span> Loading and error states</a></li>
-        <li><a href="07-git-and-github.html"><span class="chapter-number">7.</span> Git and GitHub</a></li>
-        <li><a href="08-publishing-with-github-pages.html"><span class="chapter-number">8.</span> Publishing with GitHub Pages</a></li>
-        <li><a href="09-where-to-go-next.html"><span class="chapter-number">9.</span> Where to go next</a></li>
+      <details class="sidebar" open>
+        <summary class="sidebar-summary">Menu</summary>
+      <a class="site-title" href="index.html">Becoming a Design Engineer</a>
+      <nav aria-label="Site">
+        <p class="nav-section" id="nav-site">Site</p>
+        <ol class="chapter-list" aria-labelledby="nav-site">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="curriculum.html">Curriculum</a></li>
+        </ol>
+        <p class="nav-section" id="nav-learn">Learn</p>
+        <ol class="chapter-list chapter-list-phases" aria-labelledby="nav-learn">
+          <li><a href="phase-0.html" class="nav-phase-link">Phase 0 · The on-ramp</a></li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 1 · Front-end foundations</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="curriculum.html#phase-1">Why this phase</a></li>
+        <li><a href="skills/01-modern-javascript.html"><span class="chapter-number">1.</span> Modern JavaScript (ES6+)</a></li>
+        <li><a href="skills/02-modern-css-layout.html"><span class="chapter-number">2.</span> Modern CSS: Flexbox, Grid and responsive layout</a></li>
+        <li><a href="skills/03-css-variables-and-tokens.html"><span class="chapter-number">3.</span> CSS custom properties and design tokens</a></li>
+        <li><a href="skills/04-accessibility-and-wcag.html"><span class="chapter-number">4.</span> Accessibility and WCAG in practice</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 2 · Working like an engineer</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="curriculum.html#phase-2">Why this phase</a></li>
+        <li><a href="skills/05-git-and-github-for-teams.html"><span class="chapter-number">5.</span> Git and GitHub for teams</a></li>
+        <li><a href="skills/06-command-line-node-npm.html"><span class="chapter-number">6.</span> The command line, Node and npm</a></li>
+        <li><a href="skills/07-typescript-fundamentals.html"><span class="chapter-number">7.</span> TypeScript fundamentals</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 3 · Building with React</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="curriculum.html#phase-3">Why this phase</a></li>
+        <li><a href="skills/08-react-fundamentals.html"><span class="chapter-number">8.</span> Thinking in components, and React fundamentals</a></li>
+        <li><a href="skills/09-react-state-and-hooks.html"><span class="chapter-number">9.</span> State and interactivity with hooks</a></li>
+        <li><a href="skills/10-fetching-data-in-react.html"><span class="chapter-number">10.</span> Fetching data in React</a></li>
+        <li><a href="skills/11-react-with-typescript.html"><span class="chapter-number">11.</span> React with TypeScript</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 4 · Design systems & craft</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="curriculum.html#phase-4">Why this phase</a></li>
+        <li><a href="skills/12-design-tokens-figma-to-code.html"><span class="chapter-number">12.</span> Design tokens end to end: Figma Variables to code</a></li>
+        <li><a href="skills/13-component-library-storybook.html"><span class="chapter-number">13.</span> Component libraries with Storybook</a></li>
+        <li><a href="skills/14-motion-and-microinteractions.html"><span class="chapter-number">14.</span> Motion and micro-interactions</a></li>
+        <li><a href="skills/15-testing-components.html"><span class="chapter-number">15.</span> Testing components and accessibility</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 5 · Shipping</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="curriculum.html#phase-5">Why this phase</a></li>
+        <li><a href="skills/16-nextjs-and-vercel.html"><span class="chapter-number">16.</span> Next.js and deploying on Vercel</a></li>
+        <li><a href="skills/17-performance-web-vitals.html"><span class="chapter-number">17.</span> Performance and Core Web Vitals</a></li>
+        <li><a href="skills/18-ai-assisted-prototyping.html"><span class="chapter-number">18.</span> AI-assisted prototyping and coding</a></li>
+              </ol>
+            </details>
+          </li>
+        </ol>
+        <p class="nav-section" id="nav-more">More</p>
+        <ol class="chapter-list" aria-labelledby="nav-more">
+        <li><a href="journal/index.html">Journal</a></li>
+        <li><a href="jobs.html" class="nav-link-planned">Job listings <span class="nav-badge">planned</span></a></li>
         </ol>
       </nav>
-    </details>
+      </details>
       <main id="content">
         <article>
-<h1>Build and Publish Your First Website</h1>
-<p>A step by step tutorial for people who have never written a line of code.</p>
-<p>By the end of this tutorial you will have built a small weather website and published it on the internet at a real, public address that you can send to anyone. It will look like this:</p>
-<p>You type a city name into a box. You press a button. The page thinks for a moment, then shows the highest and lowest temperature for each of the next seven days in that city.</p>
-<p>That is a small project, but building it teaches almost every fundamental idea in web development: structure, styling, behaviour, talking to another computer over the internet, handling things that go wrong, saving your work properly, and putting it online.</p>
-<div class="demo-callout">
-  <p>See it running: <a href="demo/index.html">open the live demo</a>. It is the exact code from Chapter 6, working end to end.</p>
+<div class="hero">
+  <h1>Becoming a Design Engineer</h1>
+  <p class="hero-tagline">A Senior Product Designer's path into front-end delivery.</p>
+  <p>This site is a curriculum, a build log, and a working demo, in one place. It teaches the front-end skills a product designer needs to ship real interfaces — HTML, CSS and JavaScript properly, then React, design tokens, and the tools of a 2026 front-end team — in the order a strong designer should learn them, with evidence for why each skill is on the list.</p>
+  <div class="hero-actions">
+    <a class="button-link" href="phase-0.html">New to code? Start with Phase 0</a>
+    <a class="button-link button-link-secondary" href="skills/01-modern-javascript.html">Done Phase 0? Start Skill 01</a>
+  </div>
+  <p><a href="demo/index.html">See the live demo</a> · <a href="journal/index.html">Read the journal</a></p>
 </div>
 
 <h2>Who this is for</h2>
-<p>You. Specifically:</p>
-<ul>
-<li>You have never written code.</li>
-<li>You have never opened the Terminal, and the word &quot;terminal&quot; makes you slightly uneasy.</li>
-<li>You do not know what a repository is, or an API, or a server.</li>
-<li>You use a Mac.</li>
-</ul>
-<p>None of that is a problem. Every term is explained the first time it appears, and every command is shown exactly as you will type it, along with what it does and what you should see happen.</p>
-<h2>What you will not need</h2>
-<ul>
-<li>No prior knowledge.</li>
-<li>No paid software. Everything used here is free.</li>
-<li>No account with a weather company. The weather service used in this tutorial needs no signup and no password.</li>
-<li>No complicated tools. No frameworks, no build systems, no packages to install. Three files, written by hand, in a plain text editor.</li>
-</ul>
-<h2>The chapters</h2>
-<p>Read them in order. Each one builds directly on the file you finished in the previous one.</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>#</th>
-<th>Chapter</th>
-<th>What you get out of it</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>1</td>
-<td><a href="01-setting-up-your-computer.html">Setting up your computer</a></td>
-<td>A code editor, a first look at the Terminal, and a project folder</td>
-</tr>
-<tr>
-<td>2</td>
-<td><a href="02-your-first-html-file.html">Your first HTML file</a></td>
-<td>A real web page you can open in your browser</td>
-</tr>
-<tr>
-<td>3</td>
-<td><a href="03-styling-with-css.html">Styling with CSS</a></td>
-<td>A second file that makes the first one look good</td>
-</tr>
-<tr>
-<td>4</td>
-<td><a href="04-adding-javascript.html">Adding JavaScript</a></td>
-<td>A third file that makes the page react to you</td>
-</tr>
-<tr>
-<td>5</td>
-<td><a href="05-talking-to-an-api.html">Talking to an API</a></td>
-<td>Real weather data, fetched live from another computer</td>
-</tr>
-<tr>
-<td>6</td>
-<td><a href="06-loading-and-error-states.html">Loading and error states</a></td>
-<td>A page that behaves well when things are slow or broken</td>
-</tr>
-<tr>
-<td>7</td>
-<td><a href="07-git-and-github.html">Git and GitHub</a></td>
-<td>Your project saved safely and uploaded to the internet</td>
-</tr>
-<tr>
-<td>8</td>
-<td><a href="08-publishing-with-github-pages.html">Publishing with GitHub Pages</a></td>
-<td>A live website with a public address</td>
-</tr>
-<tr>
-<td>9</td>
-<td><a href="09-where-to-go-next.html">Where to go next</a></td>
-<td>What you now know, and what to learn after this</td>
-</tr>
-</tbody></table></div>
-<h2>How to read this</h2>
-<p>Type the code out by hand instead of copying and pasting it. It feels slower. It is much faster in the long run, because typing is how you notice the details: where the quotes go, which brackets close, how the words are spelled. You will also make small mistakes, see error messages, and fix them. That is not a detour from learning to code. That is learning to code.</p>
-<p>Every chapter ends with three things:</p>
 <ol>
-<li><strong>The complete code</strong> of every file as it stands at the end of that chapter, so you can always check your work against a known good version.</li>
-<li><strong>Common mistakes</strong>, written as the exact message or symptom you will see, what it actually means, and how to fix it.</li>
-<li><strong>A checklist</strong> of what you should now be able to do.</li>
+<li><strong>Product designers</strong> making the same transition.</li>
+<li><strong>Recruiters and hiring managers</strong> evaluating the work.</li>
+<li><strong>The author</strong>, using the journal as an accountability log.</li>
 </ol>
-<p>If something does not work, go to the common mistakes section first. Whatever went wrong, it has gone wrong for thousands of people before you, and it is probably listed there.</p>
-<p>Ready? Start with <a href="01-setting-up-your-computer.html">Chapter 1</a>.</p>
+<p>More on each in <a href="about.html">About</a>.</p>
+
+<h2>The six phases</h2>
+<p>Full detail, evidence and ordering on the <a href="curriculum.html">curriculum page</a>.</p>
+<div class="phase-grid">
+      <a class="phase-card" href="phase-0.html">
+        <span class="phase-card-number">0</span>
+        <span class="phase-card-name">The on-ramp</span>
+        <span class="phase-card-blurb">HTML, CSS, JS basics, an API, and a published site.</span>
+      </a>
+      <a class="phase-card" href="curriculum.html#phase-1">
+        <span class="phase-card-number">1</span>
+        <span class="phase-card-name">Front-end foundations</span>
+        <span class="phase-card-blurb">Modern JavaScript, CSS layout, tokens, accessibility.</span>
+      </a>
+      <a class="phase-card" href="curriculum.html#phase-2">
+        <span class="phase-card-number">2</span>
+        <span class="phase-card-name">Working like an engineer</span>
+        <span class="phase-card-blurb">Git for teams, the command line, TypeScript.</span>
+      </a>
+      <a class="phase-card" href="curriculum.html#phase-3">
+        <span class="phase-card-number">3</span>
+        <span class="phase-card-name">Building with React</span>
+        <span class="phase-card-blurb">Components, state, data fetching, typed React.</span>
+      </a>
+      <a class="phase-card" href="curriculum.html#phase-4">
+        <span class="phase-card-number">4</span>
+        <span class="phase-card-name">Design systems & craft</span>
+        <span class="phase-card-blurb">Tokens from Figma, Storybook, motion, testing.</span>
+      </a>
+      <a class="phase-card" href="curriculum.html#phase-5">
+        <span class="phase-card-number">5</span>
+        <span class="phase-card-name">Shipping</span>
+        <span class="phase-card-blurb">Next.js and Vercel, performance, AI-assisted prototyping.</span>
+      </a>
+</div>
         </article>
-    <nav class="chapter-nav" aria-label="Chapter navigation">
-      <a class="nav-next" href="01-setting-up-your-computer.html"><span class="nav-direction">Next</span>Setting up your computer</a>
-    </nav>
 
       </main>
     </div>
     <script src="assets/copy.js"></script>
+    <script src="assets/theme.js"></script>
+    <script src="assets/nav.js"></script>
   </body>
 </html>

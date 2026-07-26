@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>(function(){try{var t=localStorage.getItem("bde-theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script>
+    <link rel="stylesheet" href="../assets/style.css">
+    <title>Skill 12: Design tokens end to end: Figma Variables to code — Becoming a Design Engineer</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Dark mode</button>
+    </header>
+    <div class="layout">
+      <details class="sidebar" open>
+        <summary class="sidebar-summary">Menu</summary>
+      <a class="site-title" href="../index.html">Becoming a Design Engineer</a>
+      <nav aria-label="Site">
+        <p class="nav-section" id="nav-site">Site</p>
+        <ol class="chapter-list" aria-labelledby="nav-site">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../curriculum.html">Curriculum</a></li>
+        </ol>
+        <p class="nav-section" id="nav-learn">Learn</p>
+        <ol class="chapter-list chapter-list-phases" aria-labelledby="nav-learn">
+          <li><a href="../phase-0.html" class="nav-phase-link">Phase 0 · The on-ramp</a></li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 1 · Front-end foundations</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-1">Why this phase</a></li>
+        <li><a href="../skills/01-modern-javascript.html"><span class="chapter-number">1.</span> Modern JavaScript (ES6+)</a></li>
+        <li><a href="../skills/02-modern-css-layout.html"><span class="chapter-number">2.</span> Modern CSS: Flexbox, Grid and responsive layout</a></li>
+        <li><a href="../skills/03-css-variables-and-tokens.html"><span class="chapter-number">3.</span> CSS custom properties and design tokens</a></li>
+        <li><a href="../skills/04-accessibility-and-wcag.html"><span class="chapter-number">4.</span> Accessibility and WCAG in practice</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 2 · Working like an engineer</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-2">Why this phase</a></li>
+        <li><a href="../skills/05-git-and-github-for-teams.html"><span class="chapter-number">5.</span> Git and GitHub for teams</a></li>
+        <li><a href="../skills/06-command-line-node-npm.html"><span class="chapter-number">6.</span> The command line, Node and npm</a></li>
+        <li><a href="../skills/07-typescript-fundamentals.html"><span class="chapter-number">7.</span> TypeScript fundamentals</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 3 · Building with React</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-3">Why this phase</a></li>
+        <li><a href="../skills/08-react-fundamentals.html"><span class="chapter-number">8.</span> Thinking in components, and React fundamentals</a></li>
+        <li><a href="../skills/09-react-state-and-hooks.html"><span class="chapter-number">9.</span> State and interactivity with hooks</a></li>
+        <li><a href="../skills/10-fetching-data-in-react.html"><span class="chapter-number">10.</span> Fetching data in React</a></li>
+        <li><a href="../skills/11-react-with-typescript.html"><span class="chapter-number">11.</span> React with TypeScript</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details" open data-current-phase>
+              <summary class="nav-phase-summary">Phase 4 · Design systems & craft</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-4">Why this phase</a></li>
+        <li><a href="../skills/12-design-tokens-figma-to-code.html" aria-current="page"><span class="chapter-number">12.</span> Design tokens end to end: Figma Variables to code</a></li>
+        <li><a href="../skills/13-component-library-storybook.html"><span class="chapter-number">13.</span> Component libraries with Storybook</a></li>
+        <li><a href="../skills/14-motion-and-microinteractions.html"><span class="chapter-number">14.</span> Motion and micro-interactions</a></li>
+        <li><a href="../skills/15-testing-components.html"><span class="chapter-number">15.</span> Testing components and accessibility</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 5 · Shipping</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-5">Why this phase</a></li>
+        <li><a href="../skills/16-nextjs-and-vercel.html"><span class="chapter-number">16.</span> Next.js and deploying on Vercel</a></li>
+        <li><a href="../skills/17-performance-web-vitals.html"><span class="chapter-number">17.</span> Performance and Core Web Vitals</a></li>
+        <li><a href="../skills/18-ai-assisted-prototyping.html"><span class="chapter-number">18.</span> AI-assisted prototyping and coding</a></li>
+              </ol>
+            </details>
+          </li>
+        </ol>
+        <p class="nav-section" id="nav-more">More</p>
+        <ol class="chapter-list" aria-labelledby="nav-more">
+        <li><a href="../journal/index.html">Journal</a></li>
+        <li><a href="../jobs.html" class="nav-link-planned">Job listings <span class="nav-badge">planned</span></a></li>
+        </ol>
+      </nav>
+      </details>
+      <main id="content">
+        <article>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../curriculum.html#phase-4">Phase 4 · Design systems & craft</a></li>
+      <li aria-current="page">Design tokens end to end: Figma Variables to code</li>
+    </ol>
+  </nav>
+<h1>Skill 12: Design tokens end to end — Figma Variables to code</h1>
+<p>Phase 4 · Design systems and production craft. Prerequisite: <a href="11-react-with-typescript.html">Skill 11, React with TypeScript</a>, and <a href="03-css-variables-and-tokens.html">Skill 03, CSS variables and tokens</a>. Next: <a href="13-component-library-storybook.html">Skill 13, Component libraries with Storybook</a>.</p>
+<p>This is the skill the whole curriculum has been pointing at. It is where your two halves meet: the designer who defines tokens in Figma, and the engineer who consumes them in code. The daily.dev hiring guide calls this "the translation layer between design and engineering," and says employers value people who understand it "more than tool proficiency alone." You are about to become that person.</p>
+<h2>Why this matters for a product designer</h2>
+<p>The daily.dev stack lists "design token workflows" as a core Design Engineer skill and names tokens explicitly as the translation layer. Figma's Design Engineer-adjacent postings list "Variables." Amazon asks for "using Figma to translate designs to websites." These are all describing the same competency from different angles: keeping design and code in sync through a shared token system.</p>
+<p>Almost nobody does this well, and that is the opportunity. Most teams have a Figma file and a codebase that drift apart — the blue in Figma is not quite the blue in production, the spacing is close but not exact, and every handoff re-litigates it. A person who can define tokens once and flow them to both Figma and code, so there is genuinely one source of truth, removes that entire friction. For a designer, this is the highest-leverage engineering skill you can own, because it is built on the design-system thinking you already have.</p>
+<h2>The concept: one decision, two homes</h2>
+<p>You have met tokens twice already. In Skill 03 you built them in CSS (<code>--color-action</code>). In your years of Figma work you built them as Styles and Variables. The insight of this skill is that these should be <em>the same tokens</em> — one set of decisions, expressed in two places, kept in sync.</p>
+<p>A design token is a named design decision at its most abstract: not "<code>#0b6b8f</code>" but "<code>color-action</code>," which <em>happens</em> to be that blue today. Because it is named and abstract, it can live anywhere — in a Figma Variable, in a CSS custom property, in a JavaScript object, in an iOS colour asset — and mean the same thing. The token is the decision; the platforms are just where it is spent.</p>
+<p>There is even an emerging open standard for this — the <strong>Design Tokens Community Group (DTCG)</strong> format — a JSON shape for tokens that tools across the industry are adopting so a token file can move between Figma and code without translation. You do not need to master the spec; know it exists, because it is why "design tokens" is becoming a portable, tool-agnostic skill rather than a per-tool trick.</p>
+<h2>Figma Variables: the design home</h2>
+<p>Modern Figma has <strong>Variables</strong> — named values (colours, numbers, strings, booleans) organised into collections, with <strong>modes</strong> (e.g. Light and Dark) so one variable holds different values per mode. If you have used them, you already have the design half. The structure mirrors Skill 03 exactly:</p>
+<ul>
+<li><strong>Primitive variables</strong> — the raw palette: <code>blue/500</code>, <code>grey/100</code>. Figma lets you group these with slashes into a tidy hierarchy.</li>
+<li><strong>Semantic variables</strong> — roles that <em>alias</em> the primitives: <code>color/action</code> → <code>blue/500</code>, <code>color/surface</code> → <code>grey/100</code>. Figma's alias feature is the visual equivalent of <code>var(--blue-500)</code>.</li>
+<li><strong>Modes</strong> — Light and Dark modes on the semantic collection redefine the roles, exactly as your <code>@media (prefers-color-scheme: dark)</code> block redefined the semantic CSS tokens.</li>
+</ul>
+<p>The parallel is not a coincidence. Figma Variables and CSS custom properties were designed around the same mental model, which is what makes the translation clean.</p>
+<h2>The code home, and getting from one to the other</h2>
+<p>The code side is Skill 03: CSS custom properties (for styling) and, often, a TypeScript object (so components and logic can read tokens too).</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">ts</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-ts">// tokens.ts — tokens as typed data, importable anywhere
+export const tokens = {
+  color: {
+    action: "var(--color-action)",
+    surface: "var(--color-surface)",
+    text: "var(--color-text)",
+  },
+  space: { sm: "8px", md: "16px", lg: "24px" },
+} as const;</code></pre>
+</div>
+<p>There are three honest ways to keep Figma and code in sync, in rising order of automation. Know all three; a job might use any of them.</p>
+<p><strong>1. Manual mirroring.</strong> You maintain both by hand, keeping the names identical. Tedious but perfectly valid for a small system, and the right place to start because it teaches you the mapping. This is what your Phase 0 site effectively does — the CSS tokens mirror a design intent.</p>
+<p><strong>2. Export from Figma, import to code.</strong> Figma can export Variables to JSON (via the API or a plugin), and a small script — or a tool like <strong>Style Dictionary</strong> — transforms that JSON into CSS custom properties, a TypeScript file, iOS assets, whatever you need. This is the common professional setup: designers change Variables in Figma, an export produces token files, and a pull request updates the code. <strong>Style Dictionary</strong> is the tool to know by name here — it takes one token source and generates platform-specific outputs.</p>
+<p><strong>3. A token pipeline.</strong> For large orgs, the export runs automatically and opens the PR itself. This is out of scope to build now, but it is the shape the mature version takes: change a token in Figma, and a bot proposes the code change.</p>
+<p>The skill is not any one tool. It is understanding the *flow*: a decision named in Figma becomes the same named value in code, by one of these routes, so nothing is retyped and nothing drifts.</p>
+<h2>A worked example</h2>
+<p>A complete, tiny token pipeline you can run by hand — from a Figma-style token export (JSON) to working CSS and TypeScript. This is exactly what Style Dictionary automates; doing it manually once shows you what the tool is doing.</p>
+<p>Imagine you exported this from Figma Variables (DTCG-flavoured JSON):</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">json</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-json">{
+  "color": {
+    "blue-500": { "value": "#0b6b8f" },
+    "grey-100": { "value": "#f2f5f7" },
+    "grey-900": { "value": "#1c2b33" },
+    "action":   { "value": "{color.blue-500}" },
+    "surface":  { "value": "{color.grey-100}" },
+    "text":     { "value": "{color.grey-900}" }
+  }
+}</code></pre>
+</div>
+<p>A short Node script (Skill 06) turns it into CSS custom properties:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">js</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-js">// build-tokens.mjs — run with: node build-tokens.mjs
+import { readFileSync, writeFileSync } from "fs";
+
+const tokens = JSON.parse(readFileSync("tokens.json", "utf8")).color;
+
+// resolve {aliases} to their referenced value
+function resolve(value) {
+  const match = value.match(/^\{color\.(.+)\}$/);
+  return match ? tokens[match[1]].value : value;
+}
+
+const lines = Object.entries(tokens).map(
+  ([name, t]) =&gt; `  --color-${name}: ${resolve(t.value)};`
+);
+
+const css = `:root {\n${lines.join("\n")}\n}\n`;
+writeFileSync("tokens.css", css);
+console.log(css);</code></pre>
+</div>
+<p>Running it produces <code>tokens.css</code>:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">css</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-css">:root {
+  --color-blue-500: #0b6b8f;
+  --color-grey-100: #f2f5f7;
+  --color-grey-900: #1c2b33;
+  --color-action: #0b6b8f;
+  --color-surface: #f2f5f7;
+  --color-text: #1c2b33;
+}</code></pre>
+</div>
+<p>Now your React components (Skill 11) reference <code>var(--color-action)</code> and never a hex code. When a designer changes <code>action</code> in Figma to point at a different blue, the export changes one line of JSON, the script regenerates <code>tokens.css</code>, and every component updates — with no component code touched. That is the entire value of the pipeline, demonstrated end to end: the designer's decision propagates to production without a single hand-copied hex value. Swap this hand-written script for <strong>Style Dictionary</strong> and you have the professional version, which additionally emits iOS, Android and JavaScript outputs from the same JSON.</p>
+<h2>Common mistakes</h2>
+<p><strong>Tokens drift because names differ</strong> — Figma calls it <code>action</code> and CSS calls it <code>primary</code>. Keep names identical across Figma and code; the whole system depends on the name being the shared key.</p>
+<p><strong>Only primitives are shared, not semantics</strong> — you export raw colours but re-decide the roles in code. Export the semantic layer too, so "what the colour is *for*" lives in one place.</p>
+<p><strong>Treating it as a one-time export</strong> — you export once, then edit code directly, and they drift again within a week. The value is in the repeatable flow, not the first export.</p>
+<p><strong>Over-engineering on day one</strong> — building an automated pipeline before you have ten tokens. Start with manual mirroring or a simple export; automate when the manual step actually hurts.</p>
+<h2>Resources</h2>
+<ul>
+<li><strong>Written — <a href="https://help.figma.com/hc/en-us/articles/15339657135383-Guide-to-variables-in-Figma">Figma: Guide to variables</a></strong> paired with the <a href="https://tr.designtokens.org/format/">Design Tokens Community Group format</a>. The first is the authoritative source on the Figma side; the second is the emerging cross-tool standard. Chosen together because they cover both ends of the translation layer this skill is about.</li>
+<li><strong>Video — <a href="https://www.youtube.com/watch?v=r4t5FlcRPg8">Ultimate Guide to Figma Variables and Design Tokens</a></strong>. A thorough walk through building a primitive/semantic variable system with modes in Figma. Chosen because it shows the design side at the structural level that maps cleanly onto the CSS you already know.</li>
+</ul>
+<h2>Exercise</h2>
+<p>Build a small end-to-end token flow for your weather app or a component set.</p>
+<p>Acceptance criteria — you are done when:</p>
+<ul class="checklist">
+<li><input id="check-s12-1" type="checkbox"><label for="check-s12-1">You have a token source — a Figma Variables collection with primitive and semantic tokens and a Light/Dark mode, <em>or</em> a JSON file structured like the worked example.</label></li>
+<li><input id="check-s12-2" type="checkbox"><label for="check-s12-2">The tokens exist in code as CSS custom properties with names identical to the source, in a two-tier (primitive → semantic) structure.</label></li>
+<li><input id="check-s12-3" type="checkbox"><label for="check-s12-3">At least one React component references only semantic tokens (<code>var(--color-action)</code>), never raw values.</label></li>
+<li><input id="check-s12-4" type="checkbox"><label for="check-s12-4">Changing one token at the source (or in the JSON) and re-generating updates the rendered component with no change to component code.</label></li>
+<li><input id="check-s12-5" type="checkbox"><label for="check-s12-5">You can explain the three sync approaches and name Style Dictionary as the tool that automates approach 2.</label></li>
+</ul>
+<h2>By now you should be able to</h2>
+<ul class="checklist">
+<li><input id="check-s12-6" type="checkbox"><label for="check-s12-6">Explain design tokens as decisions that live in two homes, kept in sync.</label></li>
+<li><input id="check-s12-7" type="checkbox"><label for="check-s12-7">Map Figma Variables (primitive/semantic/modes) onto CSS custom properties one-to-one.</label></li>
+<li><input id="check-s12-8" type="checkbox"><label for="check-s12-8">Describe the flow from a Figma export to code tokens, and name Style Dictionary and the DTCG format.</label></li>
+<li><input id="check-s12-9" type="checkbox"><label for="check-s12-9">Articulate why this is a designer's highest-leverage engineering skill.</label></li>
+</ul>
+<div class="my-notes">
+<h2>My notes</h2>
+<p><em>Fill these in by hand as you go.</em></p>
+<ul>
+<li><strong>Date learned:</strong></li>
+<li><strong>What clicked:</strong></li>
+<li><strong>Still unclear:</strong></li>
+</ul>
+</div>
+        </article>
+    <nav class="chapter-nav" aria-label="Chapter navigation">
+      <a class="nav-prev" href="11-react-with-typescript.html"><span class="nav-direction">Previous</span>React with TypeScript</a>
+      <a class="nav-next" href="13-component-library-storybook.html"><span class="nav-direction">Next</span>Component libraries with Storybook</a>
+    </nav>
+
+      </main>
+    </div>
+    <script src="../assets/copy.js"></script>
+    <script src="../assets/theme.js"></script>
+    <script src="../assets/nav.js"></script>
+  </body>
+</html>

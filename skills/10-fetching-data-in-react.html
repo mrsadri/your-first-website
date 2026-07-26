@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>(function(){try{var t=localStorage.getItem("bde-theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script>
+    <link rel="stylesheet" href="../assets/style.css">
+    <title>Skill 10: Fetching data in React — Becoming a Design Engineer</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Dark mode</button>
+    </header>
+    <div class="layout">
+      <details class="sidebar" open>
+        <summary class="sidebar-summary">Menu</summary>
+      <a class="site-title" href="../index.html">Becoming a Design Engineer</a>
+      <nav aria-label="Site">
+        <p class="nav-section" id="nav-site">Site</p>
+        <ol class="chapter-list" aria-labelledby="nav-site">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../curriculum.html">Curriculum</a></li>
+        </ol>
+        <p class="nav-section" id="nav-learn">Learn</p>
+        <ol class="chapter-list chapter-list-phases" aria-labelledby="nav-learn">
+          <li><a href="../phase-0.html" class="nav-phase-link">Phase 0 · The on-ramp</a></li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 1 · Front-end foundations</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-1">Why this phase</a></li>
+        <li><a href="../skills/01-modern-javascript.html"><span class="chapter-number">1.</span> Modern JavaScript (ES6+)</a></li>
+        <li><a href="../skills/02-modern-css-layout.html"><span class="chapter-number">2.</span> Modern CSS: Flexbox, Grid and responsive layout</a></li>
+        <li><a href="../skills/03-css-variables-and-tokens.html"><span class="chapter-number">3.</span> CSS custom properties and design tokens</a></li>
+        <li><a href="../skills/04-accessibility-and-wcag.html"><span class="chapter-number">4.</span> Accessibility and WCAG in practice</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 2 · Working like an engineer</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-2">Why this phase</a></li>
+        <li><a href="../skills/05-git-and-github-for-teams.html"><span class="chapter-number">5.</span> Git and GitHub for teams</a></li>
+        <li><a href="../skills/06-command-line-node-npm.html"><span class="chapter-number">6.</span> The command line, Node and npm</a></li>
+        <li><a href="../skills/07-typescript-fundamentals.html"><span class="chapter-number">7.</span> TypeScript fundamentals</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details" open data-current-phase>
+              <summary class="nav-phase-summary">Phase 3 · Building with React</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-3">Why this phase</a></li>
+        <li><a href="../skills/08-react-fundamentals.html"><span class="chapter-number">8.</span> Thinking in components, and React fundamentals</a></li>
+        <li><a href="../skills/09-react-state-and-hooks.html"><span class="chapter-number">9.</span> State and interactivity with hooks</a></li>
+        <li><a href="../skills/10-fetching-data-in-react.html" aria-current="page"><span class="chapter-number">10.</span> Fetching data in React</a></li>
+        <li><a href="../skills/11-react-with-typescript.html"><span class="chapter-number">11.</span> React with TypeScript</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 4 · Design systems & craft</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-4">Why this phase</a></li>
+        <li><a href="../skills/12-design-tokens-figma-to-code.html"><span class="chapter-number">12.</span> Design tokens end to end: Figma Variables to code</a></li>
+        <li><a href="../skills/13-component-library-storybook.html"><span class="chapter-number">13.</span> Component libraries with Storybook</a></li>
+        <li><a href="../skills/14-motion-and-microinteractions.html"><span class="chapter-number">14.</span> Motion and micro-interactions</a></li>
+        <li><a href="../skills/15-testing-components.html"><span class="chapter-number">15.</span> Testing components and accessibility</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 5 · Shipping</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-5">Why this phase</a></li>
+        <li><a href="../skills/16-nextjs-and-vercel.html"><span class="chapter-number">16.</span> Next.js and deploying on Vercel</a></li>
+        <li><a href="../skills/17-performance-web-vitals.html"><span class="chapter-number">17.</span> Performance and Core Web Vitals</a></li>
+        <li><a href="../skills/18-ai-assisted-prototyping.html"><span class="chapter-number">18.</span> AI-assisted prototyping and coding</a></li>
+              </ol>
+            </details>
+          </li>
+        </ol>
+        <p class="nav-section" id="nav-more">More</p>
+        <ol class="chapter-list" aria-labelledby="nav-more">
+        <li><a href="../journal/index.html">Journal</a></li>
+        <li><a href="../jobs.html" class="nav-link-planned">Job listings <span class="nav-badge">planned</span></a></li>
+        </ol>
+      </nav>
+      </details>
+      <main id="content">
+        <article>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../curriculum.html#phase-3">Phase 3 · Building with React</a></li>
+      <li aria-current="page">Fetching data in React</li>
+    </ol>
+  </nav>
+<h1>Skill 10: Fetching data in React</h1>
+<p>Phase 3 · Building interfaces with React. Prerequisite: <a href="09-react-state-and-hooks.html">Skill 09, State and interactivity with hooks</a>. Next: <a href="11-react-with-typescript.html">Skill 11, React with TypeScript</a>.</p>
+<p>This is the skill where the whole curriculum loops back on itself. You are going to rebuild your Phase 0 weather app — the <code>fetch</code>, the loading state, the error handling, all of it — but as React components with state. Nothing about the API changes. Everything about how you handle the response does. When this clicks, you will understand what React was *for*.</p>
+<h2>Why this matters for a product designer</h2>
+<p>Every product-facing React role assumes you can fetch data and render it: a list of orders, a user profile, search results, a forecast. It is so fundamental that postings rarely spell it out — it is inside "build features in React." This skill also carries forward the thing Phase 0 Chapter 9 singled out as the mark of real skill: handling the empty, loading and error states, not just the happy path. Doing that <em>in React</em> is a distinct technique, and it is the technique product teams use daily.</p>
+<p>You already built this once in plain JavaScript. Rebuilding it in React is the clearest possible demonstration — to yourself and to an interviewer — that you have crossed from "can follow a tutorial" to "can build the same thing properly in the tool the job requires."</p>
+<h2>The shape of the problem</h2>
+<p>Fetching data has an awkward property: it takes time. You met this in Phase 0 as <em>asynchronous</em> code — <code>async</code>, <code>await</code>, <code>fetch</code>, promises. All of that still applies; go reread Chapter 5 if it is hazy.</p>
+<p>What is new is that fetching is a <strong>side effect</strong> — it reaches outside React to talk to a server — so it belongs in <code>useEffect</code> (Skill 09). And because the data is not there instantly, your component must handle *three or four distinct states over time*:</p>
+<ol>
+<li><strong>Loading</strong> — the request is out, no data yet.</li>
+<li><strong>Success</strong> — data arrived, show it.</li>
+<li><strong>Error</strong> — something failed, say so.</li>
+<li>(Sometimes <strong>idle</strong> — nothing has been requested yet.)</li>
+</ol>
+<p>These are the exact states from Phase 0 Chapter 6. In React, you represent each one as state, and you *render different UI for each*. That is the pattern. Learn it once and it applies to every data-fetching component you ever write.</p>
+<h2>The three pieces of state</h2>
+<p>A data-fetching component almost always holds three pieces of state:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">tsx</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-tsx">const [data, setData] = useState(null);      // the result, or null before it arrives
+const [loading, setLoading] = useState(false); // is a request in flight?
+const [error, setError] = useState(null);    // an error message, or null</code></pre>
+</div>
+<p>Then your JSX chooses what to show based on them:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">tsx</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-tsx">if (loading) return &lt;p&gt;Loading…&lt;/p&gt;;
+if (error)   return &lt;p className="error"&gt;{error}&lt;/p&gt;;
+if (!data)   return &lt;p&gt;Search for a city.&lt;/p&gt;;
+return &lt;ForecastList days={data} /&gt;;</code></pre>
+</div>
+<p>That cascade — loading, then error, then empty, then the real thing — is the React version of everything Chapter 6 taught. Each state renders its own UI. There is no juggling of <code>innerHTML</code> or hidden elements; you simply describe what each state looks like and let React switch between them as the state changes.</p>
+<h2>Fetching in <code>useEffect</code></h2>
+<p>To fetch data when a component first appears, put the fetch in a <code>useEffect</code> with an empty dependency array (<code>[]</code>), which you learned means "run once, after the first render":</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">tsx</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-tsx">useEffect(() =&gt; {
+  async function load() {
+    setLoading(true);
+    setError(null);
+    try {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error("Request failed");
+      const json = await response.json();
+      setData(json);
+    } catch (err) {
+      setError("Could not load the forecast. Try again.");
+    } finally {
+      setLoading(false);
+    }
+  }
+  load();
+}, []);   // [] = run once when the component mounts</code></pre>
+</div>
+<p>This is Phase 0's <code>handleSearch</code>, restructured around state. The <code>try/catch/finally</code> is the same error-handling shape from Chapter 6: try the request, catch any failure into <code>error</code>, and in <code>finally</code> turn <code>loading</code> off no matter what. The difference is the ending — instead of writing to <code>innerHTML</code>, you call <code>setData</code>, and React redraws with the result. Note the small dance at the top: set <code>loading</code> true and clear any old <code>error</code> before starting, so a retry looks right.</p>
+<h2>Fetching in response to a click</h2>
+<p>Fetching once on load is common, but your weather app fetches when the user searches. For that, you do not need <code>useEffect</code> at all — you fetch inside the click handler, then set state:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">tsx</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-tsx">async function handleSearch() {
+  if (city.trim() === "") return;
+  setLoading(true);
+  setError(null);
+  try {
+    const place = await findCity(city);       // reuse Phase 0's functions
+    const daily = await getForecast(place.latitude, place.longitude);
+    setData(daily);
+  } catch {
+    setError("City not found. Check the spelling.");
+  } finally {
+    setLoading(false);
+  }
+}</code></pre>
+</div>
+<p>A useful rule of thumb, and one interviewers like to hear: fetch in <code>useEffect</code> when data should load automatically as the screen appears; fetch in an event handler when data should load in response to a user action. Your weather search is the second kind.</p>
+<h2>A worked example</h2>
+<p>The Phase 0 weather app, rebuilt as a single React component with proper loading and error states. Paste into <code>src/App.tsx</code> in a Vite React-TS app. It calls the same Open-Meteo endpoints as the tutorial.</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">tsx</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-tsx">import { useState } from "react";
+
+interface Day { date: string; high: number; low: number; }
+type Status = "idle" | "loading" | "success" | "error";
+
+const GEO = "https://geocoding-api.open-meteo.com/v1/search";
+const FORECAST = "https://api.open-meteo.com/v1/forecast";
+
+export default function App() {
+  const [city, setCity] = useState("");
+  const [days, setDays] = useState&lt;Day[]&gt;([]);
+  const [placeName, setPlaceName] = useState("");
+  const [status, setStatus] = useState&lt;Status&gt;("idle");
+
+  async function handleSearch() {
+    if (city.trim() === "") return;
+    setStatus("loading");
+    try {
+      // 1. name -&gt; coordinates
+      const geoRes = await fetch(`${GEO}?name=${encodeURIComponent(city)}&amp;count=1`);
+      const geo = await geoRes.json();
+      if (!geo.results || geo.results.length === 0) throw new Error("not found");
+      const place = geo.results[0];
+
+      // 2. coordinates -&gt; forecast
+      const fRes = await fetch(
+        `${FORECAST}?latitude=${place.latitude}&amp;longitude=${place.longitude}` +
+        `&amp;daily=temperature_2m_max,temperature_2m_min&amp;forecast_days=7&amp;timezone=auto`
+      );
+      const f = await fRes.json();
+
+      const result: Day[] = f.daily.time.map((date: string, i: number) =&gt; ({
+        date,
+        high: f.daily.temperature_2m_max[i],
+        low: f.daily.temperature_2m_min[i],
+      }));
+
+      setPlaceName(`${place.name}, ${place.country}`);
+      setDays(result);
+      setStatus("success");
+    } catch {
+      setStatus("error");
+    }
+  }
+
+  return (
+    &lt;main style={{ fontFamily: "system-ui", maxWidth: 640, margin: "40px auto" }}&gt;
+      &lt;h1&gt;Seven Day Weather&lt;/h1&gt;
+
+      &lt;div style={{ display: "flex", gap: 8 }}&gt;
+        &lt;label htmlFor="city" style={{ position: "absolute", left: -9999 }}&gt;City&lt;/label&gt;
+        &lt;input
+          id="city"
+          value={city}
+          onChange={(e) =&gt; setCity(e.target.value)}
+          placeholder="Berlin"
+          onKeyDown={(e) =&gt; e.key === "Enter" &amp;&amp; handleSearch()}
+        /&gt;
+        &lt;button onClick={handleSearch}&gt;Show forecast&lt;/button&gt;
+      &lt;/div&gt;
+
+      {/* one branch per state — the Chapter 6 pattern, in React */}
+      &lt;div aria-live="polite" style={{ marginTop: 24 }}&gt;
+        {status === "loading" &amp;&amp; &lt;p&gt;Loading forecast…&lt;/p&gt;}
+        {status === "error" &amp;&amp; &lt;p style={{ color: "#a11b1b" }}&gt;City not found. Check the spelling.&lt;/p&gt;}
+        {status === "success" &amp;&amp; (
+          &lt;&gt;
+            &lt;p style={{ fontWeight: 600 }}&gt;{placeName}&lt;/p&gt;
+            &lt;div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(90px, 1fr))", gap: 12 }}&gt;
+              {days.map((d) =&gt; (
+                &lt;div key={d.date} style={{ background: "#fff", borderRadius: 8, padding: 12, textAlign: "center" }}&gt;
+                  &lt;p style={{ margin: "0 0 6px", fontWeight: 600, fontSize: 13 }}&gt;
+                    {new Date(d.date + "T12:00:00").toLocaleDateString("en-US", { weekday: "short" })}
+                  &lt;/p&gt;
+                  &lt;p style={{ margin: 0, fontSize: 20 }}&gt;{Math.round(d.high)}°&lt;/p&gt;
+                  &lt;p style={{ margin: 0, color: "#5b7280" }}&gt;{Math.round(d.low)}°&lt;/p&gt;
+                &lt;/div&gt;
+              ))}
+            &lt;/div&gt;
+          &lt;/&gt;
+        )}
+      &lt;/div&gt;
+    &lt;/main&gt;
+  );
+}</code></pre>
+</div>
+<p>Run it, type Berlin, press Enter. It behaves exactly like your Phase 0 app — but now every state is a <code>status</code> value, and the UI is a set of branches that render for each state. Compare this to the Phase 0 <code>script.js</code>: no <code>getElementById</code>, no <code>innerHTML</code>, no manually showing and hiding elements. You describe what each state looks like; React shows the right one. The <code>Status</code> union type (Skill 07) even guarantees you cannot land in a state you did not design for — the same states you would draw in a Figma prototype, enforced by the compiler.</p>
+<h2>Common mistakes</h2>
+<p><strong>The screen never leaves "Loading"</strong> — a <code>setStatus</code> in one branch is missing, so the state never advances. Every path out of the fetch (success and error) must set a terminal status; <code>finally</code> or explicit branches are how you guarantee it.</p>
+<p><strong>Fetch runs on every render / an infinite loop</strong> — you put the fetch directly in the render body or in a <code>useEffect</code> with no dependency array. Use <code>[]</code> for "once on mount," or fetch in an event handler.</p>
+<p><strong><code>Cannot read properties of undefined</code></strong> — you rendered <code>data.something</code> before the data arrived, when it was still <code>null</code>. Guard with <code>if (!data) return ...</code> before touching it. This is the same class of bug as Phase 0's misspelled-city crash, and the fix is the same: check before you read.</p>
+<p><strong>State updates but the UI is stale</strong> — you read the old state right after calling its setter. Setters do not update the variable synchronously; the new value appears on the next render.</p>
+<h2>Resources</h2>
+<ul>
+<li><strong>Written — <a href="https://react.dev/learn/synchronizing-with-effects">react.dev: Synchronizing with Effects</a></strong> (and its follow-up, *You Might Not Need an Effect*). The authoritative explanation of when data-fetching belongs in an effect and when it does not. Chosen because getting <code>useEffect</code> right is where most React learners stumble, and these pages are the clearest correction.</li>
+<li><strong>Video — <a href="https://www.youtube.com/watch?v=0ZJgIjIuY7U">Learn useEffect In 13 Minutes (Web Dev Simplified)</a></strong>. A short, focused explanation of <code>useEffect</code> and the dependency array, with data fetching as the example. Chosen because it isolates the one hook this skill hinges on.</li>
+</ul>
+<h2>Exercise</h2>
+<p>Rebuild your Phase 0 weather app as a React component with full state handling (do not paste the worked example — build it yourself).</p>
+<p>Acceptance criteria — you are done when:</p>
+<ul class="checklist">
+<li><input id="check-s10-1" type="checkbox"><label for="check-s10-1">The app fetches real data from Open-Meteo in response to a search, using <code>async/await</code> and <code>fetch</code>.</label></li>
+<li><input id="check-s10-2" type="checkbox"><label for="check-s10-2">It renders a distinct UI for <strong>loading</strong>, <strong>error</strong>, and <strong>success</strong> states, driven by state — plus an initial idle/empty state.</label></li>
+<li><input id="check-s10-3" type="checkbox"><label for="check-s10-3">A network or "city not found" failure shows a clear error message rather than crashing or showing <code>NaN</code>.</label></li>
+<li><input id="check-s10-4" type="checkbox"><label for="check-s10-4">The results render from data with <code>map</code> and stable <code>key</code>s, as reusable pieces.</label></li>
+<li><input id="check-s10-5" type="checkbox"><label for="check-s10-5">The status region uses <code>aria-live</code> (Skill 04) so state changes are announced.</label></li>
+<li><input id="check-s10-6" type="checkbox"><label for="check-s10-6">There are no infinite-render loops and no console warnings.</label></li>
+</ul>
+<h2>By now you should be able to</h2>
+<ul class="checklist">
+<li><input id="check-s10-7" type="checkbox"><label for="check-s10-7">Model loading/error/success as state and render a branch for each.</label></li>
+<li><input id="check-s10-8" type="checkbox"><label for="check-s10-8">Fetch data inside <code>useEffect</code> (on mount) and inside an event handler (on action), and know when to use which.</label></li>
+<li><input id="check-s10-9" type="checkbox"><label for="check-s10-9">Use <code>try/catch/finally</code> to handle failure and always clear the loading state.</label></li>
+<li><input id="check-s10-10" type="checkbox"><label for="check-s10-10">Explain why React fetching feels different from Phase 0 even though <code>fetch</code> is identical.</label></li>
+</ul>
+<div class="my-notes">
+<h2>My notes</h2>
+<p><em>Fill these in by hand as you go.</em></p>
+<ul>
+<li><strong>Date learned:</strong></li>
+<li><strong>What clicked:</strong></li>
+<li><strong>Still unclear:</strong></li>
+</ul>
+</div>
+        </article>
+    <nav class="chapter-nav" aria-label="Chapter navigation">
+      <a class="nav-prev" href="09-react-state-and-hooks.html"><span class="nav-direction">Previous</span>State and interactivity with hooks</a>
+      <a class="nav-next" href="11-react-with-typescript.html"><span class="nav-direction">Next</span>React with TypeScript</a>
+    </nav>
+
+      </main>
+    </div>
+    <script src="../assets/copy.js"></script>
+    <script src="../assets/theme.js"></script>
+    <script src="../assets/nav.js"></script>
+  </body>
+</html>

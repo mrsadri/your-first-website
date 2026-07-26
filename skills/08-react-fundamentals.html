@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>(function(){try{var t=localStorage.getItem("bde-theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script>
+    <link rel="stylesheet" href="../assets/style.css">
+    <title>Skill 08: Thinking in components, and React fundamentals — Becoming a Design Engineer</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Dark mode</button>
+    </header>
+    <div class="layout">
+      <details class="sidebar" open>
+        <summary class="sidebar-summary">Menu</summary>
+      <a class="site-title" href="../index.html">Becoming a Design Engineer</a>
+      <nav aria-label="Site">
+        <p class="nav-section" id="nav-site">Site</p>
+        <ol class="chapter-list" aria-labelledby="nav-site">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../curriculum.html">Curriculum</a></li>
+        </ol>
+        <p class="nav-section" id="nav-learn">Learn</p>
+        <ol class="chapter-list chapter-list-phases" aria-labelledby="nav-learn">
+          <li><a href="../phase-0.html" class="nav-phase-link">Phase 0 · The on-ramp</a></li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 1 · Front-end foundations</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-1">Why this phase</a></li>
+        <li><a href="../skills/01-modern-javascript.html"><span class="chapter-number">1.</span> Modern JavaScript (ES6+)</a></li>
+        <li><a href="../skills/02-modern-css-layout.html"><span class="chapter-number">2.</span> Modern CSS: Flexbox, Grid and responsive layout</a></li>
+        <li><a href="../skills/03-css-variables-and-tokens.html"><span class="chapter-number">3.</span> CSS custom properties and design tokens</a></li>
+        <li><a href="../skills/04-accessibility-and-wcag.html"><span class="chapter-number">4.</span> Accessibility and WCAG in practice</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 2 · Working like an engineer</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-2">Why this phase</a></li>
+        <li><a href="../skills/05-git-and-github-for-teams.html"><span class="chapter-number">5.</span> Git and GitHub for teams</a></li>
+        <li><a href="../skills/06-command-line-node-npm.html"><span class="chapter-number">6.</span> The command line, Node and npm</a></li>
+        <li><a href="../skills/07-typescript-fundamentals.html"><span class="chapter-number">7.</span> TypeScript fundamentals</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details" open data-current-phase>
+              <summary class="nav-phase-summary">Phase 3 · Building with React</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-3">Why this phase</a></li>
+        <li><a href="../skills/08-react-fundamentals.html" aria-current="page"><span class="chapter-number">8.</span> Thinking in components, and React fundamentals</a></li>
+        <li><a href="../skills/09-react-state-and-hooks.html"><span class="chapter-number">9.</span> State and interactivity with hooks</a></li>
+        <li><a href="../skills/10-fetching-data-in-react.html"><span class="chapter-number">10.</span> Fetching data in React</a></li>
+        <li><a href="../skills/11-react-with-typescript.html"><span class="chapter-number">11.</span> React with TypeScript</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 4 · Design systems & craft</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-4">Why this phase</a></li>
+        <li><a href="../skills/12-design-tokens-figma-to-code.html"><span class="chapter-number">12.</span> Design tokens end to end: Figma Variables to code</a></li>
+        <li><a href="../skills/13-component-library-storybook.html"><span class="chapter-number">13.</span> Component libraries with Storybook</a></li>
+        <li><a href="../skills/14-motion-and-microinteractions.html"><span class="chapter-number">14.</span> Motion and micro-interactions</a></li>
+        <li><a href="../skills/15-testing-components.html"><span class="chapter-number">15.</span> Testing components and accessibility</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 5 · Shipping</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-5">Why this phase</a></li>
+        <li><a href="../skills/16-nextjs-and-vercel.html"><span class="chapter-number">16.</span> Next.js and deploying on Vercel</a></li>
+        <li><a href="../skills/17-performance-web-vitals.html"><span class="chapter-number">17.</span> Performance and Core Web Vitals</a></li>
+        <li><a href="../skills/18-ai-assisted-prototyping.html"><span class="chapter-number">18.</span> AI-assisted prototyping and coding</a></li>
+              </ol>
+            </details>
+          </li>
+        </ol>
+        <p class="nav-section" id="nav-more">More</p>
+        <ol class="chapter-list" aria-labelledby="nav-more">
+        <li><a href="../journal/index.html">Journal</a></li>
+        <li><a href="../jobs.html" class="nav-link-planned">Job listings <span class="nav-badge">planned</span></a></li>
+        </ol>
+      </nav>
+      </details>
+      <main id="content">
+        <article>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../curriculum.html#phase-3">Phase 3 · Building with React</a></li>
+      <li aria-current="page">Thinking in components, and React fundamentals</li>
+    </ol>
+  </nav>
+<h1>Skill 08: Thinking in components, and React fundamentals</h1>
+<p>Phase 3 · Building interfaces with React. Prerequisite: <a href="07-typescript-fundamentals.html">Skill 07, TypeScript fundamentals</a>. Next: <a href="09-react-state-and-hooks.html">Skill 09, State and interactivity with hooks</a>.</p>
+<p>React is the single most-named technical skill in the postings this curriculum is built from. It is also, once the idea lands, the most natural thing in the world for a designer — because React is built on the exact concept you organise every Figma file around: <strong>components</strong>.</p>
+<h2>Why this matters for a product designer</h2>
+<p>Cursor, Amazon, Perplexity, the daily.dev hiring stack and the UXPin Design System Engineer guide all name React (or its category, "React/Angular/Vue," with React as the default). It is the framework the industry standardised on for building product interfaces. If a Design Engineer job lists one framework, it is almost always this one.</p>
+<p>Here is the part that should reassure you: you already think in components. Every design system you have built has a Button component with variants, a Card, an Input — reusable pieces with defined properties, composed into screens. React is that idea made runnable. A React component is a reusable piece of UI with defined properties (called props, exactly like Figma component properties). Learning React is largely learning the syntax for a mental model you already have. This is the phase where the transition stops being aspirational and starts being real — you build product UI the way the product team builds it.</p>
+<h2>The idea: interfaces are trees of components</h2>
+<p>Look at any screen and you can decompose it, the way you would in Figma. A forecast page is a <code>WeatherApp</code> containing a <code>SearchBar</code> and a <code>ForecastList</code>, and the <code>ForecastList</code> contains many <code>DayCard</code>s. Each of those is a component: a self-contained piece that knows how to render itself, reused wherever you need it.</p>
+<p>This matters for two reasons. First, <strong>reuse</strong>: define <code>DayCard</code> once, render it seven times with different data. Second, <strong>isolation</strong>: each component is a small, understandable unit you can build and reason about on its own — which is why Storybook (Skill 13) can develop components in isolation at all. Composing small components into big ones is the whole game, and it is identical to composing a design system into screens.</p>
+<h2>Setting up a React project</h2>
+<p>You do not hand-write React into an HTML file for real work. You scaffold a project with a tool called Vite, using the npm skills from Skill 06:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">npm create vite@latest my-first-react-app -- --template react-ts
+cd my-first-react-app
+npm install
+npm run dev</code></pre>
+</div>
+<p>The <code>react-ts</code> template gives you React <em>and</em> TypeScript together — the combination the jobs want, and the reason Skill 07 came first. <code>npm run dev</code> starts a local development server and prints a URL (usually <code>http://localhost:5173</code>). Open it: you have a running React app that reloads instantly every time you save. That live-reload loop is the modern version of the "edit, save, reload" habit from Phase 0, minus the manual reload.</p>
+<h2>Your first component</h2>
+<p>A React component is a JavaScript function that returns markup. Here is the smallest real one:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">tsx</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-tsx">function Greeting() {
+  return &lt;h1&gt;Hello from React&lt;/h1&gt;;
+}</code></pre>
+</div>
+<p>Two things to notice. The function name is <strong>capitalised</strong> — React requires it, so it can tell your components apart from plain HTML tags. And it returns something that looks like HTML sitting inside JavaScript. That is <strong>JSX</strong>.</p>
+<h2>JSX: HTML inside JavaScript</h2>
+<p><strong>JSX</strong> lets you write markup directly in your JavaScript. It looks like HTML, with a few deliberate differences, and it is the thing that makes React feel like designing rather than string-concatenating. Compare it to Phase 0, where you built HTML as text with <code>+</code> and <code>innerHTML</code> — fragile, easy to break, a security caveat attached. JSX replaces all of that:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">tsx</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-tsx">function DayCard() {
+  const day = "Thu";
+  const high = 31;
+  return (
+    &lt;div className="day"&gt;
+      &lt;p className="day-name"&gt;{day}&lt;/p&gt;
+      &lt;p className="day-high"&gt;{high}°&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+</div>
+<p>The rules that catch everyone once:</p>
+<ul>
+<li><strong><code>className</code>, not <code>class</code>.</strong> <code>class</code> is a reserved word in JavaScript, so JSX uses <code>className</code> for the HTML <code>class</code> attribute. This is the single most common early stumble.</li>
+<li><strong><code>{ }</code> drops JavaScript into markup.</strong> Anything inside curly braces is evaluated as JavaScript. <code>{high}°</code> prints the value of <code>high</code>. This is how data gets onto the screen — cleaner than template literals, and safe by default (JSX escapes text, so the <code>innerHTML</code> security caveat from Phase 0 simply does not apply).</li>
+<li><strong>One root element.</strong> A component must return a single top-level element. If you need siblings with no wrapper, use an empty <code>&lt;&gt;...&lt;/&gt;</code> (a "fragment").</li>
+<li><strong>Self-closing tags need the slash:</strong> <code>&lt;input /&gt;</code>, <code>&lt;img /&gt;</code>.</li>
+</ul>
+<h2>Props: passing data in</h2>
+<p>A component is only reusable if you can feed it different data. <strong>Props</strong> (properties) are how a parent passes data to a child — and they are the direct equivalent of Figma component properties. You declare what a component accepts, and TypeScript (from Skill 07) lets you describe their shape precisely:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">tsx</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-tsx">interface DayCardProps {
+  day: string;
+  high: number;
+  low: number;
+}
+
+function DayCard({ day, high, low }: DayCardProps) {
+  return (
+    &lt;div className="day"&gt;
+      &lt;p className="day-name"&gt;{day}&lt;/p&gt;
+      &lt;p className="day-high"&gt;{Math.round(high)}°&lt;/p&gt;
+      &lt;p className="day-low"&gt;{Math.round(low)}°&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+</div>
+<p>Notice the destructuring from Skill 01 (<code>{ day, high, low }</code>) and the interface from Skill 07 (<code>DayCardProps</code>). Every foundation skill is paying off here at once. Now the parent renders <code>DayCard</code> like an HTML tag, passing props as attributes:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">tsx</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-tsx">&lt;DayCard day="Thu" high={31.2} low={20.7} /&gt;</code></pre>
+</div>
+<p>Strings go in quotes; anything else (numbers, booleans, variables) goes in braces. This is precisely how you set a Figma component's properties, in code.</p>
+<h2>Rendering a list</h2>
+<p>The weather app shows seven cards. In Phase 0 you built them with a <code>for</code> loop and string concatenation. In React you <code>map</code> over the data (Skill 01 again) and return a component for each item:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">tsx</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-tsx">interface Day { date: string; high: number; low: number; }
+
+function ForecastList({ days }: { days: Day[] }) {
+  return (
+    &lt;ul className="day-list"&gt;
+      {days.map((d) =&gt; (
+        &lt;li key={d.date}&gt;
+          &lt;DayCard day={d.date} high={d.high} low={d.low} /&gt;
+        &lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  );
+}</code></pre>
+</div>
+<p>The one new rule: each item in a mapped list needs a <strong><code>key</code></strong> — a unique, stable identifier (here the date). React uses keys to track which item is which when the list changes, so it can update efficiently. Forget the key and React warns you; use the array index and you will get subtle bugs when the list reorders. Use a real unique value.</p>
+<h2>A worked example</h2>
+<p>A complete, runnable App that composes everything above. In a fresh Vite React-TS app, replace the contents of <code>src/App.tsx</code> with this:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">tsx</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-tsx">interface Day {
+  date: string;
+  high: number;
+  low: number;
+}
+
+interface DayCardProps {
+  day: string;
+  high: number;
+  low: number;
+}
+
+function DayCard({ day, high, low }: DayCardProps) {
+  return (
+    &lt;div className="day" style={{ border: "1px solid #ddd", borderRadius: 8, padding: 12, textAlign: "center" }}&gt;
+      &lt;p style={{ fontWeight: 600, margin: "0 0 8px" }}&gt;{day}&lt;/p&gt;
+      &lt;p style={{ fontSize: 22, margin: 0 }}&gt;{Math.round(high)}°&lt;/p&gt;
+      &lt;p style={{ color: "#5b7280", margin: 0 }}&gt;{Math.round(low)}°&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+const week: Day[] = [
+  { date: "Mon", high: 24.8, low: 14.1 },
+  { date: "Tue", high: 26.1, low: 15.6 },
+  { date: "Wed", high: 19.4, low: 12.0 },
+  { date: "Thu", high: 31.2, low: 20.7 },
+  { date: "Fri", high: 22.4, low: 13.3 },
+];
+
+export default function App() {
+  return (
+    &lt;main style={{ fontFamily: "system-ui, sans-serif", maxWidth: 640, margin: "40px auto" }}&gt;
+      &lt;h1&gt;Seven Day Weather&lt;/h1&gt;
+      &lt;div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(90px, 1fr))", gap: 12 }}&gt;
+        {week.map((d) =&gt; (
+          &lt;DayCard key={d.date} day={d.date} high={d.high} low={d.low} /&gt;
+        ))}
+      &lt;/div&gt;
+    &lt;/main&gt;
+  );
+}</code></pre>
+</div>
+<p>Save it and look at the browser. You have rebuilt the weather app's forecast display as React components — the same visual result as Phase 0, but now <code>DayCard</code> is a reusable, typed, self-contained piece, rendered from data with <code>map</code>. Change the <code>week</code> array and the screen updates. This is the whole promise: describe the UI as a function of your data, and let React draw it. (The <code>style={{...}}</code> is inline styling shown here for a self-contained example; on a real project you would use CSS classes and the tokens from Skill 03.)</p>
+<h2>Common mistakes</h2>
+<p><strong><code>class</code> does nothing / a warning about <code>className</code></strong> — JSX uses <code>className</code>, not <code>class</code>.</p>
+<p><strong>"Adjacent JSX elements must be wrapped"</strong> — you returned two sibling elements. Wrap them in one parent or a fragment <code>&lt;&gt;...&lt;/&gt;</code>.</p>
+<p><strong>"Each child in a list should have a unique key"</strong> — you mapped without a <code>key</code>, or used the array index. Give each item a stable, unique <code>key</code>.</p>
+<p><strong>Component renders nothing</strong> — you probably wrote <code>function daycard</code> (lowercase). Component names must be capitalised.</p>
+<p><strong><code>{high}°</code> prints <code>[object Object]</code></strong> — you put an object in the braces where a string or number was expected. Reach into it for a primitive value.</p>
+<h2>Resources</h2>
+<ul>
+<li><strong>Written — <a href="https://react.dev/learn/describing-the-ui">react.dev: Describing the UI</a></strong>. The official React docs, and genuinely excellent — interactive, modern, and organised around understanding rather than recipes. Chosen because this exact section covers components, JSX, props and lists in the right order, and it is the reference you will keep returning to.</li>
+<li><strong>Video — <a href="https://www.youtube.com/watch?v=TtPXvEcE11E">React Tutorial Full Course — Beginner to Pro (React 19)</a></strong>. A current, complete course starting from components and JSX. Chosen because it is up to date with modern React (function components and hooks, no outdated class syntax) and builds real UI as it goes.</li>
+</ul>
+<h2>Exercise</h2>
+<p>Scaffold a fresh Vite React-TS app and rebuild a piece of UI you have designed as components.</p>
+<p>Acceptance criteria — you are done when:</p>
+<ul class="checklist">
+<li><input id="check-s08-1" type="checkbox"><label for="check-s08-1">You created and ran a React project with <code>npm create vite@latest ... --template react-ts</code> and <code>npm run dev</code>.</label></li>
+<li><input id="check-s08-2" type="checkbox"><label for="check-s08-2">You built at least one reusable component that accepts <strong>props</strong>, with the props typed via a TypeScript interface.</label></li>
+<li><input id="check-s08-3" type="checkbox"><label for="check-s08-3">You render that component multiple times from an array of data using <code>map</code>, with a correct, stable <code>key</code> on each item.</label></li>
+<li><input id="check-s08-4" type="checkbox"><label for="check-s08-4">Data flows from a parent component into children via props (no hard-coded values inside the reusable component).</label></li>
+<li><input id="check-s08-5" type="checkbox"><label for="check-s08-5">The app runs with no warnings in the browser console (fix any missing-key or <code>class</code>/<code>className</code> warnings).</label></li>
+</ul>
+<h2>By now you should be able to</h2>
+<ul class="checklist">
+<li><input id="check-s08-6" type="checkbox"><label for="check-s08-6">Decompose a screen into a tree of components, the way you would in Figma.</label></li>
+<li><input id="check-s08-7" type="checkbox"><label for="check-s08-7">Write a function component that returns JSX.</label></li>
+<li><input id="check-s08-8" type="checkbox"><label for="check-s08-8">State the JSX rules: <code>className</code>, <code>{ }</code>, one root, self-closing tags.</label></li>
+<li><input id="check-s08-9" type="checkbox"><label for="check-s08-9">Define and type props, and pass them from parent to child.</label></li>
+<li><input id="check-s08-10" type="checkbox"><label for="check-s08-10">Render a list with <code>map</code> and a proper <code>key</code>.</label></li>
+</ul>
+<div class="my-notes">
+<h2>My notes</h2>
+<p><em>Fill these in by hand as you go.</em></p>
+<ul>
+<li><strong>Date learned:</strong></li>
+<li><strong>What clicked:</strong></li>
+<li><strong>Still unclear:</strong></li>
+</ul>
+</div>
+        </article>
+    <nav class="chapter-nav" aria-label="Chapter navigation">
+      <a class="nav-prev" href="07-typescript-fundamentals.html"><span class="nav-direction">Previous</span>TypeScript fundamentals</a>
+      <a class="nav-next" href="09-react-state-and-hooks.html"><span class="nav-direction">Next</span>State and interactivity with hooks</a>
+    </nav>
+
+      </main>
+    </div>
+    <script src="../assets/copy.js"></script>
+    <script src="../assets/theme.js"></script>
+    <script src="../assets/nav.js"></script>
+  </body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>(function(){try{var t=localStorage.getItem("bde-theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script>
+    <link rel="stylesheet" href="../assets/style.css">
+    <title>Skill 11: React with TypeScript — Becoming a Design Engineer</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Dark mode</button>
+    </header>
+    <div class="layout">
+      <details class="sidebar" open>
+        <summary class="sidebar-summary">Menu</summary>
+      <a class="site-title" href="../index.html">Becoming a Design Engineer</a>
+      <nav aria-label="Site">
+        <p class="nav-section" id="nav-site">Site</p>
+        <ol class="chapter-list" aria-labelledby="nav-site">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../curriculum.html">Curriculum</a></li>
+        </ol>
+        <p class="nav-section" id="nav-learn">Learn</p>
+        <ol class="chapter-list chapter-list-phases" aria-labelledby="nav-learn">
+          <li><a href="../phase-0.html" class="nav-phase-link">Phase 0 · The on-ramp</a></li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 1 · Front-end foundations</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-1">Why this phase</a></li>
+        <li><a href="../skills/01-modern-javascript.html"><span class="chapter-number">1.</span> Modern JavaScript (ES6+)</a></li>
+        <li><a href="../skills/02-modern-css-layout.html"><span class="chapter-number">2.</span> Modern CSS: Flexbox, Grid and responsive layout</a></li>
+        <li><a href="../skills/03-css-variables-and-tokens.html"><span class="chapter-number">3.</span> CSS custom properties and design tokens</a></li>
+        <li><a href="../skills/04-accessibility-and-wcag.html"><span class="chapter-number">4.</span> Accessibility and WCAG in practice</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 2 · Working like an engineer</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-2">Why this phase</a></li>
+        <li><a href="../skills/05-git-and-github-for-teams.html"><span class="chapter-number">5.</span> Git and GitHub for teams</a></li>
+        <li><a href="../skills/06-command-line-node-npm.html"><span class="chapter-number">6.</span> The command line, Node and npm</a></li>
+        <li><a href="../skills/07-typescript-fundamentals.html"><span class="chapter-number">7.</span> TypeScript fundamentals</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details" open data-current-phase>
+              <summary class="nav-phase-summary">Phase 3 · Building with React</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-3">Why this phase</a></li>
+        <li><a href="../skills/08-react-fundamentals.html"><span class="chapter-number">8.</span> Thinking in components, and React fundamentals</a></li>
+        <li><a href="../skills/09-react-state-and-hooks.html"><span class="chapter-number">9.</span> State and interactivity with hooks</a></li>
+        <li><a href="../skills/10-fetching-data-in-react.html"><span class="chapter-number">10.</span> Fetching data in React</a></li>
+        <li><a href="../skills/11-react-with-typescript.html" aria-current="page"><span class="chapter-number">11.</span> React with TypeScript</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 4 · Design systems & craft</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-4">Why this phase</a></li>
+        <li><a href="../skills/12-design-tokens-figma-to-code.html"><span class="chapter-number">12.</span> Design tokens end to end: Figma Variables to code</a></li>
+        <li><a href="../skills/13-component-library-storybook.html"><span class="chapter-number">13.</span> Component libraries with Storybook</a></li>
+        <li><a href="../skills/14-motion-and-microinteractions.html"><span class="chapter-number">14.</span> Motion and micro-interactions</a></li>
+        <li><a href="../skills/15-testing-components.html"><span class="chapter-number">15.</span> Testing components and accessibility</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 5 · Shipping</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-5">Why this phase</a></li>
+        <li><a href="../skills/16-nextjs-and-vercel.html"><span class="chapter-number">16.</span> Next.js and deploying on Vercel</a></li>
+        <li><a href="../skills/17-performance-web-vitals.html"><span class="chapter-number">17.</span> Performance and Core Web Vitals</a></li>
+        <li><a href="../skills/18-ai-assisted-prototyping.html"><span class="chapter-number">18.</span> AI-assisted prototyping and coding</a></li>
+              </ol>
+            </details>
+          </li>
+        </ol>
+        <p class="nav-section" id="nav-more">More</p>
+        <ol class="chapter-list" aria-labelledby="nav-more">
+        <li><a href="../journal/index.html">Journal</a></li>
+        <li><a href="../jobs.html" class="nav-link-planned">Job listings <span class="nav-badge">planned</span></a></li>
+        </ol>
+      </nav>
+      </details>
+      <main id="content">
+        <article>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../curriculum.html#phase-3">Phase 3 · Building with React</a></li>
+      <li aria-current="page">React with TypeScript</li>
+    </ol>
+  </nav>
+<h1>Skill 11: React with TypeScript</h1>
+<p>Phase 3 · Building interfaces with React. Prerequisite: <a href="10-fetching-data-in-react.html">Skill 10, Fetching data in React</a>. Next: <a href="12-design-tokens-figma-to-code.html">Skill 12, Design tokens — Figma to code</a>.</p>
+<p>You have been writing React with TypeScript since Skill 08 — the <code>react-ts</code> template, typed props, <code>useState&lt;Unit&gt;</code>. This skill makes that deliberate. It gathers the patterns for typing React properly, because "React and TypeScript together" is not two skills a job wants; it is one skill, and this is where you consolidate it.</p>
+<h2>Why this matters for a product designer</h2>
+<p>Cursor's Design Engineer posting lists "TypeScript, React" as a pair. The daily.dev stack lists both as core. On real product teams, React-without-TypeScript is now the exception — new codebases are TypeScript by default. So the question at work is never "React or TypeScript"; it is "here is our typed React codebase, can you contribute to it." This skill is what lets you answer yes.</p>
+<p>There is a payoff that matters especially to a designer building a design system (which is Phase 4). Typed components are <strong>self-documenting</strong>. When you type a <code>Button</code>'s props, you have written its spec: which variants exist, which are required, what a <code>size</code> can be. A teammate using your <code>Button</code> gets autocomplete listing every prop and an error if they misuse it. Your components become as precise and discoverable as a well-built Figma component with named properties — the code equivalent of the thing you already do well.</p>
+<h2>Typing props: the core skill</h2>
+<p>You have seen this. Here it is stated as the pattern you will use forever. Define an interface for the props, and annotate the component's parameter with it:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">tsx</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-tsx">interface ButtonProps {
+  label: string;
+  onClick: () =&gt; void;
+  variant?: "primary" | "secondary";   // optional, with allowed values
+  disabled?: boolean;
+}
+
+function Button({ label, onClick, variant = "primary", disabled = false }: ButtonProps) {
+  return (
+    &lt;button className={`btn btn-${variant}`} onClick={onClick} disabled={disabled}&gt;
+      {label}
+    &lt;/button&gt;
+  );
+}</code></pre>
+</div>
+<p>Several things worth naming:</p>
+<ul>
+<li><strong><code>variant?: "primary" | "secondary"</code></strong> — an optional prop (Skill 07's <code>?</code>) whose type is a union (Skill 07 again). This is exactly a Figma component's variant property, in code: a fixed set of allowed options the editor enforces. Try <code>&lt;Button variant="tertiary" /&gt;</code> and TypeScript stops you.</li>
+<li><strong><code>onClick: () =&gt; void</code></strong> — this is how you type a function prop. <code>() =&gt; void</code> means "a function that takes no arguments and returns nothing." Event handlers passed as props look like this.</li>
+<li><strong>Default values via destructuring</strong> — <code>variant = "primary"</code> gives the optional prop a default. The component is now safe to use with just the required props.</li>
+</ul>
+<h2>Typing children</h2>
+<p>Components often wrap other content — a <code>Card</code> that renders whatever you put inside it. That content is a special prop called <code>children</code>, and React gives you a type for it, <code>ReactNode</code>:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">tsx</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-tsx">import { ReactNode } from "react";
+
+interface CardProps {
+  title: string;
+  children: ReactNode;   // anything renderable: text, elements, other components
+}
+
+function Card({ title, children }: CardProps) {
+  return (
+    &lt;section className="card"&gt;
+      &lt;h2&gt;{title}&lt;/h2&gt;
+      {children}
+    &lt;/section&gt;
+  );
+}</code></pre>
+</div>
+<p>Used like an HTML tag with content between the tags:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">tsx</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-tsx">&lt;Card title="Forecast"&gt;
+  &lt;p&gt;Anything here becomes `children`.&lt;/p&gt;
+  &lt;ForecastList days={days} /&gt;
+&lt;/Card&gt;</code></pre>
+</div>
+<p><code>ReactNode</code> is the type to remember for "content that goes inside." It is one of the few React-specific types you will use often.</p>
+<h2>Typing state</h2>
+<p><code>useState</code> infers the type from its initial value, so <code>useState("")</code> is already a <code>string</code> and <code>useState(0)</code> a <code>number</code> — you often need no annotation. You annotate when the initial value does not tell the full story: when state can be one of several types, or starts empty but will hold something specific.</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">tsx</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-tsx">const [city, setCity] = useState("");              // inferred: string
+const [days, setDays] = useState&lt;Day[]&gt;([]);       // annotate: empty now, Day[] later
+const [status, setStatus] = useState&lt;Status&gt;("idle"); // annotate: a union
+const [place, setPlace] = useState&lt;Place | null&gt;(null); // annotate: null now, Place later</code></pre>
+</div>
+<p>The <code>Place | null</code> pattern is the one to internalise for fetched data (Skill 10): the value is <code>null</code> until the request returns, then a <code>Place</code>. Typing it this way makes TypeScript <em>force</em> you to check for <code>null</code> before using <code>place</code> — which is precisely the guard that prevents the "read properties of undefined" crash. The type system turns a whole class of bug into a compile-time reminder.</p>
+<h2>Typing events</h2>
+<p>Occasionally you need to type an event object, usually for an input's <code>onChange</code>. The type looks intimidating and then becomes muscle memory:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">tsx</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-tsx">function handleChange(e: React.ChangeEvent&lt;HTMLInputElement&gt;) {
+  setCity(e.target.value);
+}</code></pre>
+</div>
+<p><code>React.ChangeEvent&lt;HTMLInputElement&gt;</code> says "a change event coming from an <code>&lt;input&gt;</code>." You rarely write these from scratch — if you type the handler inline (<code>onChange={(e) =&gt; ...}</code>), TypeScript infers <code>e</code> for you. Recognise the pattern for when you extract a handler into its own function.</p>
+<h2>A worked example</h2>
+<p>A small, fully-typed component set: a reusable <code>Button</code> and <code>Card</code>, composed in an <code>App</code>, with typed state. This is the shape of real design-system code. In a Vite React-TS app, split across files to show the module pattern from Skill 01.</p>
+<p><code>src/Button.tsx</code>:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">tsx</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-tsx">interface ButtonProps {
+  label: string;
+  onClick: () =&gt; void;
+  variant?: "primary" | "secondary";
+  disabled?: boolean;
+}
+
+export function Button({ label, onClick, variant = "primary", disabled = false }: ButtonProps) {
+  const base = { border: "none", borderRadius: 8, padding: "8px 14px", cursor: "pointer", color: "#fff" };
+  const bg = variant === "primary" ? "#0b6b8f" : "#5b7280";
+  return (
+    &lt;button style={{ ...base, background: bg, opacity: disabled ? 0.5 : 1 }} onClick={onClick} disabled={disabled}&gt;
+      {label}
+    &lt;/button&gt;
+  );
+}</code></pre>
+</div>
+<p><code>src/Card.tsx</code>:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">tsx</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-tsx">import { ReactNode } from "react";
+
+interface CardProps {
+  title: string;
+  children: ReactNode;
+}
+
+export function Card({ title, children }: CardProps) {
+  return (
+    &lt;section style={{ background: "#fff", borderRadius: 12, padding: 20, maxWidth: 360 }}&gt;
+      &lt;h2 style={{ marginTop: 0 }}&gt;{title}&lt;/h2&gt;
+      {children}
+    &lt;/section&gt;
+  );
+}</code></pre>
+</div>
+<p><code>src/App.tsx</code>:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">tsx</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-tsx">import { useState } from "react";
+import { Button } from "./Button";
+import { Card } from "./Card";
+
+type Unit = "C" | "F";
+
+export default function App() {
+  const [unit, setUnit] = useState&lt;Unit&gt;("C");
+  const [count, setCount] = useState(0);
+
+  return (
+    &lt;main style={{ fontFamily: "system-ui", padding: 40 }}&gt;
+      &lt;Card title="Typed components"&gt;
+        &lt;p&gt;Unit is {unit}. Toggled {count} times.&lt;/p&gt;
+        &lt;Button
+          label={`Switch to ${unit === "C" ? "Fahrenheit" : "Celsius"}`}
+          variant="primary"
+          onClick={() =&gt; { setUnit(unit === "C" ? "F" : "C"); setCount(count + 1); }}
+        /&gt;
+      &lt;/Card&gt;
+    &lt;/main&gt;
+  );
+}</code></pre>
+</div>
+<p>Now try to break it, and watch TypeScript defend the component's contract: <code>&lt;Button label="Go" /&gt;</code> errors because <code>onClick</code> is required; <code>&lt;Button variant="ghost" ... /&gt;</code> errors because <code>ghost</code> is not an allowed variant; <code>&lt;Card title="Hi" /&gt;</code> errors because <code>children</code> is required. Every one of those is a mistake a teammate could make with your component — and each is caught in the editor, not in production. That is what "typed components are self-documenting" means in practice: the component tells its users how to use it, and stops them when they get it wrong.</p>
+<h2>Common mistakes</h2>
+<p><strong><code>Property 'x' does not exist on type '{}'</code></strong> — you used a prop you did not declare in the interface. Add it to the props type.</p>
+<p><strong><code>Type 'string | undefined' is not assignable...</code></strong> — an optional prop might be <code>undefined</code>, and you used it somewhere that needs a definite value. Give it a default in the destructuring, or handle the <code>undefined</code> case.</p>
+<p><strong>Reaching for <code>any</code> on a fetched response</strong> — tempting, and it throws away the safety. Define an interface for the response shape (Skill 07) and type it, or accept <code>unknown</code> and narrow it.</p>
+<p><strong>Over-typing</strong> — writing <code>React.FC&lt;Props&gt;</code> and annotating every inferred value. Modern React style types the props parameter directly (as shown) and lets inference handle the rest. Simpler is correct here.</p>
+<h2>Resources</h2>
+<ul>
+<li><strong>Written — <a href="https://react.dev/learn/typescript">react.dev: Using TypeScript</a></strong> (with the community <a href="https://react-typescript-cheatsheet.netlify.app/">React TypeScript Cheatsheet</a> as a lookup). The official guidance on typing props, state and hooks. Chosen because it is current and shows the modern, minimal style rather than the outdated <code>React.FC</code> patterns still floating around.</li>
+<li><strong>Video — <a href="https://www.youtube.com/watch?v=bmfQCxwoFl0">React Typescript for Beginners — Components, Props & useState</a></strong>. A hands-on walk through typing exactly the things this skill covers. Chosen because it stays at the practical level you need — props, children, state — without detouring into advanced generics.</li>
+</ul>
+<h2>Exercise</h2>
+<p>Build a small, fully-typed component library slice (this is a warm-up for Phase 4).</p>
+<p>Acceptance criteria — you are done when:</p>
+<ul class="checklist">
+<li><input id="check-s11-1" type="checkbox"><label for="check-s11-1">You have at least two reusable components, each with a props <code>interface</code>, including one optional prop with a <strong>union type</strong> (a variant) and one <strong>function prop</strong> typed as <code>() =&gt; void</code>.</label></li>
+<li><input id="check-s11-2" type="checkbox"><label for="check-s11-2">One component accepts and renders <code>children</code> typed as <code>ReactNode</code>.</label></li>
+<li><input id="check-s11-3" type="checkbox"><label for="check-s11-3">You have typed state using the <code>Type | null</code> pattern for a value that starts empty, and you handle the <code>null</code> case before using it.</label></li>
+<li><input id="check-s11-4" type="checkbox"><label for="check-s11-4">Deliberately misusing a component (wrong variant, missing required prop) produces a TypeScript error in the editor — confirm you can trigger and read it.</label></li>
+<li><input id="check-s11-5" type="checkbox"><label for="check-s11-5">There is no <code>any</code> anywhere in your code.</label></li>
+</ul>
+<h2>By now you should be able to</h2>
+<ul class="checklist">
+<li><input id="check-s11-6" type="checkbox"><label for="check-s11-6">Type a component's props with an interface, including optional, union and function props.</label></li>
+<li><input id="check-s11-7" type="checkbox"><label for="check-s11-7">Type <code>children</code> with <code>ReactNode</code>.</label></li>
+<li><input id="check-s11-8" type="checkbox"><label for="check-s11-8">Decide when <code>useState</code> needs an explicit type and write it.</label></li>
+<li><input id="check-s11-9" type="checkbox"><label for="check-s11-9">Use <code>Type | null</code> for fetched state and let the compiler enforce the null-check.</label></li>
+<li><input id="check-s11-10" type="checkbox"><label for="check-s11-10">Explain why typed components are self-documenting, in design-system terms.</label></li>
+</ul>
+<div class="my-notes">
+<h2>My notes</h2>
+<p><em>Fill these in by hand as you go.</em></p>
+<ul>
+<li><strong>Date learned:</strong></li>
+<li><strong>What clicked:</strong></li>
+<li><strong>Still unclear:</strong></li>
+</ul>
+</div>
+        </article>
+    <nav class="chapter-nav" aria-label="Chapter navigation">
+      <a class="nav-prev" href="10-fetching-data-in-react.html"><span class="nav-direction">Previous</span>Fetching data in React</a>
+      <a class="nav-next" href="12-design-tokens-figma-to-code.html"><span class="nav-direction">Next</span>Design tokens end to end: Figma Variables to code</a>
+    </nav>
+
+      </main>
+    </div>
+    <script src="../assets/copy.js"></script>
+    <script src="../assets/theme.js"></script>
+    <script src="../assets/nav.js"></script>
+  </body>
+</html>

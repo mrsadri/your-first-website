@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>(function(){try{var t=localStorage.getItem("bde-theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script>
+    <link rel="stylesheet" href="../assets/style.css">
+    <title>Skill 02: Modern CSS: Flexbox, Grid and responsive layout — Becoming a Design Engineer</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Dark mode</button>
+    </header>
+    <div class="layout">
+      <details class="sidebar" open>
+        <summary class="sidebar-summary">Menu</summary>
+      <a class="site-title" href="../index.html">Becoming a Design Engineer</a>
+      <nav aria-label="Site">
+        <p class="nav-section" id="nav-site">Site</p>
+        <ol class="chapter-list" aria-labelledby="nav-site">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../curriculum.html">Curriculum</a></li>
+        </ol>
+        <p class="nav-section" id="nav-learn">Learn</p>
+        <ol class="chapter-list chapter-list-phases" aria-labelledby="nav-learn">
+          <li><a href="../phase-0.html" class="nav-phase-link">Phase 0 · The on-ramp</a></li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details" open data-current-phase>
+              <summary class="nav-phase-summary">Phase 1 · Front-end foundations</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-1">Why this phase</a></li>
+        <li><a href="../skills/01-modern-javascript.html"><span class="chapter-number">1.</span> Modern JavaScript (ES6+)</a></li>
+        <li><a href="../skills/02-modern-css-layout.html" aria-current="page"><span class="chapter-number">2.</span> Modern CSS: Flexbox, Grid and responsive layout</a></li>
+        <li><a href="../skills/03-css-variables-and-tokens.html"><span class="chapter-number">3.</span> CSS custom properties and design tokens</a></li>
+        <li><a href="../skills/04-accessibility-and-wcag.html"><span class="chapter-number">4.</span> Accessibility and WCAG in practice</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 2 · Working like an engineer</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-2">Why this phase</a></li>
+        <li><a href="../skills/05-git-and-github-for-teams.html"><span class="chapter-number">5.</span> Git and GitHub for teams</a></li>
+        <li><a href="../skills/06-command-line-node-npm.html"><span class="chapter-number">6.</span> The command line, Node and npm</a></li>
+        <li><a href="../skills/07-typescript-fundamentals.html"><span class="chapter-number">7.</span> TypeScript fundamentals</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 3 · Building with React</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-3">Why this phase</a></li>
+        <li><a href="../skills/08-react-fundamentals.html"><span class="chapter-number">8.</span> Thinking in components, and React fundamentals</a></li>
+        <li><a href="../skills/09-react-state-and-hooks.html"><span class="chapter-number">9.</span> State and interactivity with hooks</a></li>
+        <li><a href="../skills/10-fetching-data-in-react.html"><span class="chapter-number">10.</span> Fetching data in React</a></li>
+        <li><a href="../skills/11-react-with-typescript.html"><span class="chapter-number">11.</span> React with TypeScript</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 4 · Design systems & craft</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-4">Why this phase</a></li>
+        <li><a href="../skills/12-design-tokens-figma-to-code.html"><span class="chapter-number">12.</span> Design tokens end to end: Figma Variables to code</a></li>
+        <li><a href="../skills/13-component-library-storybook.html"><span class="chapter-number">13.</span> Component libraries with Storybook</a></li>
+        <li><a href="../skills/14-motion-and-microinteractions.html"><span class="chapter-number">14.</span> Motion and micro-interactions</a></li>
+        <li><a href="../skills/15-testing-components.html"><span class="chapter-number">15.</span> Testing components and accessibility</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 5 · Shipping</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-5">Why this phase</a></li>
+        <li><a href="../skills/16-nextjs-and-vercel.html"><span class="chapter-number">16.</span> Next.js and deploying on Vercel</a></li>
+        <li><a href="../skills/17-performance-web-vitals.html"><span class="chapter-number">17.</span> Performance and Core Web Vitals</a></li>
+        <li><a href="../skills/18-ai-assisted-prototyping.html"><span class="chapter-number">18.</span> AI-assisted prototyping and coding</a></li>
+              </ol>
+            </details>
+          </li>
+        </ol>
+        <p class="nav-section" id="nav-more">More</p>
+        <ol class="chapter-list" aria-labelledby="nav-more">
+        <li><a href="../journal/index.html">Journal</a></li>
+        <li><a href="../jobs.html" class="nav-link-planned">Job listings <span class="nav-badge">planned</span></a></li>
+        </ol>
+      </nav>
+      </details>
+      <main id="content">
+        <article>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../curriculum.html#phase-1">Phase 1 · Front-end foundations</a></li>
+      <li aria-current="page">Modern CSS: Flexbox, Grid and responsive layout</li>
+    </ol>
+  </nav>
+<h1>Skill 02: Modern CSS — Flexbox, Grid and responsive layout</h1>
+<p>Phase 1 · Front-end foundations, properly. Prerequisite: <a href="01-modern-javascript.html">Skill 01, Modern JavaScript</a>. Next: <a href="03-css-variables-and-tokens.html">Skill 03, CSS variables and tokens</a>.</p>
+<p>You already have the strongest possible head start on this skill, because you have spent years deciding how things should be arranged on a screen. What you have not done is *tell a browser to do it in code*, reliably, so that it holds together at every screen size. That is what Flexbox, Grid and responsive design give you, and it is the single most visible proof to a hiring manager that a designer can actually build.</p>
+<h2>Why this matters for a product designer</h2>
+<p>Amazon's Design Technologist posting asks for "Responsive/Adaptive Design." Aggregated UX Engineer listings ask for "CSS, SCSS, and SASS" to build "responsive, maintainable" interfaces, mobile-first. This is not a nice-to-have; it is the daily work of the role. Every layout you have ever drawn in Figma — a card grid, a sidebar, a toolbar, a settings form — is a Flexbox or Grid problem in code.</p>
+<p>Here is the concrete payoff. When you hand a developer a Figma frame today, you are trusting them to interpret your spacing and wrapping intentions. When you can write the layout yourself, you close the handoff gap that the Vercel and Cursor postings are explicitly hiring to remove ("equally comfortable in Figma and your code editor"). You stop describing layouts and start delivering them.</p>
+<h2>The one idea underneath everything: the box</h2>
+<p>Every element the browser draws is a rectangular box. Layout is the art of arranging boxes. There are two modern systems for arranging them, and they are not rivals — they solve different shapes of problem:</p>
+<ul>
+<li><strong>Flexbox</strong> arranges boxes in <strong>one direction</strong>: a row, or a column. Reach for it when you are laying things out along a line — a navigation bar, a row of buttons, an input next to a button.</li>
+<li><strong>Grid</strong> arranges boxes in <strong>two directions at once</strong>: rows <em>and</em> columns. Reach for it when you are laying out a true grid — a gallery of cards, a page with a sidebar and a main area, a dashboard.</li>
+</ul>
+<p>A good rule: if you can describe the layout as "these things in a line," use Flexbox. If you have to say "rows and columns," use Grid. Most real pages use both — Grid for the page skeleton, Flexbox for the pieces inside each region.</p>
+<h2>Flexbox</h2>
+<p>You make an element a flex container by setting <code>display: flex</code> on it. Its direct children then become flex items, laid out in a row by default.</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">css</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-css">.search {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}</code></pre>
+</div>
+<p>That is nearly the exact rule from your weather app's search bar. Three properties do most of the work:</p>
+<ul>
+<li><strong><code>flex-direction</code></strong> — <code>row</code> (default) or <code>column</code>. Which way the line runs.</li>
+<li><strong><code>justify-content</code></strong> — how items are spread along the line: <code>flex-start</code>, <code>center</code>, <code>space-between</code>, <code>space-around</code>.</li>
+<li><strong><code>align-items</code></strong> — how items line up across the line: <code>center</code>, <code>flex-start</code>, <code>stretch</code>.</li>
+</ul>
+<p>The mental model that makes Flexbox click: there is a <strong>main axis</strong> (the direction of the line) and a <strong>cross axis</strong> (across it). <code>justify-content</code> works along the main axis; <code>align-items</code> works along the cross axis. When you flip <code>flex-direction</code> to <code>column</code>, those two swap which way they point. This is the one thing that confuses everyone at first, so say it out loud when you use it.</p>
+<p><strong><code>gap</code></strong> sets the space between items. It replaced years of fiddly margin tricks, and it is the modern, correct way to space things. Use it.</p>
+<p><strong><code>flex</code></strong> on an item controls how it grows and shrinks. <code>flex: 1</code> means "take an equal share of the leftover space." In the weather search bar, <code>flex: 1 1 200px</code> on the input means "start around 200px wide, then grow to fill the row." That is how the input stretches while the button stays its natural size.</p>
+<h2>Grid</h2>
+<p>You make an element a grid container with <code>display: grid</code>, then declare the columns:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">css</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-css">.day-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 12px;
+}</code></pre>
+</div>
+<p>That, too, is straight from your weather app — it is what makes the seven day-cards flow into a responsive grid. It rewards being read slowly:</p>
+<ul>
+<li><strong><code>grid-template-columns</code></strong> defines the columns. <code>repeat(auto-fit, minmax(110px, 1fr))</code> is a small, famous incantation worth memorising. It says: "fit as many columns as you can; make each one at least <code>110px</code> and at most an equal fraction (<code>1fr</code>) of the space." The grid then re-flows automatically as the screen narrows — five cards, then four, then two — with no media queries at all. This one line is a genuinely modern superpower.</li>
+<li><strong><code>fr</code></strong> is the fraction unit: <code>1fr 2fr</code> makes two columns where the second is twice as wide as the first.</li>
+<li><strong><code>gap</code></strong> works exactly as in Flexbox.</li>
+</ul>
+<p>For a page skeleton, name your regions:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">css</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-css">.page {
+  display: grid;
+  grid-template-columns: 260px 1fr;   /* sidebar, then everything else */
+  gap: 32px;
+}</code></pre>
+</div>
+<p>That is the layout of the very site you are reading, expressed in three lines.</p>
+<h2>Responsive design: mobile-first</h2>
+<p>A responsive layout adapts to the screen it is on. The professional habit is <strong>mobile-first</strong>: write the styles for a narrow screen first, because that is the simplest case, then add complexity for wider screens using <strong>media queries</strong>.</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">css</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-css">/* base: narrow screen, single column */
+.page {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+/* wider screens: introduce the sidebar */
+@media (min-width: 800px) {
+  .page {
+    grid-template-columns: 260px 1fr;
+    gap: 32px;
+  }
+}</code></pre>
+</div>
+<p>A <strong>media query</strong> is a condition: "when the screen is at least <code>800px</code> wide, also apply these rules." You build up from the phone, adding layout as space allows. The existing site does exactly this — look at the <code>@media (max-width: 800px)</code> block in <code>assets/style.css</code> that collapses the sidebar. (That one is written max-width, i.e. desktop-first; both directions are valid, but mobile-first with <code>min-width</code> scales better as designs grow.)</p>
+<p>Two more tools make layouts fluid so you need fewer breakpoints:</p>
+<ul>
+<li><strong>Relative units.</strong> <code>rem</code> scales with the user's font size; <code>%</code> and <code>fr</code> scale with available space; <code>min()</code>, <code>max()</code> and <code>clamp()</code> set fluid bounds. <code>width: min(70ch, 100%)</code> means "70 characters wide, but never wider than the screen" — which is the readable-column trick this site uses via <code>--measure</code>.</li>
+<li><strong><code>flex-wrap: wrap</code></strong> lets a flex row spill onto a second line instead of overflowing, so a toolbar degrades gracefully on a phone.</li>
+</ul>
+<h2>A worked example</h2>
+<p>A complete, responsive product-card layout. Save as <code>cards.html</code> and open it in a browser; drag the window narrow and wide to watch it adapt.</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">html</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Responsive cards&lt;/title&gt;
+    &lt;style&gt;
+      body { font-family: system-ui, sans-serif; margin: 0; background: #f2f5f7; }
+      .page { max-width: 1000px; margin: 0 auto; padding: 24px; }
+
+      /* Grid: as many cards as fit, each at least 220px */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+      }
+
+      /* Flexbox: the inside of each card, stacked vertically */
+      .card {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        background: #fff;
+        border-radius: 12px;
+        padding: 16px;
+      }
+
+      .card h2 { margin: 0; font-size: 18px; }
+      .card p  { margin: 0; color: #5b7280; }
+
+      /* Flexbox: footer row pushed to the bottom, price and button apart */
+      .card-footer {
+        margin-top: auto;              /* pushes footer down inside the column */
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .card-footer button {
+        border: none; border-radius: 8px; padding: 8px 12px;
+        background: #0b6b8f; color: #fff; cursor: pointer;
+      }
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;div class="page"&gt;
+      &lt;div class="grid"&gt;
+        &lt;article class="card"&gt;
+          &lt;h2&gt;Standard&lt;/h2&gt;
+          &lt;p&gt;Everything to get started.&lt;/p&gt;
+          &lt;div class="card-footer"&gt;&lt;strong&gt;$9&lt;/strong&gt;&lt;button&gt;Choose&lt;/button&gt;&lt;/div&gt;
+        &lt;/article&gt;
+        &lt;article class="card"&gt;
+          &lt;h2&gt;Pro&lt;/h2&gt;
+          &lt;p&gt;For growing teams that need more.&lt;/p&gt;
+          &lt;div class="card-footer"&gt;&lt;strong&gt;$29&lt;/strong&gt;&lt;button&gt;Choose&lt;/button&gt;&lt;/div&gt;
+        &lt;/article&gt;
+        &lt;article class="card"&gt;
+          &lt;h2&gt;Enterprise&lt;/h2&gt;
+          &lt;p&gt;Advanced controls and support.&lt;/p&gt;
+          &lt;div class="card-footer"&gt;&lt;strong&gt;$99&lt;/strong&gt;&lt;button&gt;Choose&lt;/button&gt;&lt;/div&gt;
+        &lt;/article&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</div>
+<p>Read what is happening: <strong>Grid</strong> places the cards and reflows them by itself as the window resizes — no media query needed. <strong>Flexbox</strong> with <code>flex-direction: column</code> stacks each card's contents, and <code>margin-top: auto</code> on the footer shoves it to the bottom so all cards line up however long the text is. That "push one thing to the far edge with auto margin" trick is worth remembering.</p>
+<h2>Common mistakes</h2>
+<p><strong><code>justify-content</code> seems to do nothing</strong> — you set <code>flex-direction: column</code>, so now the main axis is vertical. <code>justify-content</code> moves things up and down; you probably wanted <code>align-items</code>.</p>
+<p><strong>Grid columns overflow the screen on mobile</strong> — you wrote fixed widths like <code>grid-template-columns: 200px 200px 200px</code>. Use <code>repeat(auto-fit, minmax(...))</code> or <code>1fr</code> so columns can shrink.</p>
+<p><strong>A gap appears that you cannot remove</strong> — you are using <code>margin</code> on flex/grid children instead of <code>gap</code> on the container, and margins are colliding. Prefer <code>gap</code>.</p>
+<p><strong>The layout is perfect on your laptop and broken on a phone</strong> — you designed desktop-first and never tested narrow. Resize the browser constantly, or use the device toolbar in DevTools.</p>
+<h2>Resources</h2>
+<ul>
+<li><strong>Written — <a href="https://css-tricks.com/snippets/css/a-guide-to-flexbox/">CSS-Tricks: A Complete Guide to Flexbox</a></strong> (and its companion <a href="https://css-tricks.com/snippets/css/complete-guide-grid/">Complete Guide to Grid</a>). The reference every front-end developer keeps open; every property with a picture. Chosen because it is visual, which suits a designer, and exhaustive enough to be a lifelong lookup.</li>
+<li><strong>Video — <a href="https://www.youtube.com/watch?v=u044iM9xsWU">Learn Flexbox the easy way — Kevin Powell</a></strong>. Kevin Powell teaches CSS layout better than anyone on YouTube. Chosen because he explains the main-axis/cross-axis mental model that makes Flexbox finally click, rather than just listing properties.</li>
+</ul>
+<h2>Exercise</h2>
+<p>Rebuild your Phase 0 weather app's results area as a deliberate layout exercise, or build a fresh dashboard page. Requirements:</p>
+<p>Acceptance criteria — you are done when:</p>
+<ul class="checklist">
+<li><input id="check-s02-1" type="checkbox"><label for="check-s02-1">The page uses <strong>Grid</strong> for its overall skeleton (e.g. a header, a sidebar or filter area, and a main content region).</label></li>
+<li><input id="check-s02-2" type="checkbox"><label for="check-s02-2">The card/results area uses <code>repeat(auto-fit, minmax(...))</code> and reflows from many columns to one as the window narrows, with <strong>no media query</strong> doing that reflow.</label></li>
+<li><input id="check-s02-3" type="checkbox"><label for="check-s02-3">At least one component (a toolbar, a card footer, or the search bar) uses <strong>Flexbox</strong>, including one use of <code>justify-content: space-between</code> or <code>margin-top: auto</code>.</label></li>
+<li><input id="check-s02-4" type="checkbox"><label for="check-s02-4">There is at least one <strong>media query</strong> that meaningfully changes the layout below <code>800px</code> (for example, hiding or stacking the sidebar).</label></li>
+<li><input id="check-s02-5" type="checkbox"><label for="check-s02-5">Spacing between items uses <code>gap</code>, not margins on children.</label></li>
+<li><input id="check-s02-6" type="checkbox"><label for="check-s02-6">It looks intentional at 375px wide (a phone) and at 1280px wide (a laptop) — check both.</label></li>
+</ul>
+<h2>By now you should be able to</h2>
+<ul class="checklist">
+<li><input id="check-s02-7" type="checkbox"><label for="check-s02-7">Decide between Flexbox and Grid for a given layout and justify the choice.</label></li>
+<li><input id="check-s02-8" type="checkbox"><label for="check-s02-8">Centre and space items along and across a flex line.</label></li>
+<li><input id="check-s02-9" type="checkbox"><label for="check-s02-9">Write a self-reflowing card grid in one line of <code>grid-template-columns</code>.</label></li>
+<li><input id="check-s02-10" type="checkbox"><label for="check-s02-10">Write a mobile-first media query.</label></li>
+<li><input id="check-s02-11" type="checkbox"><label for="check-s02-11">Explain the main-axis / cross-axis idea.</label></li>
+</ul>
+<div class="my-notes">
+<h2>My notes</h2>
+<p><em>Fill these in by hand as you go.</em></p>
+<ul>
+<li><strong>Date learned:</strong></li>
+<li><strong>What clicked:</strong></li>
+<li><strong>Still unclear:</strong></li>
+</ul>
+</div>
+        </article>
+    <nav class="chapter-nav" aria-label="Chapter navigation">
+      <a class="nav-prev" href="01-modern-javascript.html"><span class="nav-direction">Previous</span>Modern JavaScript (ES6+)</a>
+      <a class="nav-next" href="03-css-variables-and-tokens.html"><span class="nav-direction">Next</span>CSS custom properties and design tokens</a>
+    </nav>
+
+      </main>
+    </div>
+    <script src="../assets/copy.js"></script>
+    <script src="../assets/theme.js"></script>
+    <script src="../assets/nav.js"></script>
+  </body>
+</html>

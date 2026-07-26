@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>(function(){try{var t=localStorage.getItem("bde-theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script>
+    <link rel="stylesheet" href="../assets/style.css">
+    <title>Skill 05: Git and GitHub for teams — Becoming a Design Engineer</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Dark mode</button>
+    </header>
+    <div class="layout">
+      <details class="sidebar" open>
+        <summary class="sidebar-summary">Menu</summary>
+      <a class="site-title" href="../index.html">Becoming a Design Engineer</a>
+      <nav aria-label="Site">
+        <p class="nav-section" id="nav-site">Site</p>
+        <ol class="chapter-list" aria-labelledby="nav-site">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../curriculum.html">Curriculum</a></li>
+        </ol>
+        <p class="nav-section" id="nav-learn">Learn</p>
+        <ol class="chapter-list chapter-list-phases" aria-labelledby="nav-learn">
+          <li><a href="../phase-0.html" class="nav-phase-link">Phase 0 · The on-ramp</a></li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 1 · Front-end foundations</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-1">Why this phase</a></li>
+        <li><a href="../skills/01-modern-javascript.html"><span class="chapter-number">1.</span> Modern JavaScript (ES6+)</a></li>
+        <li><a href="../skills/02-modern-css-layout.html"><span class="chapter-number">2.</span> Modern CSS: Flexbox, Grid and responsive layout</a></li>
+        <li><a href="../skills/03-css-variables-and-tokens.html"><span class="chapter-number">3.</span> CSS custom properties and design tokens</a></li>
+        <li><a href="../skills/04-accessibility-and-wcag.html"><span class="chapter-number">4.</span> Accessibility and WCAG in practice</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details" open data-current-phase>
+              <summary class="nav-phase-summary">Phase 2 · Working like an engineer</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-2">Why this phase</a></li>
+        <li><a href="../skills/05-git-and-github-for-teams.html" aria-current="page"><span class="chapter-number">5.</span> Git and GitHub for teams</a></li>
+        <li><a href="../skills/06-command-line-node-npm.html"><span class="chapter-number">6.</span> The command line, Node and npm</a></li>
+        <li><a href="../skills/07-typescript-fundamentals.html"><span class="chapter-number">7.</span> TypeScript fundamentals</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 3 · Building with React</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-3">Why this phase</a></li>
+        <li><a href="../skills/08-react-fundamentals.html"><span class="chapter-number">8.</span> Thinking in components, and React fundamentals</a></li>
+        <li><a href="../skills/09-react-state-and-hooks.html"><span class="chapter-number">9.</span> State and interactivity with hooks</a></li>
+        <li><a href="../skills/10-fetching-data-in-react.html"><span class="chapter-number">10.</span> Fetching data in React</a></li>
+        <li><a href="../skills/11-react-with-typescript.html"><span class="chapter-number">11.</span> React with TypeScript</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 4 · Design systems & craft</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-4">Why this phase</a></li>
+        <li><a href="../skills/12-design-tokens-figma-to-code.html"><span class="chapter-number">12.</span> Design tokens end to end: Figma Variables to code</a></li>
+        <li><a href="../skills/13-component-library-storybook.html"><span class="chapter-number">13.</span> Component libraries with Storybook</a></li>
+        <li><a href="../skills/14-motion-and-microinteractions.html"><span class="chapter-number">14.</span> Motion and micro-interactions</a></li>
+        <li><a href="../skills/15-testing-components.html"><span class="chapter-number">15.</span> Testing components and accessibility</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 5 · Shipping</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-5">Why this phase</a></li>
+        <li><a href="../skills/16-nextjs-and-vercel.html"><span class="chapter-number">16.</span> Next.js and deploying on Vercel</a></li>
+        <li><a href="../skills/17-performance-web-vitals.html"><span class="chapter-number">17.</span> Performance and Core Web Vitals</a></li>
+        <li><a href="../skills/18-ai-assisted-prototyping.html"><span class="chapter-number">18.</span> AI-assisted prototyping and coding</a></li>
+              </ol>
+            </details>
+          </li>
+        </ol>
+        <p class="nav-section" id="nav-more">More</p>
+        <ol class="chapter-list" aria-labelledby="nav-more">
+        <li><a href="../journal/index.html">Journal</a></li>
+        <li><a href="../jobs.html" class="nav-link-planned">Job listings <span class="nav-badge">planned</span></a></li>
+        </ol>
+      </nav>
+      </details>
+      <main id="content">
+        <article>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../curriculum.html#phase-2">Phase 2 · Working like an engineer</a></li>
+      <li aria-current="page">Git and GitHub for teams</li>
+    </ol>
+  </nav>
+<h1>Skill 05: Git and GitHub for teams</h1>
+<p>Phase 2 · Working like an engineer. Prerequisite: <a href="04-accessibility-and-wcag.html">Skill 04, Accessibility and WCAG</a>, and Phase 0 Chapter 7 (Git basics). Next: <a href="06-command-line-node-npm.html">Skill 06, The command line, Node and npm</a>.</p>
+<p>Phase 0 taught you Git as a safety net: commit your work, push it to GitHub, get it back if your laptop dies. That is Git for one person. This skill is Git as <em>collaboration</em> — branches, pull requests, code review, and the small set of commands for undoing things without panic — which is how every software team on earth actually works, and it is the version of Git that job postings mean.</p>
+<p>It is also the skill people fake for longest. You can get surprisingly far pattern-matching commands you do not understand, right up until the day a push is rejected or a merge conflict appears and you have no model of what is happening. This skill is about building that model, so that when Git surprises you — and it will — you can reason your way out instead of pasting the error into a search box and hoping.</p>
+<h2>Why this matters for a product designer</h2>
+<p>The UXPin Design System Engineer guide calls "Proficiency in Git" flatly "non-negotiable." Aggregated UX Engineer listings specify "branching, merging, pull requests, and collaborative workflows" by name. The bar is not "can you commit"; it is "can you work in a shared codebase without breaking things or stepping on teammates."</p>
+<p>For a designer moving into a Design Engineer role, this is the skill that lets you contribute to the real product repository instead of a personal sandbox. When you can open a branch, make your change, and raise a pull request that an engineer reviews and merges, you have joined the team's actual workflow. That is often the literal moment a designer stops being "the person who hands off Figma" and becomes "the person who ships the front end" — which is the whole transition this site is about.</p>
+<p>There is a second, quieter payoff. Because a pull request is where a team argues about what "good" looks like, being fluent in it means your taste — for spacing, for states, for the accessible version of a component — enters the codebase as review comments, not as a Slack message an engineer may or may not act on. Git fluency is how a designer's judgement becomes binding.</p>
+<h2>What a branch actually is</h2>
+<p>Before the workflow, the model. Almost every Git confusion comes from not having this picture, so spend a minute on it.</p>
+<p>A <strong>commit</strong> is a full snapshot of your project at a moment, plus a pointer to the commit that came before it. Because each commit points back to its parent, the commits form a chain, and that chain <em>is</em> your history. A commit is identified by a <strong>hash</strong>, the string like <code>a1b2c3d</code> you saw in Phase 0.</p>
+<p>A <strong>branch</strong> is not a copy of your files, and it is not a folder. A branch is simply a <em>movable label pointing at one commit</em> — a sticky note stuck to the latest commit in a line of work. When you make a new commit, Git moves the label forward to it automatically. That is the whole mechanism. This is why creating a branch is instant and free even on a huge project: you are creating a label, not duplicating anything.</p>
+<p>There is one more label, <code>HEAD</code>, which points at the branch you are currently on — it is Git's answer to "where am I?". When you run <code>git checkout main</code>, you are moving <code>HEAD</code> to point at <code>main</code>. Understanding that branches and <code>HEAD</code> are just pointers turns most "how did I get here" moments into something you can read off directly.</p>
+<p>The mental model to carry: <code>main</code> is the published book. A branch is your draft chapter. You write and revise the draft freely; nothing reaches the book until an editor approves the merge.</p>
+<h2>The problem branches solve</h2>
+<p>On a real project, many people change the same codebase at once, and the version that is live must never break. If everyone committed straight to one shared line of history, one person's half-finished work would sit on top of the working product, and a single mistake would be live immediately. That is unworkable.</p>
+<p>Branches solve it by giving each task its own line of history. The default branch (usually <code>main</code>) holds the known-good version, and you never work directly on it. For every task — a feature, a fix, an experiment — you make a new branch, do your work there, and only merge it back into <code>main</code> once it has been reviewed. If the experiment fails, you throw the branch away and <code>main</code> never knew it existed.</p>
+<h2>The everyday workflow</h2>
+<p>Here is the loop you will run for every piece of work. These are the commands; type them.</p>
+<p><strong>1. Start from an up-to-date <code>main</code>.</strong></p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">git checkout main
+git pull</code></pre>
+</div>
+<p><code>git checkout main</code> switches you to the <code>main</code> branch. <code>git pull</code> downloads any changes teammates have merged since you last looked, so you branch off the current truth rather than a stale copy. Starting stale is the single most common cause of the conflicts people blame on bad luck.</p>
+<p><strong>2. Create a branch for your task.</strong></p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">git checkout -b add-unit-toggle</code></pre>
+</div>
+<p><code>checkout -b</code> creates a new branch and switches to it in one step. Name it for the task, in the shape your team uses — often <code>add-unit-toggle</code>, <code>fix/contrast-in-dark-mode</code>, or <code>masih/settings-panel</code>. A good branch name is a sentence fragment describing one job. You are now on your own draft; <code>main</code> is untouched.</p>
+<p><strong>3. Do the work, committing as you go.</strong></p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">git add .
+git commit -m "Add Celsius/Fahrenheit toggle to forecast"</code></pre>
+</div>
+<p>Commit in small, meaningful steps, each describing *what changed and why*. You know this from Phase 0; the only difference is that these commits land on your branch, not <code>main</code>. Aim for commits that each do one comprehensible thing — a commit is the unit a reviewer reads and the unit you will later undo, and both are easier when it is small.</p>
+<p><strong>4. Push the branch to GitHub.</strong></p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">git push -u origin add-unit-toggle</code></pre>
+</div>
+<p><code>-u origin add-unit-toggle</code> publishes your branch and links your local branch to it, so future <code>git push</code>es need no arguments. Your draft now exists on the server, backed up and visible, but still separate from <code>main</code>.</p>
+<p><strong>5. Open a pull request.</strong> On GitHub, your freshly pushed branch shows a "Compare & pull request" button. That is the next section.</p>
+<h3><code>fetch</code> and <code>pull</code> are not the same thing</h3>
+<p><code>git pull</code> is really two commands in a coat: <code>git fetch</code>, which downloads what is on the server without touching your files, followed by a merge of those changes into your current branch. Knowing they are separable is useful. When you just want to <em>see</em> whether a teammate has pushed something without disturbing your working copy, run <code>git fetch</code> and then <code>git log --oneline origin/main</code>. <code>pull</code> is <code>fetch</code> plus "and apply it to me now."</p>
+<h2>Keeping your branch up to date</h2>
+<p>A branch that lives for more than a few hours has a problem: <code>main</code> moves underneath it as teammates merge their work, and your branch slowly drifts out of date. If you let it drift far, the eventual merge is a large, surprising conflict. The fix is to bring <code>main</code>'s new work into your branch regularly, and there are two ways to do it. This is the one genuinely two-sided decision in everyday Git, so understand both.</p>
+<p><strong>Merge <code>main</code> into your branch</strong> ties the two histories together with a new "merge commit":</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">git checkout add-unit-toggle
+git merge main</code></pre>
+</div>
+<p>This is safe, honest, and never rewrites existing commits. The cost is that your branch's history grows little merge commits and, viewed later, is a slightly tangled record of when you synced.</p>
+<p><strong>Rebase your branch onto <code>main</code></strong> instead lifts your commits off, updates the base to the current tip of <code>main</code>, and replays your commits on top:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">git checkout add-unit-toggle
+git rebase main</code></pre>
+</div>
+<p>The result is a clean, straight line: your work appears to have been written <em>after</em> everything on <code>main</code>, as if you had started today. The trade-off is that rebasing <em>rewrites</em> your commits — they get new hashes — so there is one iron rule: <strong>never rebase commits you have shared and that others may have branched from.</strong> On your own feature branch, before anyone else builds on it, rebasing is a wonderful tidying tool. On <code>main</code>, never.</p>
+<p>Which to use is partly taste and mostly team convention. Ask what your team does and match it. Many teams standardise on "rebase your own branch to stay current, merge via the PR" precisely to keep <code>main</code>'s history readable.</p>
+<p>One consequence of rebasing worth flagging now: after a rebase, your local branch and its pushed copy on GitHub disagree about history, so a normal <code>git push</code> is rejected. The correct fix is a <em>lease-checked</em> force push:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">git push --force-with-lease</code></pre>
+</div>
+<p><code>--force-with-lease</code> overwrites your branch on the server but refuses if someone else pushed to it in the meantime — it force-pushes without clobbering a teammate's surprise commit. Prefer it over the blunt <code>--force</code>, always.</p>
+<h2>Pull requests and code review</h2>
+<p>A <strong>pull request</strong> (PR) is a proposal: "here are the changes on my branch; please review them and merge them into <code>main</code>." It is the single most important collaboration artefact in modern software, and it is where a great deal of a team's real thinking is written down.</p>
+<p>A good PR is written to be *reviewed*, not just merged. Give it a title that says what changes, a description that says why and how, and — for anything visual — a before/after screenshot or a short screen recording. That last part plays directly to your strengths: a designer's PR that shows the states, the empty case and the focus ring is easier to approve than a wall of diff. Link the issue or ticket it addresses, and call out anything you are unsure about so reviewers look there first.</p>
+<p>If the work is not ready for real review but you want it visible — to show progress, or to ask an early question — open it as a <strong>draft pull request</strong>. A draft signals "not yet, but have a look," and cannot be merged until you mark it ready.</p>
+<p>Once opened, reviewers read the changes line by line on GitHub, leave comments, request changes, or approve. You respond by pushing more commits to the same branch; the PR updates automatically, and the conversation continues against the new version. When it is approved — and, on most teams, when automated checks pass — someone merges it, and your work becomes part of <code>main</code>. If the project auto-deploys, it becomes part of the live product minutes later.</p>
+<p>Your first PRs will get comments. That is the system working, not you failing. Code review is how teams hold a quality bar and, for you, it is the fastest way to absorb a codebase's conventions from people who know it well.</p>
+<h3>Reviewing someone else's PR</h3>
+<p>Review is not a spectator sport you eventually graduate into; it is half the job, and you can start on day one. As a designer you are unusually well placed to catch the things engineers miss — spacing that fights the grid, a hover state with no focus equivalent, a colour that fails contrast, a loading state that was never designed.</p>
+<p>On GitHub, open the PR's <strong>Files changed</strong> tab and read the diff. Green lines are added, red are removed. Leave a comment on a specific line by clicking the <code>+</code> beside it. Three habits make your reviews welcome rather than dreaded:</p>
+<ul>
+<li><strong>Distinguish blocking from optional.</strong> Prefix genuine nitpicks with "nit:" so the author knows what must change versus what is a suggestion. A wall of equally-weighted comments is exhausting to triage.</li>
+<li><strong>Use suggestions for small fixes.</strong> GitHub lets you propose an exact replacement in a `<code> </code>`<code>suggestion </code>` block; the author can accept it with one click. For a typo or a one-line tweak, this is far kinder than describing the change in prose.</li>
+<li><strong>Say what is good, and ask rather than command.</strong> "Could this handle the empty array?" invites a fix; "this is broken" invites defensiveness. Review is a conversation between colleagues, and the tone you set is the tone you get back.</li>
+</ul>
+<p>When you are done, submit the review as <strong>Comment</strong> (thoughts, no verdict), <strong>Approve</strong> (good to merge), or <strong>Request changes</strong> (something must change first).</p>
+<h2>How the merge actually happens</h2>
+<p>When a PR is approved, GitHub offers up to three ways to land it, and teams pick one as policy. You should recognise all three.</p>
+<ul>
+<li><strong>Merge commit</strong> keeps every commit from your branch and adds one merge commit tying the histories together. Nothing is lost; history is complete but busier.</li>
+<li><strong>Squash and merge</strong> flattens all your branch's commits into a single commit on <code>main</code>, using the PR title as its message. This is popular because it keeps <code>main</code>'s history one-clean-commit-per-feature, regardless of how many messy "wip" and "fix typo" commits you made along the way. It means your intermediate commits do not survive on <code>main</code> — usually a feature, not a loss.</li>
+<li><strong>Rebase and merge</strong> replays your commits individually onto <code>main</code> with no merge commit, giving a strictly linear history.</li>
+</ul>
+<p>You rarely choose this yourself — the repository is configured for one — but knowing which your team uses explains why <code>main</code>'s history looks the way it does, and whether your careful intermediate commits will survive.</p>
+<p>After the merge, clean up. Delete the branch on GitHub (there is a button right after merging), then locally:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">git checkout main
+git pull
+git branch -d add-unit-toggle</code></pre>
+</div>
+<h2>Merge conflicts</h2>
+<p>Most merges are uneventful: Git combines the changes automatically. Occasionally you get a <strong>merge conflict</strong>, which happens when two branches changed <em>the same lines</em> of the same file and Git cannot know which version wins, so it stops and asks you.</p>
+<p>A conflict is a question, not an error or a disaster. Git edits the file to show both candidates:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">text</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-text">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+color: var(--color-action);
+=======
+color: var(--color-primary);
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; add-unit-toggle</code></pre>
+</div>
+<p>The part above <code>=======</code> is what is currently on the branch you are merging into (<code>HEAD</code>); the part below is the incoming change. You resolve it by editing the file to the correct final text — which might be one side, the other, or a blend of both — then deleting all three marker lines (<code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>). Then:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">git add the-file-you-fixed.css
+git commit          # completes a merge; for a rebase, use: git rebase --continue</code></pre>
+</div>
+<p>That is all a conflict is: choose the right final text, remove the markers, mark it resolved. VS Code makes it easier still — it highlights each conflict and offers "Accept Current," "Accept Incoming," and "Accept Both" buttons above the block, though you should still read the result rather than clicking blindly. Do the resolve once, deliberately, on a conflict you created on purpose, and the fear leaves for good. And if you get halfway in and want out, <code>git merge --abort</code> (or <code>git rebase --abort</code>) returns you to exactly where you started.</p>
+<h2>Undoing things without panic</h2>
+<p>Git's real gift is that almost nothing is unrecoverable, <em>if</em> you know which undo you want. The commands below look similar and do very different things; the difference is what they touch — your working files, the staging area, or history. Learn them as a set.</p>
+<p><strong>Discard changes to a file you have not committed</strong> — throw away edits and go back to the last commit:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">git restore script.js</code></pre>
+</div>
+<p><strong>Unstage a file you added by mistake</strong> — keep the edits, just take them out of the next commit:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">git restore --staged script.js</code></pre>
+</div>
+<p><strong>Fix the commit you just made</strong> — wrong message, or you forgot a file. Stage the missing file first, then:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">git commit --amend</code></pre>
+</div>
+<p>Amend replaces the previous commit with a new one, so only amend commits you have not pushed (it rewrites history, same rule as rebase).</p>
+<p><strong>Undo commits but keep the work.</strong> <code>git reset</code> moves your branch label backwards. The flag decides what happens to the changes:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">git reset --soft HEAD~1    # undo last commit, keep changes staged
+git reset HEAD~1           # (mixed, the default) undo commit, keep changes unstaged
+git reset --hard HEAD~1    # undo commit AND discard the changes — destructive</code></pre>
+</div>
+<p><code>--soft</code> and mixed are safe and everyday; <code>--hard</code> throws work away, so treat it with the caution its name deserves.</p>
+<p><strong>Undo a commit that is already public.</strong> You cannot quietly rewrite shared history, so instead you make a <em>new</em> commit that reverses an old one:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">git revert a1b2c3d</code></pre>
+</div>
+<p><code>revert</code> is the polite, collaboration-safe undo: history stays intact, and everyone can see that commit <code>a1b2c3d</code> was deliberately backed out. It is what you reach for when a merged change turns out to be wrong.</p>
+<p><strong>Set work aside without committing.</strong> You are mid-change and need to switch branches for an urgent fix:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">git stash          # tuck away all uncommitted changes, clean the working copy
+git stash pop      # bring them back when you return</code></pre>
+</div>
+<p><strong>And the ultimate safety net:</strong> <code>git reflog</code>. Git keeps a private log of everywhere <code>HEAD</code> has been — every commit, reset, rebase and checkout — for weeks. If you think you have lost a commit, you almost certainly have not; <code>git reflog</code> shows its hash, and <code>git checkout</code> or <code>git reset</code> can bring it back. Knowing the reflog exists is what lets you experiment fearlessly.</p>
+<h2>Forks: contributing to code you do not own</h2>
+<p>Inside a company you are given write access and work on branches in the shared repo. In open source, and sometimes across teams, you cannot push to the repository directly. The pattern there is a <strong>fork</strong>: your own server-side copy of someone else's repo, under your account. You push branches to your fork, then open a pull request <em>from your fork into the original</em> (the "upstream"). The review and merge flow is identical; only the ownership differs. It is worth doing once — fixing a typo in the docs of a tool you use is a genuinely useful first open-source contribution — because it demystifies the model that most of the world's public code is built on.</p>
+<h2>A worked example</h2>
+<p>A full cycle on your own weather-site repo, including staying current with <code>main</code> and cleaning up. Every command, in order.</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash"># 1. Start from a current main
+git checkout main
+git pull
+
+# 2. Branch for the task
+git checkout -b add-last-city-memory
+
+# 3. ... edit script.js to remember the last searched city in localStorage ...
+git add script.js
+git commit -m "Remember last searched city using localStorage"
+
+# 4. A teammate merged something while you worked. Stay current:
+git fetch
+git rebase origin/main        # replay your commit on top of the latest main
+
+# 5. Publish (first push of this branch)
+git push -u origin add-last-city-memory</code></pre>
+</div>
+<p>Then, on GitHub:</p>
+<ol>
+<li>Click <strong>Compare & pull request</strong>.</li>
+<li>Title it "Remember last searched city." In the description, explain the change, note anything you are unsure about, and paste a screenshot of it working.</li>
+<li>A reviewer comments. Say they leave a <code>suggestion</code> fixing a variable name — accept it, or push your own commit addressing the feedback. The PR updates itself.</li>
+<li>Once approved, click <strong>Squash and merge</strong>, then confirm, then <strong>Delete branch</strong>.</li>
+<li>Back in the terminal, clean up:</li>
+</ol>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">git checkout main
+git pull                              # bring the merged change down locally
+git branch -d add-last-city-memory    # delete the finished local branch</code></pre>
+</div>
+<p>You have run the exact loop a professional runs dozens of times a week: branch, commit, stay current, push, review, merge, clean up — and <code>main</code> was never broken along the way.</p>
+<h2>Habits that make you easy to work with</h2>
+<p>The mechanics above are learnable in an afternoon. These habits are what separate a teammate people trust with the repo from one they quietly double-check.</p>
+<ul>
+<li><strong>One task per branch, one idea per commit.</strong> Small, focused branches are reviewed fast and merged safely. A branch that does five unrelated things is a branch no one wants to review.</li>
+<li><strong>Write commit messages in the imperative</strong>, as an instruction to the codebase: "Add unit toggle," "Fix contrast in dark mode." It reads oddly for one and makes sense across a hundred.</li>
+<li><strong>Pull before you start, not just before you push.</strong> Most conflicts are prevented by branching off a current <code>main</code>.</li>
+<li><strong>Never force-push a shared branch</strong>, and use <code>--force-with-lease</code> even on your own.</li>
+<li><strong>When in doubt, <code>git status</code>.</strong> It is Git's most honest command; it tells you where you are and usually the exact command you want next.</li>
+</ul>
+<h2>Common mistakes</h2>
+<p><strong>You committed to <code>main</code> by accident.</strong> You forgot to branch. If you have not pushed, move the commits onto a new branch (<code>git branch new-work</code>, then <code>git reset --hard origin/main</code> on <code>main</code> to rewind it). The habit that prevents it entirely is running <code>git checkout -b &lt;name&gt;</code> as the first thing you do on any task.</p>
+<p><strong><code>push</code> is rejected because the branch is behind.</strong> A teammate pushed to the same branch. <code>git pull</code> (or <code>git pull --rebase</code>) to bring their work in, resolve any conflict, then push again.</p>
+<p><strong><code>push</code> is rejected after you rebased.</strong> Expected — you rewrote history. <code>git push --force-with-lease</code>, never a bare <code>--force</code>.</p>
+<p><strong>A huge, unreviewable PR.</strong> You did five unrelated things on one branch. Split the work; keep each branch and PR focused on one task.</p>
+<p><strong>You rebased a branch a teammate had already branched from</strong>, and now their history is a mess. This is the cardinal rebase sin: never rebase shared commits. If it happens, the fix is coordination, not more Git.</p>
+<p><strong>Terrified of conflicts, so you avoid branching.</strong> Conflicts are routine and small. Practising the resolve once, deliberately, is worth more than any amount of reading.</p>
+<p><strong>You think you lost a commit after a reset or rebase.</strong> You almost certainly did not. <code>git reflog</code>, find the hash, <code>git checkout</code> it.</p>
+<h2>Resources</h2>
+<ul>
+<li><strong>Written — <a href="https://www.atlassian.com/git/tutorials/using-branches">Atlassian Git Tutorial: Using Branches</a></strong>. The clearest written explanation of branching and merging, with diagrams. Chosen because it teaches the model (what a branch *is*) before the commands, which is what makes the commands stick.</li>
+<li><strong>Written — <a href="https://ohshitgit.com/">Oh Sh*t, Git!?!</a></strong>. A short, plain-language list of "I did a bad thing, how do I fix it" recipes covering exactly the undo commands above. Chosen because it is the reference you will actually reach for in a panic, and it teaches by real accident.</li>
+<li><strong>Video — <a href="https://www.youtube.com/watch?v=mAFoROnOfHs">Git & GitHub Crash Course for Beginners (2026)</a></strong>. Covers real workflows — branching, merging, pull requests — not just <code>init</code> and <code>commit</code>. Chosen because it demonstrates the collaborative loop end to end, which is exactly the gap between Phase 0's Git and this skill.</li>
+</ul>
+<h2>Exercise</h2>
+<p>Run a full collaborative cycle on your weather-site repo, deliberately practising the parts that scare people. You can play the "teammate" yourself by making changes directly on <code>main</code>.</p>
+<p>Acceptance criteria — you are done when:</p>
+<ul class="checklist">
+<li><input id="check-s05-1" type="checkbox"><label for="check-s05-1">You created a feature branch, made at least two focused commits on it, and pushed it to GitHub.</label></li>
+<li><input id="check-s05-2" type="checkbox"><label for="check-s05-2">Between your commits, you made a change on <code>main</code> (the "teammate"), then brought it into your branch with either <code>git merge main</code> or <code>git rebase main</code>, and can say which you chose and why.</label></li>
+<li><input id="check-s05-3" type="checkbox"><label for="check-s05-3">You deliberately created and then resolved at least one merge conflict, and can explain what each marker line meant.</label></li>
+<li><input id="check-s05-4" type="checkbox"><label for="check-s05-4">You opened a pull request with a descriptive title, a description explaining the change, and a screenshot.</label></li>
+<li><input id="check-s05-5" type="checkbox"><label for="check-s05-5">You practised at least two undo commands from the "Undoing things" section (for example, <code>git restore</code> and <code>git revert</code>) and can say what each one touched.</label></li>
+<li><input id="check-s05-6" type="checkbox"><label for="check-s05-6">You merged the PR, pulled <code>main</code> locally, and deleted the merged branch.</label></li>
+<li><input id="check-s05-7" type="checkbox"><label for="check-s05-7">At no point did broken or half-finished work sit on <code>main</code>.</label></li>
+</ul>
+<h2>By now you should be able to</h2>
+<ul class="checklist">
+<li><input id="check-s05-8" type="checkbox"><label for="check-s05-8">Explain what a branch and <code>HEAD</code> actually are — movable pointers, not copies.</label></li>
+<li><input id="check-s05-9" type="checkbox"><label for="check-s05-9">Explain why teams work on branches instead of committing to <code>main</code>.</label></li>
+<li><input id="check-s05-10" type="checkbox"><label for="check-s05-10">Run the branch → commit → push → PR → merge → cleanup loop from memory.</label></li>
+<li><input id="check-s05-11" type="checkbox"><label for="check-s05-11">Keep a branch current with <code>main</code>, and say when you would merge versus rebase.</label></li>
+<li><input id="check-s05-12" type="checkbox"><label for="check-s05-12">Open a clear, reviewable pull request, including a draft one.</label></li>
+<li><input id="check-s05-13" type="checkbox"><label for="check-s05-13">Review someone else's PR with line comments, suggestions and a considered verdict.</label></li>
+<li><input id="check-s05-14" type="checkbox"><label for="check-s05-14">Resolve a merge conflict without fear.</label></li>
+<li><input id="check-s05-15" type="checkbox"><label for="check-s05-15">Choose the right undo — <code>restore</code>, <code>reset</code>, <code>revert</code>, <code>amend</code>, <code>stash</code> — and know which touches your files, your staging area, or history.</label></li>
+<li><input id="check-s05-16" type="checkbox"><label for="check-s05-16">Recover apparently-lost work with <code>git reflog</code>.</label></li>
+<li><input id="check-s05-17" type="checkbox"><label for="check-s05-17">Describe the fork-and-PR model for contributing to code you do not own.</label></li>
+</ul>
+<div class="my-notes">
+<h2>My notes</h2>
+<p><em>Fill these in by hand as you go.</em></p>
+<ul>
+<li><strong>Date learned:</strong></li>
+<li><strong>What clicked:</strong></li>
+<li><strong>Still unclear:</strong></li>
+</ul>
+</div>
+        </article>
+    <nav class="chapter-nav" aria-label="Chapter navigation">
+      <a class="nav-prev" href="04-accessibility-and-wcag.html"><span class="nav-direction">Previous</span>Accessibility and WCAG in practice</a>
+      <a class="nav-next" href="06-command-line-node-npm.html"><span class="nav-direction">Next</span>The command line, Node and npm</a>
+    </nav>
+
+      </main>
+    </div>
+    <script src="../assets/copy.js"></script>
+    <script src="../assets/theme.js"></script>
+    <script src="../assets/nav.js"></script>
+  </body>
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>(function(){try{var t=localStorage.getItem("bde-theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script>
+    <link rel="stylesheet" href="../assets/style.css">
+    <title>Skill 06: The command line, Node and npm — Becoming a Design Engineer</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Dark mode</button>
+    </header>
+    <div class="layout">
+      <details class="sidebar" open>
+        <summary class="sidebar-summary">Menu</summary>
+      <a class="site-title" href="../index.html">Becoming a Design Engineer</a>
+      <nav aria-label="Site">
+        <p class="nav-section" id="nav-site">Site</p>
+        <ol class="chapter-list" aria-labelledby="nav-site">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../curriculum.html">Curriculum</a></li>
+        </ol>
+        <p class="nav-section" id="nav-learn">Learn</p>
+        <ol class="chapter-list chapter-list-phases" aria-labelledby="nav-learn">
+          <li><a href="../phase-0.html" class="nav-phase-link">Phase 0 · The on-ramp</a></li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 1 · Front-end foundations</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-1">Why this phase</a></li>
+        <li><a href="../skills/01-modern-javascript.html"><span class="chapter-number">1.</span> Modern JavaScript (ES6+)</a></li>
+        <li><a href="../skills/02-modern-css-layout.html"><span class="chapter-number">2.</span> Modern CSS: Flexbox, Grid and responsive layout</a></li>
+        <li><a href="../skills/03-css-variables-and-tokens.html"><span class="chapter-number">3.</span> CSS custom properties and design tokens</a></li>
+        <li><a href="../skills/04-accessibility-and-wcag.html"><span class="chapter-number">4.</span> Accessibility and WCAG in practice</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details" open data-current-phase>
+              <summary class="nav-phase-summary">Phase 2 · Working like an engineer</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-2">Why this phase</a></li>
+        <li><a href="../skills/05-git-and-github-for-teams.html"><span class="chapter-number">5.</span> Git and GitHub for teams</a></li>
+        <li><a href="../skills/06-command-line-node-npm.html" aria-current="page"><span class="chapter-number">6.</span> The command line, Node and npm</a></li>
+        <li><a href="../skills/07-typescript-fundamentals.html"><span class="chapter-number">7.</span> TypeScript fundamentals</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 3 · Building with React</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-3">Why this phase</a></li>
+        <li><a href="../skills/08-react-fundamentals.html"><span class="chapter-number">8.</span> Thinking in components, and React fundamentals</a></li>
+        <li><a href="../skills/09-react-state-and-hooks.html"><span class="chapter-number">9.</span> State and interactivity with hooks</a></li>
+        <li><a href="../skills/10-fetching-data-in-react.html"><span class="chapter-number">10.</span> Fetching data in React</a></li>
+        <li><a href="../skills/11-react-with-typescript.html"><span class="chapter-number">11.</span> React with TypeScript</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 4 · Design systems & craft</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-4">Why this phase</a></li>
+        <li><a href="../skills/12-design-tokens-figma-to-code.html"><span class="chapter-number">12.</span> Design tokens end to end: Figma Variables to code</a></li>
+        <li><a href="../skills/13-component-library-storybook.html"><span class="chapter-number">13.</span> Component libraries with Storybook</a></li>
+        <li><a href="../skills/14-motion-and-microinteractions.html"><span class="chapter-number">14.</span> Motion and micro-interactions</a></li>
+        <li><a href="../skills/15-testing-components.html"><span class="chapter-number">15.</span> Testing components and accessibility</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 5 · Shipping</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-5">Why this phase</a></li>
+        <li><a href="../skills/16-nextjs-and-vercel.html"><span class="chapter-number">16.</span> Next.js and deploying on Vercel</a></li>
+        <li><a href="../skills/17-performance-web-vitals.html"><span class="chapter-number">17.</span> Performance and Core Web Vitals</a></li>
+        <li><a href="../skills/18-ai-assisted-prototyping.html"><span class="chapter-number">18.</span> AI-assisted prototyping and coding</a></li>
+              </ol>
+            </details>
+          </li>
+        </ol>
+        <p class="nav-section" id="nav-more">More</p>
+        <ol class="chapter-list" aria-labelledby="nav-more">
+        <li><a href="../journal/index.html">Journal</a></li>
+        <li><a href="../jobs.html" class="nav-link-planned">Job listings <span class="nav-badge">planned</span></a></li>
+        </ol>
+      </nav>
+      </details>
+      <main id="content">
+        <article>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../curriculum.html#phase-2">Phase 2 · Working like an engineer</a></li>
+      <li aria-current="page">The command line, Node and npm</li>
+    </ol>
+  </nav>
+<h1>Skill 06: The command line, Node and npm</h1>
+<p>Phase 2 · Working like an engineer. Prerequisite: <a href="05-git-and-github-for-teams.html">Skill 05, Git and GitHub for teams</a>. Next: <a href="07-typescript-fundamentals.html">Skill 07, TypeScript fundamentals</a>.</p>
+<p>Phase 0 kept your whole project to three files you could open by double-clicking. That was a deliberate, honest simplification, and it got you a real published site. But every tool from here on — TypeScript, React, Storybook, Next.js — lives in a different world: one of a <strong>terminal</strong>, a runtime called <strong>Node</strong>, and a package manager called <strong>npm</strong>. This skill is the bridge from "three hand-written files" to a real developer environment. It is unglamorous and it unlocks everything after it.</p>
+<h2>Why this matters for a product designer</h2>
+<p>Amazon's Design Technologist role lists "NodeJS." React job descriptions routinely list npm/yarn and VS Code as basic tooling. None of these appear in a posting as the headline skill, because they are assumed — the way "can use a computer" is assumed. That is precisely why you need them: they are the floor you stand on to do everything the postings <em>do</em> headline. Angela Yu's bootcamp, used here only for sequencing, introduces Node and npm right before React for the same reason. You cannot run a React project without them.</p>
+<p>The honest framing: this skill will feel like a step backwards into a text-only interface after the visual comfort of Figma and the browser. Push through it. On the other side, installing a professional tool takes one command, and the fear of the terminal — which the tutorial noted you started with — is gone for good.</p>
+<h2>The terminal, revisited</h2>
+<p>You met the Terminal in Phase 0: a place to type commands instead of clicking. You used <code>open index.html</code> and some <code>git</code> commands. Now widen that a little, because you will live here.</p>
+<p>The terminal always has a <strong>current folder</strong> (your "working directory"). Commands act on that folder. The handful you need daily:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">pwd            # print working directory — where am I?
+ls             # list the files here
+cd my-project  # change directory into my-project
+cd ..          # go up one level</code></pre>
+</div>
+<p>That is genuinely most of it. <code>cd</code> into your project, and every other command runs in the right place. If a tutorial ever says "run this in your project," it means: <code>cd</code> there first, then run it.</p>
+<h2>What Node is</h2>
+<p>Your browser runs JavaScript — that is how the weather app worked. <strong>Node.js</strong> is JavaScript running <em>outside</em> the browser, on your computer directly. Same language, no web page. It exists because developers wanted to use JavaScript for things that are not a web page: build tools, servers, command-line programs, and — crucially for you — the machinery that turns modern React/TypeScript code into something a browser can run.</p>
+<p>You install Node once, from <a href="https://nodejs.org">nodejs.org</a> (take the "LTS" version — Long Term Support, the stable one). Check it worked:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">node --version    # e.g. v22.3.0</code></pre>
+</div>
+<p>Now you can run any JavaScript file directly:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">node weather-summary.js</code></pre>
+</div>
+<p>That runs the file from Skill 01 and prints its <code>console.log</code> output straight to the terminal — no browser, no HTML. This is how you will test small pieces of logic quickly for the rest of your career.</p>
+<h2>What npm is</h2>
+<p>Installing Node also installs <strong>npm</strong> — the Node Package Manager. A <strong>package</strong> is a bundle of someone else's code you can drop into your project: React is a package, Storybook is a package, a date-formatting library is a package. npm is how you install them, and how you run the commands they provide.</p>
+<p>Two ideas make sense of it.</p>
+<p><strong><code>package.json</code></strong> is a small file at the root of every real project. It lists what the project depends on and defines shortcut commands. It is the project's manifest — the equivalent of a Figma file's fonts-and-libraries list, but for code. You create one with:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">npm init -y     # -y accepts all the defaults</code></pre>
+</div>
+<p><strong><code>node_modules</code></strong> is the folder where npm puts the actual downloaded package code. It gets large, you never edit it by hand, and — importantly — you never commit it to Git. It is rebuilt from <code>package.json</code> on any machine with one command. (This is why real projects have a <code>.gitignore</code> line for <code>node_modules</code>, which you saw referenced in Phase 0.)</p>
+<h2>The commands you will actually run</h2>
+<p><strong>Install a package into your project:</strong></p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">npm install date-fns</code></pre>
+</div>
+<p>This downloads <code>date-fns</code> into <code>node_modules</code> and records it in <code>package.json</code>. Now your code can <code>import</code> from it.</p>
+<p><strong>Install everything a project needs</strong> (for example, right after you <code>git clone</code> a teammate's project):</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">npm install</code></pre>
+</div>
+<p>With no package name, <code>npm install</code> reads <code>package.json</code> and downloads <em>everything</em> listed. This is the first thing you run on any project you did not create. It is why you can clone a huge React app and get it running without hunting down dependencies by hand.</p>
+<p><strong>Run a project's commands.</strong> Projects define named scripts in <code>package.json</code>, like <code>dev</code>, <code>build</code>, and <code>test</code>. You run them with:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">npm run dev      # usually starts a live local development server
+npm run build    # usually produces the optimised files for deployment
+npm test         # runs the test suite</code></pre>
+</div>
+<p>When Skill 08 says "start the React app," it means <code>npm run dev</code>. When Skill 16 talks about building for deployment, it means <code>npm run build</code>. These three commands recur across every project you will touch.</p>
+<p><strong>Run a tool once without installing it permanently</strong> with <code>npx</code>:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">npx create-next-app my-app</code></pre>
+</div>
+<p><code>npx</code> fetches and runs a command-line tool on the spot. This is how nearly every modern framework is scaffolded — you will use <code>npx</code> to create your first React and Next.js apps in later skills.</p>
+<h2>A worked example</h2>
+<p>Turn a folder into a real Node project, install a package, and use it. Every command in order.</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash"># 1. Make and enter a project folder
+mkdir date-demo
+cd date-demo
+
+# 2. Create package.json
+npm init -y
+
+# 3. Install a real, popular date library
+npm install date-fns</code></pre>
+</div>
+<p>Now create a file called <code>demo.mjs</code> (the <code>.mjs</code> extension tells Node to use <code>import</code>):</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">js</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-js">import { format, addDays } from "date-fns";
+
+const today = new Date();
+const nextWeek = addDays(today, 7);
+
+console.log("Today:     ", format(today, "EEE, d MMM yyyy"));
+console.log("Next week: ", format(nextWeek, "EEE, d MMM yyyy"));</code></pre>
+</div>
+<p>Run it:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">node demo.mjs</code></pre>
+</div>
+<p>You will see two nicely formatted dates printed to the terminal. Look at what just happened: you pulled in professional code written by strangers (<code>date-fns</code>), imported two specific functions from it, and ran the result with Node — no browser anywhere. That is the entire model of modern development in one small exercise. Open <code>package.json</code> and you will see <code>date-fns</code> listed under <code>dependencies</code>; that record is what lets anyone else run <code>npm install</code> and get exactly what you have.</p>
+<h2>Common mistakes</h2>
+<p><strong><code>command not found: node</code></strong> — Node is not installed, or the terminal was open before you installed it. Install from nodejs.org and open a fresh terminal window.</p>
+<p><strong><code>Cannot find module 'date-fns'</code></strong> — you skipped <code>npm install</code>, or you are in the wrong folder. Run <code>npm install</code> in the folder that has the <code>package.json</code>.</p>
+<p><strong>You committed <code>node_modules</code> to Git</strong> — it is huge and machine-specific. Add <code>node_modules</code> to <code>.gitignore</code>; the folder is disposable and rebuilt by <code>npm install</code>.</p>
+<p><strong><code>import</code> throws <code>Cannot use import statement outside a module</code></strong> — Node needs a hint that you are using modules. Name the file <code>.mjs</code>, or add <code>"type": "module"</code> to <code>package.json</code>.</p>
+<p><strong>Pasting <code>npm</code> commands into the wrong place</strong> — npm commands go in the terminal, not into a JavaScript file. If you see <code>SyntaxError</code> on the word <code>npm</code>, that is what happened.</p>
+<h2>Resources</h2>
+<ul>
+<li><strong>Written — <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Environment_setup/Command_line">MDN: Command line crash course</a></strong>. A calm, designer-friendly introduction to the terminal and to Node/npm, aimed at exactly your background. Chosen because it assumes no computer-science vocabulary and explains <em>why</em> the tools exist.</li>
+<li><strong>Video — <a href="https://www.youtube.com/watch?v=jHDhaSSKmB0">NPM Crash Course (Traversy Media)</a></strong>. A focused walk through <code>package.json</code>, installing packages, <code>node_modules</code> and scripts. Chosen because it demystifies the one file (<code>package.json</code>) and one folder (<code>node_modules</code>) that confuse every newcomer.</li>
+</ul>
+<h2>Exercise</h2>
+<p>Set up a real Node project from scratch and use an installed package, without copying the worked example verbatim.</p>
+<p>Acceptance criteria — you are done when:</p>
+<ul class="checklist">
+<li><input id="check-s06-1" type="checkbox"><label for="check-s06-1">You can, from memory, <code>cd</code> into a folder, run <code>npm init -y</code>, and explain what <code>package.json</code> is for.</label></li>
+<li><input id="check-s06-2" type="checkbox"><label for="check-s06-2">You installed a package of your choice from npm (try <code>chalk</code> for coloured terminal text, or <code>nanoid</code> for random IDs) and it appears under <code>dependencies</code> in <code>package.json</code>.</label></li>
+<li><input id="check-s06-3" type="checkbox"><label for="check-s06-3">You wrote a small script that <code>import</code>s from that package and produces output when run with <code>node</code>.</label></li>
+<li><input id="check-s06-4" type="checkbox"><label for="check-s06-4">You added a <code>.gitignore</code> containing <code>node_modules</code>, and confirmed with <code>git status</code> that the folder is not tracked.</label></li>
+<li><input id="check-s06-5" type="checkbox"><label for="check-s06-5">You added a custom script to <code>package.json</code> (e.g. <code>"start": "node demo.mjs"</code>) and ran it with <code>npm run start</code>.</label></li>
+</ul>
+<h2>By now you should be able to</h2>
+<ul class="checklist">
+<li><input id="check-s06-6" type="checkbox"><label for="check-s06-6">Navigate folders in the terminal with <code>pwd</code>, <code>ls</code> and <code>cd</code>.</label></li>
+<li><input id="check-s06-7" type="checkbox"><label for="check-s06-7">Explain what Node is and run a <code>.js</code>/<code>.mjs</code> file with it.</label></li>
+<li><input id="check-s06-8" type="checkbox"><label for="check-s06-8">Say what <code>package.json</code> and <code>node_modules</code> are, and why one is committed and the other is not.</label></li>
+<li><input id="check-s06-9" type="checkbox"><label for="check-s06-9">Install packages and run project scripts with <code>npm install</code>, <code>npm run</code> and <code>npx</code>.</label></li>
+<li><input id="check-s06-10" type="checkbox"><label for="check-s06-10">Get an unfamiliar project running with <code>npm install</code> then <code>npm run dev</code>.</label></li>
+</ul>
+<div class="my-notes">
+<h2>My notes</h2>
+<p><em>Fill these in by hand as you go.</em></p>
+<ul>
+<li><strong>Date learned:</strong></li>
+<li><strong>What clicked:</strong></li>
+<li><strong>Still unclear:</strong></li>
+</ul>
+</div>
+        </article>
+    <nav class="chapter-nav" aria-label="Chapter navigation">
+      <a class="nav-prev" href="05-git-and-github-for-teams.html"><span class="nav-direction">Previous</span>Git and GitHub for teams</a>
+      <a class="nav-next" href="07-typescript-fundamentals.html"><span class="nav-direction">Next</span>TypeScript fundamentals</a>
+    </nav>
+
+      </main>
+    </div>
+    <script src="../assets/copy.js"></script>
+    <script src="../assets/theme.js"></script>
+    <script src="../assets/nav.js"></script>
+  </body>
+</html>

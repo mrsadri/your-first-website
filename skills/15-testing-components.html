@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>(function(){try{var t=localStorage.getItem("bde-theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script>
+    <link rel="stylesheet" href="../assets/style.css">
+    <title>Skill 15: Testing components and accessibility — Becoming a Design Engineer</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Dark mode</button>
+    </header>
+    <div class="layout">
+      <details class="sidebar" open>
+        <summary class="sidebar-summary">Menu</summary>
+      <a class="site-title" href="../index.html">Becoming a Design Engineer</a>
+      <nav aria-label="Site">
+        <p class="nav-section" id="nav-site">Site</p>
+        <ol class="chapter-list" aria-labelledby="nav-site">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../curriculum.html">Curriculum</a></li>
+        </ol>
+        <p class="nav-section" id="nav-learn">Learn</p>
+        <ol class="chapter-list chapter-list-phases" aria-labelledby="nav-learn">
+          <li><a href="../phase-0.html" class="nav-phase-link">Phase 0 · The on-ramp</a></li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 1 · Front-end foundations</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-1">Why this phase</a></li>
+        <li><a href="../skills/01-modern-javascript.html"><span class="chapter-number">1.</span> Modern JavaScript (ES6+)</a></li>
+        <li><a href="../skills/02-modern-css-layout.html"><span class="chapter-number">2.</span> Modern CSS: Flexbox, Grid and responsive layout</a></li>
+        <li><a href="../skills/03-css-variables-and-tokens.html"><span class="chapter-number">3.</span> CSS custom properties and design tokens</a></li>
+        <li><a href="../skills/04-accessibility-and-wcag.html"><span class="chapter-number">4.</span> Accessibility and WCAG in practice</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 2 · Working like an engineer</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-2">Why this phase</a></li>
+        <li><a href="../skills/05-git-and-github-for-teams.html"><span class="chapter-number">5.</span> Git and GitHub for teams</a></li>
+        <li><a href="../skills/06-command-line-node-npm.html"><span class="chapter-number">6.</span> The command line, Node and npm</a></li>
+        <li><a href="../skills/07-typescript-fundamentals.html"><span class="chapter-number">7.</span> TypeScript fundamentals</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 3 · Building with React</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-3">Why this phase</a></li>
+        <li><a href="../skills/08-react-fundamentals.html"><span class="chapter-number">8.</span> Thinking in components, and React fundamentals</a></li>
+        <li><a href="../skills/09-react-state-and-hooks.html"><span class="chapter-number">9.</span> State and interactivity with hooks</a></li>
+        <li><a href="../skills/10-fetching-data-in-react.html"><span class="chapter-number">10.</span> Fetching data in React</a></li>
+        <li><a href="../skills/11-react-with-typescript.html"><span class="chapter-number">11.</span> React with TypeScript</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details" open data-current-phase>
+              <summary class="nav-phase-summary">Phase 4 · Design systems & craft</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-4">Why this phase</a></li>
+        <li><a href="../skills/12-design-tokens-figma-to-code.html"><span class="chapter-number">12.</span> Design tokens end to end: Figma Variables to code</a></li>
+        <li><a href="../skills/13-component-library-storybook.html"><span class="chapter-number">13.</span> Component libraries with Storybook</a></li>
+        <li><a href="../skills/14-motion-and-microinteractions.html"><span class="chapter-number">14.</span> Motion and micro-interactions</a></li>
+        <li><a href="../skills/15-testing-components.html" aria-current="page"><span class="chapter-number">15.</span> Testing components and accessibility</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 5 · Shipping</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-5">Why this phase</a></li>
+        <li><a href="../skills/16-nextjs-and-vercel.html"><span class="chapter-number">16.</span> Next.js and deploying on Vercel</a></li>
+        <li><a href="../skills/17-performance-web-vitals.html"><span class="chapter-number">17.</span> Performance and Core Web Vitals</a></li>
+        <li><a href="../skills/18-ai-assisted-prototyping.html"><span class="chapter-number">18.</span> AI-assisted prototyping and coding</a></li>
+              </ol>
+            </details>
+          </li>
+        </ol>
+        <p class="nav-section" id="nav-more">More</p>
+        <ol class="chapter-list" aria-labelledby="nav-more">
+        <li><a href="../journal/index.html">Journal</a></li>
+        <li><a href="../jobs.html" class="nav-link-planned">Job listings <span class="nav-badge">planned</span></a></li>
+        </ol>
+      </nav>
+      </details>
+      <main id="content">
+        <article>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../curriculum.html#phase-4">Phase 4 · Design systems & craft</a></li>
+      <li aria-current="page">Testing components and accessibility</li>
+    </ol>
+  </nav>
+<h1>Skill 15: Testing components and accessibility</h1>
+<p>Phase 4 · Design systems and production craft. Prerequisite: <a href="14-motion-and-microinteractions.html">Skill 14, Motion and micro-interactions</a>. Next: <a href="16-nextjs-and-vercel.html">Skill 16, Next.js and deploying on Vercel</a>.</p>
+<p>Testing is how you know your components still work after you change something — automatically, in seconds, instead of by clicking through the app hoping you did not break anything. It is also, done right, how you guarantee your components stay accessible. This is the skill that turns "it worked when I built it" into "it provably still works."</p>
+<h2>Why this matters for a product designer</h2>
+<p>The UXPin Design System Engineer guide lists "automated testing frameworks (Jest, Mocha)" among the hard skills and "Quality Assurance: Implement automated testing for UI components" among the responsibilities. Aggregated UX Engineer listings ask for unit testing with Jest. In design-system practice, automated accessibility checks (axe) are run in CI to gate pull requests. The evidence places testing between required and preferred depending on seniority — solidly expected for anyone maintaining shared components.</p>
+<p>For a designer, there is a specific reason to care beyond the checkbox. A design system's components are used by dozens of other people; if you change a <code>Button</code> and quietly break its disabled state, it breaks everywhere, for everyone. Tests are what let you improve shared components confidently. And because the best way to test UI is <em>the way a user experiences it</em> — find the button by its label, click it, check what appears — testing turns out to be deeply aligned with how you already think about interfaces.</p>
+<h2>The mental model: describe expected behaviour, let the machine check it</h2>
+<p>A <strong>test</strong> is a small piece of code that runs your component, does something to it, and asserts that the result is what you expected. If the assertion holds, the test passes; if a future change breaks it, the test fails and tells you exactly what and where. You write the expectation once; it is checked forever, on every change.</p>
+<p>Two tools do the work, and they pair up:</p>
+<ul>
+<li><strong>Vitest</strong> (or <strong>Jest</strong>) is the <em>test runner</em> — it finds your test files, runs them, and reports pass/fail. Vitest is the modern default for Vite projects (Skill 08); Jest is the long-standing equivalent the postings name. They are near-identical to use.</li>
+<li><strong>React Testing Library</strong> (RTL) renders your component and lets you interact with it <em>as a user would</em> — find things by their visible text or accessible role, click, type — rather than by poking at internal implementation.</li>
+</ul>
+<p>RTL's guiding principle is worth stating because it shapes everything: <strong>test what the user experiences, not how the component is built inside.</strong> You find a button by its label, not by a CSS class or internal variable. This makes tests resistant to refactoring (you can rewrite the component's internals and the test still passes if the behaviour is unchanged) and — the happy accident — it makes tests that double as accessibility checks, because finding elements "the way a user would" only works if the component is accessible in the first place.</p>
+<h2>Anatomy of a test</h2>
+<p>Setup for a Vite React project (Skill 08):</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">npm install -D vitest @testing-library/react @testing-library/jest-dom jsdom</code></pre>
+</div>
+<p>A test file sits next to the component as <code>Component.test.tsx</code>. Here is one for the typed <code>Button</code> from Skill 11:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">tsx</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-tsx">import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { expect, test, vi } from "vitest";
+import { Button } from "./Button";
+
+test("renders its label", () =&gt; {
+  render(&lt;Button label="Show forecast" onClick={() =&gt; {}} /&gt;);
+  // find the button by its accessible role and name — the way a user/screen reader does
+  expect(screen.getByRole("button", { name: "Show forecast" })).toBeInTheDocument();
+});
+
+test("calls onClick when clicked", async () =&gt; {
+  const handleClick = vi.fn();          // a fake function that records calls
+  render(&lt;Button label="Go" onClick={handleClick} /&gt;);
+
+  await userEvent.click(screen.getByRole("button", { name: "Go" }));
+
+  expect(handleClick).toHaveBeenCalledOnce();
+});
+
+test("does not call onClick when disabled", async () =&gt; {
+  const handleClick = vi.fn();
+  render(&lt;Button label="Go" onClick={handleClick} disabled /&gt;);
+
+  await userEvent.click(screen.getByRole("button", { name: "Go" }));
+
+  expect(handleClick).not.toHaveBeenCalled();
+});</code></pre>
+</div>
+<p>Read the shape, because every test follows it — often called <strong>Arrange, Act, Assert</strong>:</p>
+<ul>
+<li><strong>Arrange:</strong> <code>render(...)</code> puts the component in a test-only DOM.</li>
+<li><strong>Act:</strong> <code>userEvent.click(...)</code> does what a user would do.</li>
+<li><strong>Assert:</strong> <code>expect(...).toHaveBeenCalledOnce()</code> states what should now be true.</li>
+</ul>
+<p><code>screen.getByRole("button", { name: "Show forecast" })</code> is the heart of it: it finds the button <em>by its accessible role and name</em> — exactly how a screen reader locates it. If your button were a clickable <code>&lt;div&gt;</code> (the Skill 04 anti-pattern), this query would fail, and the test would be telling you about a real accessibility bug. <code>vi.fn()</code> is a stand-in function that records whether and how it was called, which is how you check that an event handler fired.</p>
+<p>Run them with:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">bash</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-bash">npx vitest        # watches files and re-runs on save</code></pre>
+</div>
+<h2>Automated accessibility testing</h2>
+<p>You can go further and assert that a component has <em>no</em> accessibility violations, using the same <code>axe</code> engine from Skill 04, wired into a test:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">tsx</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-tsx">import { render } from "@testing-library/react";
+import { axe } from "vitest-axe";
+import { expect, test } from "vitest";
+import { SearchBar } from "./SearchBar";
+
+test("has no accessibility violations", async () =&gt; {
+  const { container } = render(&lt;SearchBar /&gt;);
+  const results = await axe(container);
+  expect(results).toHaveNoViolations();
+});</code></pre>
+</div>
+<p>This runs an automated audit — missing labels, insufficient contrast in markup, missing roles — and fails the test if anything is wrong. Put this on your shared components and accessibility stops being a thing you remember to check and becomes a thing that cannot regress without a red test. That is what "gating PRs on accessibility metrics" means in the job descriptions, and it is a genuinely strong thing for a designer to have built.</p>
+<h2>What is worth testing (and what is not)</h2>
+<p>You cannot and should not test everything. A useful hierarchy for the components you own:</p>
+<ul>
+<li><strong>Do test</strong> behaviour that matters and could break: does the button call its handler, does the form show an error for empty input, does the toggle switch state, does the component have no accessibility violations.</li>
+<li><strong>Do not test</strong> styling details, exact pixel values, or framework internals. That is brittle and low-value; Storybook's visual tools (Skill 13) cover appearance better than assertions do.</li>
+<li><strong>Especially test</strong> the shared, reused components in your design system, because their blast radius is the whole app.</li>
+</ul>
+<h2>A worked example</h2>
+<p>A tested, accessible search input — the weather app's search, as a testable unit. <code>src/SearchBar.tsx</code>:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">tsx</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-tsx">import { useState } from "react";
+
+interface SearchBarProps {
+  onSearch: (city: string) =&gt; void;
+}
+
+export function SearchBar({ onSearch }: SearchBarProps) {
+  const [city, setCity] = useState("");
+  const [error, setError] = useState("");
+
+  function submit() {
+    if (city.trim() === "") {
+      setError("Please enter a city.");
+      return;
+    }
+    setError("");
+    onSearch(city.trim());
+  }
+
+  return (
+    &lt;div&gt;
+      &lt;label htmlFor="city"&gt;City&lt;/label&gt;
+      &lt;input id="city" value={city} onChange={(e) =&gt; setCity(e.target.value)} /&gt;
+      &lt;button onClick={submit}&gt;Search&lt;/button&gt;
+      {error &amp;&amp; &lt;p role="alert"&gt;{error}&lt;/p&gt;}
+    &lt;/div&gt;
+  );
+}</code></pre>
+</div>
+<p><code>src/SearchBar.test.tsx</code>:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">tsx</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-tsx">import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { expect, test, vi } from "vitest";
+import "@testing-library/jest-dom";
+import { SearchBar } from "./SearchBar";
+
+test("shows an error and does not search when empty", async () =&gt; {
+  const onSearch = vi.fn();
+  render(&lt;SearchBar onSearch={onSearch} /&gt;);
+
+  await userEvent.click(screen.getByRole("button", { name: "Search" }));
+
+  expect(screen.getByRole("alert")).toHaveTextContent("Please enter a city.");
+  expect(onSearch).not.toHaveBeenCalled();
+});
+
+test("searches with the typed city", async () =&gt; {
+  const onSearch = vi.fn();
+  render(&lt;SearchBar onSearch={onSearch} /&gt;);
+
+  await userEvent.type(screen.getByLabelText("City"), "Berlin");
+  await userEvent.click(screen.getByRole("button", { name: "Search" }));
+
+  expect(onSearch).toHaveBeenCalledWith("Berlin");
+});</code></pre>
+</div>
+<p>Run <code>npx vitest</code>. Two tests pass, and they encode real product behaviour: empty input shows an alert and does not search; a valid city searches with the right value. Notice <code>getByLabelText("City")</code> — it finds the input *through its label*, which only works because the component is accessible (Skill 04's real-<code>&lt;label&gt;</code> rule). The tests and the accessibility reinforce each other. Now change the component — rename a variable, restructure the JSX — and as long as the behaviour holds, the tests stay green. Break the behaviour, and they tell you instantly. That safety net is what lets you maintain shared components without fear.</p>
+<h2>Common mistakes</h2>
+<p><strong>Testing implementation details</strong> — asserting on internal state or CSS classes. It breaks on every refactor and tests nothing a user cares about. Query by role, label and text.</p>
+<p><strong>Querying by test IDs everywhere</strong> — <code>getByTestId</code> is an escape hatch, not the default. Prefer <code>getByRole</code> and <code>getByLabelText</code>; if you <em>can't</em> find an element that way, that is often an accessibility smell worth fixing.</p>
+<p><strong>Forgetting <code>await</code></strong> — user events and async updates need <code>await</code>, or the assertion runs before the UI updates and fails confusingly.</p>
+<p><strong>Testing everything</strong> — chasing 100% coverage on trivial code wastes time. Test behaviour and shared components; skip styling and glue.</p>
+<h2>Resources</h2>
+<ul>
+<li><strong>Written — <a href="https://testing-library.com/docs/react-testing-library/intro/">Testing Library: React Testing Library docs</a></strong> (with <a href="https://vitest.dev/guide/">Vitest's Getting Started</a>). The authoritative sources for the two tools. Chosen because RTL's docs teach the "test like a user" philosophy that makes tests both robust and accessibility-aligned.</li>
+<li><strong>Video — <a href="https://www.youtube.com/watch?v=8Xwq35cPwYg">React Testing for Beginners: Start Here!</a></strong>. A from-scratch introduction using React Testing Library with Vitest/Jest. Chosen because it starts at the beginning — what a test even is — and builds to the query-by-role approach this skill teaches.</li>
+</ul>
+<h2>Exercise</h2>
+<p>Write tests for two components you have built, including an accessibility assertion.</p>
+<p>Acceptance criteria — you are done when:</p>
+<ul class="checklist">
+<li><input id="check-s15-1" type="checkbox"><label for="check-s15-1">Vitest (or Jest) and React Testing Library are installed and <code>npx vitest</code> runs your tests.</label></li>
+<li><input id="check-s15-2" type="checkbox"><label for="check-s15-2">You have tests for at least two components, using <code>getByRole</code> / <code>getByLabelText</code> to find elements the way a user would — not by class or test ID.</label></li>
+<li><input id="check-s15-3" type="checkbox"><label for="check-s15-3">At least one test simulates a user interaction (<code>userEvent.click</code>/<code>type</code>) and asserts on the resulting behaviour, using <code>vi.fn()</code>/<code>jest.fn()</code> to verify a callback fired (or did not).</label></li>
+<li><input id="check-s15-4" type="checkbox"><label for="check-s15-4">At least one test asserts <strong>no accessibility violations</strong> using an axe integration.</label></li>
+<li><input id="check-s15-5" type="checkbox"><label for="check-s15-5">Deliberately break a component and confirm a test goes red and names the problem; then fix it and confirm green.</label></li>
+</ul>
+<h2>By now you should be able to</h2>
+<ul class="checklist">
+<li><input id="check-s15-6" type="checkbox"><label for="check-s15-6">Explain what a test is and the Arrange–Act–Assert shape.</label></li>
+<li><input id="check-s15-7" type="checkbox"><label for="check-s15-7">Write RTL tests that query by role and label, and simulate user events.</label></li>
+<li><input id="check-s15-8" type="checkbox"><label for="check-s15-8">Use a mock function to verify a callback prop fired.</label></li>
+<li><input id="check-s15-9" type="checkbox"><label for="check-s15-9">Add an automated accessibility assertion to a component.</label></li>
+<li><input id="check-s15-10" type="checkbox"><label for="check-s15-10">Judge what is worth testing and what is not.</label></li>
+</ul>
+<div class="my-notes">
+<h2>My notes</h2>
+<p><em>Fill these in by hand as you go.</em></p>
+<ul>
+<li><strong>Date learned:</strong></li>
+<li><strong>What clicked:</strong></li>
+<li><strong>Still unclear:</strong></li>
+</ul>
+</div>
+        </article>
+    <nav class="chapter-nav" aria-label="Chapter navigation">
+      <a class="nav-prev" href="14-motion-and-microinteractions.html"><span class="nav-direction">Previous</span>Motion and micro-interactions</a>
+      <a class="nav-next" href="16-nextjs-and-vercel.html"><span class="nav-direction">Next</span>Next.js and deploying on Vercel</a>
+    </nav>
+
+      </main>
+    </div>
+    <script src="../assets/copy.js"></script>
+    <script src="../assets/theme.js"></script>
+    <script src="../assets/nav.js"></script>
+  </body>
+</html>

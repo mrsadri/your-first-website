@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>(function(){try{var t=localStorage.getItem("bde-theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script>
+    <link rel="stylesheet" href="../assets/style.css">
+    <title>Skill 04: Accessibility and WCAG in practice — Becoming a Design Engineer</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Dark mode</button>
+    </header>
+    <div class="layout">
+      <details class="sidebar" open>
+        <summary class="sidebar-summary">Menu</summary>
+      <a class="site-title" href="../index.html">Becoming a Design Engineer</a>
+      <nav aria-label="Site">
+        <p class="nav-section" id="nav-site">Site</p>
+        <ol class="chapter-list" aria-labelledby="nav-site">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../curriculum.html">Curriculum</a></li>
+        </ol>
+        <p class="nav-section" id="nav-learn">Learn</p>
+        <ol class="chapter-list chapter-list-phases" aria-labelledby="nav-learn">
+          <li><a href="../phase-0.html" class="nav-phase-link">Phase 0 · The on-ramp</a></li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details" open data-current-phase>
+              <summary class="nav-phase-summary">Phase 1 · Front-end foundations</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-1">Why this phase</a></li>
+        <li><a href="../skills/01-modern-javascript.html"><span class="chapter-number">1.</span> Modern JavaScript (ES6+)</a></li>
+        <li><a href="../skills/02-modern-css-layout.html"><span class="chapter-number">2.</span> Modern CSS: Flexbox, Grid and responsive layout</a></li>
+        <li><a href="../skills/03-css-variables-and-tokens.html"><span class="chapter-number">3.</span> CSS custom properties and design tokens</a></li>
+        <li><a href="../skills/04-accessibility-and-wcag.html" aria-current="page"><span class="chapter-number">4.</span> Accessibility and WCAG in practice</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 2 · Working like an engineer</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-2">Why this phase</a></li>
+        <li><a href="../skills/05-git-and-github-for-teams.html"><span class="chapter-number">5.</span> Git and GitHub for teams</a></li>
+        <li><a href="../skills/06-command-line-node-npm.html"><span class="chapter-number">6.</span> The command line, Node and npm</a></li>
+        <li><a href="../skills/07-typescript-fundamentals.html"><span class="chapter-number">7.</span> TypeScript fundamentals</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 3 · Building with React</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-3">Why this phase</a></li>
+        <li><a href="../skills/08-react-fundamentals.html"><span class="chapter-number">8.</span> Thinking in components, and React fundamentals</a></li>
+        <li><a href="../skills/09-react-state-and-hooks.html"><span class="chapter-number">9.</span> State and interactivity with hooks</a></li>
+        <li><a href="../skills/10-fetching-data-in-react.html"><span class="chapter-number">10.</span> Fetching data in React</a></li>
+        <li><a href="../skills/11-react-with-typescript.html"><span class="chapter-number">11.</span> React with TypeScript</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 4 · Design systems & craft</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-4">Why this phase</a></li>
+        <li><a href="../skills/12-design-tokens-figma-to-code.html"><span class="chapter-number">12.</span> Design tokens end to end: Figma Variables to code</a></li>
+        <li><a href="../skills/13-component-library-storybook.html"><span class="chapter-number">13.</span> Component libraries with Storybook</a></li>
+        <li><a href="../skills/14-motion-and-microinteractions.html"><span class="chapter-number">14.</span> Motion and micro-interactions</a></li>
+        <li><a href="../skills/15-testing-components.html"><span class="chapter-number">15.</span> Testing components and accessibility</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 5 · Shipping</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-5">Why this phase</a></li>
+        <li><a href="../skills/16-nextjs-and-vercel.html"><span class="chapter-number">16.</span> Next.js and deploying on Vercel</a></li>
+        <li><a href="../skills/17-performance-web-vitals.html"><span class="chapter-number">17.</span> Performance and Core Web Vitals</a></li>
+        <li><a href="../skills/18-ai-assisted-prototyping.html"><span class="chapter-number">18.</span> AI-assisted prototyping and coding</a></li>
+              </ol>
+            </details>
+          </li>
+        </ol>
+        <p class="nav-section" id="nav-more">More</p>
+        <ol class="chapter-list" aria-labelledby="nav-more">
+        <li><a href="../journal/index.html">Journal</a></li>
+        <li><a href="../jobs.html" class="nav-link-planned">Job listings <span class="nav-badge">planned</span></a></li>
+        </ol>
+      </nav>
+      </details>
+      <main id="content">
+        <article>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../curriculum.html#phase-1">Phase 1 · Front-end foundations</a></li>
+      <li aria-current="page">Accessibility and WCAG in practice</li>
+    </ol>
+  </nav>
+<h1>Skill 04: Accessibility and WCAG in practice</h1>
+<p>Phase 1 · Front-end foundations, properly. Prerequisite: <a href="03-css-variables-and-tokens.html">Skill 03, CSS variables and tokens</a>. Next: <a href="05-git-and-github-for-teams.html">Skill 05, Git and GitHub for teams</a>.</p>
+<p>Accessibility is the skill where a product designer can arrive already better than most engineers, because you already think about the person using the thing. What you may not have is the vocabulary and the code, and that gap is exactly what employers are paying for. This is one of the most consistently required skills across every role reviewed.</p>
+<h2>Why this matters for a product designer</h2>
+<p>Amazon's Design Technologist posting requires "Understanding of WCAG AA standards and accessibility fluency" and "Experience building work to high accessibility standards." Stripe's design-engineer requirements cite WCAG. There are entire job titles — UX Accessibility Engineer — built around this one skill, on Indeed and across higher education. It is also, increasingly, a legal requirement: many organisations must meet WCAG 2.1 AA, and failing to is a liability.</p>
+<p>For a designer specifically, accessibility is where your instincts convert directly into hireable engineering. You already care whether a control is obvious, whether contrast is sufficient, whether an error is clear. This skill teaches you to guarantee those things in code and to measure them against a standard, so "it feels usable" becomes "it meets AA, and here is the audit."</p>
+<h2>What WCAG actually is</h2>
+<p><strong>WCAG</strong> — the Web Content Accessibility Guidelines — is the international standard for accessible web content. You do not need to memorise it. You need to know its shape.</p>
+<p>It is organised under four principles, remembered as <strong>POUR</strong>:</p>
+<ul>
+<li><strong>Perceivable</strong> — people can perceive the content. (Contrast, text alternatives for images, captions.)</li>
+<li><strong>Operable</strong> — people can operate the interface. (Everything works by keyboard, not just mouse; nothing flashes dangerously.)</li>
+<li><strong>Understandable</strong> — people can understand it. (Clear labels, predictable behaviour, helpful errors.)</li>
+<li><strong>Robust</strong> — it works with assistive technology. (Valid, semantic HTML that screen readers can interpret.)</li>
+</ul>
+<p>Each guideline has success criteria rated <strong>A</strong>, <strong>AA</strong> or <strong>AAA</strong>. <strong>AA is the real-world target</strong> — it is what "WCAG AA" in a job posting means, and what most legal requirements reference. Aim for AA.</p>
+<h2>Semantic HTML: 80% of accessibility, for free</h2>
+<p>The single highest-leverage accessibility practice is using the right HTML element for the job. This is called <strong>semantic HTML</strong>, and you already met it in Phase 0 when the tutorial insisted on a real <code>&lt;label&gt;</code> and a real <code>&lt;button&gt;</code>.</p>
+<p>A screen reader — software that reads the page aloud for a blind user — builds its understanding from the *elements*, not the appearance. A <code>&lt;button&gt;</code> is announced as a button and is focusable and clickable by keyboard automatically. A <code>&lt;div&gt;</code> styled to look like a button is announced as nothing, and a keyboard user cannot reach it. The visual result is identical; the experience for a disabled user is the difference between usable and impossible.</p>
+<p>The rules that cover most cases:</p>
+<ul>
+<li>Use <code>&lt;button&gt;</code> for actions, <code>&lt;a href&gt;</code> for navigation. Never a clickable <code>&lt;div&gt;</code>.</li>
+<li>Use headings (<code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code>) in order, to convey structure. Screen reader users navigate by heading. Do not skip levels for visual size — that is what CSS is for.</li>
+<li>Use <code>&lt;label for="..."&gt;</code> tied to every form input. (Phase 0 Chapter 2 taught this.)</li>
+<li>Use landmarks: <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code>. They let assistive tech jump between regions. This site uses <code>&lt;main id="content"&gt;</code> and a skip link for exactly this reason.</li>
+<li>Give every meaningful image an <code>alt</code> attribute describing it. Decorative images get <code>alt=""</code> so they are skipped.</li>
+</ul>
+<p>Get this right and you have done most of the work before touching anything more advanced.</p>
+<h2>Keyboard and focus</h2>
+<p>Many people cannot use a mouse — through motor disability, or because they use a screen reader, or simply preference. Everything must work by keyboard.</p>
+<p>Two things to guarantee:</p>
+<p><strong>Everything interactive is reachable and operable by keyboard.</strong> If you only ever use semantic elements (<code>&lt;button&gt;</code>, <code>&lt;a&gt;</code>, <code>&lt;input&gt;</code>), you get this automatically. The moment you fake a control with a <code>&lt;div&gt;</code>, you lose it and have to rebuild focusability and key handling by hand — which is the real reason "just use a button" is such common advice.</p>
+<p><strong>Focus is always visible.</strong> When you Tab through a page, the currently focused element must have a visible outline, so a keyboard user can see where they are. Browsers provide one by default; the cardinal sin is removing it with <code>outline: none</code> and adding nothing back. If you restyle focus, use <code>:focus-visible</code> and provide a clear ring — as the tutorial's stylesheet does:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">css</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-css">a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}</code></pre>
+</div>
+<h2>Colour and contrast</h2>
+<p>Text must have enough contrast against its background to be readable. WCAG AA requires a contrast ratio of at least <strong>4.5:1</strong> for normal text, and <strong>3:1</strong> for large text (roughly 24px, or 19px bold). This is a hard number, and it is easy to check — Figma's contrast plugins, browser DevTools, and sites like the WebAIM contrast checker all give you the ratio.</p>
+<p>The second rule: <strong>colour must never be the only signal.</strong> A form field that turns red to show an error is invisible to a colour-blind user and to a screen reader. Pair every colour signal with text or an icon: red border <em>and</em> an error message. You already design this way; now you know the rule that requires it.</p>
+<h2>ARIA, and announcing dynamic changes</h2>
+<p>Sometimes semantic HTML is not enough — usually when JavaScript changes the page after load. <strong>ARIA</strong> (Accessible Rich Internet Applications) is a set of extra attributes that describe state and changes to assistive technology. The first rule of ARIA is <em>use as little as possible</em> — a real <code>&lt;button&gt;</code> beats <code>role="button"</code> every time. But two patterns are worth knowing now.</p>
+<p><strong><code>aria-label</code></strong> gives an accessible name to a control whose visible text is not enough — an icon-only button:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">html</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-html">&lt;button aria-label="Close dialog"&gt;✕&lt;/button&gt;</code></pre>
+</div>
+<p><strong><code>aria-live</code></strong> announces content that changes dynamically. This is the exact gap Phase 0 Chapter 9 flagged: your weather app's status messages ("Loading…", "City not found") change silently, so a screen reader user never hears them. The fix:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">html</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-html">&lt;p id="status" aria-live="polite"&gt;&lt;/p&gt;</code></pre>
+</div>
+<p><code>aria-live="polite"</code> tells the screen reader "when the text inside here changes, read the new text out, at the next natural pause." Now your loading and error states are announced. This single attribute closes a real accessibility hole in the app you already built.</p>
+<h2>A worked example</h2>
+<p>An accessible search-and-status component — the pattern from your weather app, done to AA. Save as <code>a11y.html</code>.</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">html</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Accessible search&lt;/title&gt;
+    &lt;style&gt;
+      body { font-family: system-ui, sans-serif; margin: 40px; color: #1c2b33; }
+      .field { display: flex; flex-direction: column; gap: 4px; max-width: 320px; }
+      input { padding: 10px; font-size: 16px; border: 1px solid #5b7280; border-radius: 6px; }
+      button { padding: 10px 16px; font-size: 16px; border: none; border-radius: 6px;
+               background: #0b6b8f; color: #fff; cursor: pointer; }
+      button:focus-visible, input:focus-visible {
+        outline: 3px solid #0b6b8f; outline-offset: 2px;
+      }
+      /* error uses colour AND text, never colour alone */
+      .error { color: #a11b1b; }
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;main&gt;
+      &lt;h1&gt;City weather&lt;/h1&gt;
+
+      &lt;div class="field"&gt;
+        &lt;label for="city"&gt;City&lt;/label&gt;
+        &lt;input id="city" type="text" placeholder="Berlin"&gt;
+      &lt;/div&gt;
+
+      &lt;button type="button" id="go"&gt;Show forecast&lt;/button&gt;
+
+      &lt;!-- status changes are announced to screen readers --&gt;
+      &lt;p id="status" aria-live="polite" role="status"&gt;&lt;/p&gt;
+    &lt;/main&gt;
+
+    &lt;script&gt;
+      const status = document.getElementById("status");
+      const input = document.getElementById("city");
+      document.getElementById("go").addEventListener("click", () =&gt; {
+        if (input.value.trim() === "") {
+          status.textContent = "Please enter a city name.";
+          status.className = "error";
+          return;
+        }
+        status.className = "";
+        status.textContent = "Loading forecast…";   // announced politely
+      });
+    &lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</div>
+<p>What makes it accessible: a real <code>&lt;label&gt;</code> tied to the input; a real <code>&lt;button&gt;</code>; a visible focus ring via <code>:focus-visible</code>; the error conveyed as <em>text</em> (colour is only reinforcement); and <code>aria-live="polite"</code> so the status is spoken aloud when it changes. Tab through it with the mouse untouched — every control is reachable, and you can see where focus is.</p>
+<h2>Common mistakes</h2>
+<p><strong><code>outline: none</code> on focus</strong> — the most common accessibility failure on the web. Never remove the focus outline without replacing it with a visible <code>:focus-visible</code> style.</p>
+<p><strong>Clickable <code>&lt;div&gt;</code>s</strong> — not keyboard-reachable, not announced. Use <code>&lt;button&gt;</code>.</p>
+<p><strong>Icon buttons with no accessible name</strong> — a <code>✕</code> button reads as nothing. Add <code>aria-label</code>.</p>
+<p><strong>Contrast that looks fine to you</strong> — check the ratio; do not trust your eyes, especially in dark mode where thin light text often fails.</p>
+<p><strong>Placeholder used as the only label</strong> — placeholder text disappears when typing and is poorly announced. Always pair with a real <code>&lt;label&gt;</code>.</p>
+<h2>Resources</h2>
+<ul>
+<li><strong>Written — <a href="https://web.dev/learn/accessibility">web.dev: Learn Accessibility</a></strong>. A free, structured course from the Chrome team covering semantics, focus, ARIA and testing. Chosen because it is task-based and current, and it teaches the <em>why</em> behind each rule rather than a checklist to game.</li>
+<li><strong>Video — <a href="https://www.youtube.com/watch?v=e2nkq3h1P68">Learn Accessibility — Full a11y Tutorial (freeCodeCamp)</a></strong>. A complete walkthrough that has you write accessible HTML by fixing real problems. Chosen because it is hands-on and covers keyboard, ARIA and screen-reader behaviour end to end.</li>
+</ul>
+<h2>Exercise</h2>
+<p>Audit and fix your Phase 0 weather app (or any page you have built) for WCAG AA.</p>
+<p>Acceptance criteria — you are done when:</p>
+<ul class="checklist">
+<li><input id="check-s04-1" type="checkbox"><label for="check-s04-1">Every interactive element is a semantic element (<code>&lt;button&gt;</code>, <code>&lt;a&gt;</code>, <code>&lt;input&gt;</code>) and is reachable and operable using only the Tab and Enter keys — verify with the mouse untouched.</label></li>
+<li><input id="check-s04-2" type="checkbox"><label for="check-s04-2">A visible focus indicator is present on every focusable element (never <code>outline: none</code> with no replacement).</label></li>
+<li><input id="check-s04-3" type="checkbox"><label for="check-s04-3">Every form input has an associated <code>&lt;label&gt;</code>; every icon-only control has an <code>aria-label</code>.</label></li>
+<li><input id="check-s04-4" type="checkbox"><label for="check-s04-4">The status/error area uses <code>aria-live</code> so its changes are announced, and errors are conveyed with text, not colour alone.</label></li>
+<li><input id="check-s04-5" type="checkbox"><label for="check-s04-5">All text meets 4.5:1 contrast (3:1 for large text) in both light and dark themes — checked with a contrast tool, not by eye.</label></li>
+<li><input id="check-s04-6" type="checkbox"><label for="check-s04-6">Running the browser's built-in accessibility audit (Lighthouse or the axe DevTools extension) reports no critical violations.</label></li>
+</ul>
+<h2>By now you should be able to</h2>
+<ul class="checklist">
+<li><input id="check-s04-7" type="checkbox"><label for="check-s04-7">State the four POUR principles and say that AA is the target.</label></li>
+<li><input id="check-s04-8" type="checkbox"><label for="check-s04-8">Explain why semantic HTML is the foundation of accessibility.</label></li>
+<li><input id="check-s04-9" type="checkbox"><label for="check-s04-9">Guarantee keyboard operability and visible focus.</label></li>
+<li><input id="check-s04-10" type="checkbox"><label for="check-s04-10">Check colour contrast against the AA numbers.</label></li>
+<li><input id="check-s04-11" type="checkbox"><label for="check-s04-11">Use <code>aria-label</code> and <code>aria-live</code> correctly, and know to use ARIA sparingly.</label></li>
+</ul>
+<div class="my-notes">
+<h2>My notes</h2>
+<p><em>Fill these in by hand as you go.</em></p>
+<ul>
+<li><strong>Date learned:</strong></li>
+<li><strong>What clicked:</strong></li>
+<li><strong>Still unclear:</strong></li>
+</ul>
+</div>
+        </article>
+    <nav class="chapter-nav" aria-label="Chapter navigation">
+      <a class="nav-prev" href="03-css-variables-and-tokens.html"><span class="nav-direction">Previous</span>CSS custom properties and design tokens</a>
+      <a class="nav-next" href="05-git-and-github-for-teams.html"><span class="nav-direction">Next</span>Git and GitHub for teams</a>
+    </nav>
+
+      </main>
+    </div>
+    <script src="../assets/copy.js"></script>
+    <script src="../assets/theme.js"></script>
+    <script src="../assets/nav.js"></script>
+  </body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>(function(){try{var t=localStorage.getItem("bde-theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script>
+    <link rel="stylesheet" href="../assets/style.css">
+    <title>Skill 09: State and interactivity with hooks — Becoming a Design Engineer</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Dark mode</button>
+    </header>
+    <div class="layout">
+      <details class="sidebar" open>
+        <summary class="sidebar-summary">Menu</summary>
+      <a class="site-title" href="../index.html">Becoming a Design Engineer</a>
+      <nav aria-label="Site">
+        <p class="nav-section" id="nav-site">Site</p>
+        <ol class="chapter-list" aria-labelledby="nav-site">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../curriculum.html">Curriculum</a></li>
+        </ol>
+        <p class="nav-section" id="nav-learn">Learn</p>
+        <ol class="chapter-list chapter-list-phases" aria-labelledby="nav-learn">
+          <li><a href="../phase-0.html" class="nav-phase-link">Phase 0 · The on-ramp</a></li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 1 · Front-end foundations</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-1">Why this phase</a></li>
+        <li><a href="../skills/01-modern-javascript.html"><span class="chapter-number">1.</span> Modern JavaScript (ES6+)</a></li>
+        <li><a href="../skills/02-modern-css-layout.html"><span class="chapter-number">2.</span> Modern CSS: Flexbox, Grid and responsive layout</a></li>
+        <li><a href="../skills/03-css-variables-and-tokens.html"><span class="chapter-number">3.</span> CSS custom properties and design tokens</a></li>
+        <li><a href="../skills/04-accessibility-and-wcag.html"><span class="chapter-number">4.</span> Accessibility and WCAG in practice</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 2 · Working like an engineer</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-2">Why this phase</a></li>
+        <li><a href="../skills/05-git-and-github-for-teams.html"><span class="chapter-number">5.</span> Git and GitHub for teams</a></li>
+        <li><a href="../skills/06-command-line-node-npm.html"><span class="chapter-number">6.</span> The command line, Node and npm</a></li>
+        <li><a href="../skills/07-typescript-fundamentals.html"><span class="chapter-number">7.</span> TypeScript fundamentals</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details" open data-current-phase>
+              <summary class="nav-phase-summary">Phase 3 · Building with React</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-3">Why this phase</a></li>
+        <li><a href="../skills/08-react-fundamentals.html"><span class="chapter-number">8.</span> Thinking in components, and React fundamentals</a></li>
+        <li><a href="../skills/09-react-state-and-hooks.html" aria-current="page"><span class="chapter-number">9.</span> State and interactivity with hooks</a></li>
+        <li><a href="../skills/10-fetching-data-in-react.html"><span class="chapter-number">10.</span> Fetching data in React</a></li>
+        <li><a href="../skills/11-react-with-typescript.html"><span class="chapter-number">11.</span> React with TypeScript</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 4 · Design systems & craft</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-4">Why this phase</a></li>
+        <li><a href="../skills/12-design-tokens-figma-to-code.html"><span class="chapter-number">12.</span> Design tokens end to end: Figma Variables to code</a></li>
+        <li><a href="../skills/13-component-library-storybook.html"><span class="chapter-number">13.</span> Component libraries with Storybook</a></li>
+        <li><a href="../skills/14-motion-and-microinteractions.html"><span class="chapter-number">14.</span> Motion and micro-interactions</a></li>
+        <li><a href="../skills/15-testing-components.html"><span class="chapter-number">15.</span> Testing components and accessibility</a></li>
+              </ol>
+            </details>
+          </li>
+          <li class="nav-phase-group">
+            <details class="nav-phase-details">
+              <summary class="nav-phase-summary">Phase 5 · Shipping</summary>
+              <ol class="chapter-list chapter-list-nested">
+        <li><a href="../curriculum.html#phase-5">Why this phase</a></li>
+        <li><a href="../skills/16-nextjs-and-vercel.html"><span class="chapter-number">16.</span> Next.js and deploying on Vercel</a></li>
+        <li><a href="../skills/17-performance-web-vitals.html"><span class="chapter-number">17.</span> Performance and Core Web Vitals</a></li>
+        <li><a href="../skills/18-ai-assisted-prototyping.html"><span class="chapter-number">18.</span> AI-assisted prototyping and coding</a></li>
+              </ol>
+            </details>
+          </li>
+        </ol>
+        <p class="nav-section" id="nav-more">More</p>
+        <ol class="chapter-list" aria-labelledby="nav-more">
+        <li><a href="../journal/index.html">Journal</a></li>
+        <li><a href="../jobs.html" class="nav-link-planned">Job listings <span class="nav-badge">planned</span></a></li>
+        </ol>
+      </nav>
+      </details>
+      <main id="content">
+        <article>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../curriculum.html#phase-3">Phase 3 · Building with React</a></li>
+      <li aria-current="page">State and interactivity with hooks</li>
+    </ol>
+  </nav>
+<h1>Skill 09: State and interactivity with hooks</h1>
+<p>Phase 3 · Building interfaces with React. Prerequisite: <a href="08-react-fundamentals.html">Skill 08, React fundamentals</a>. Next: <a href="10-fetching-data-in-react.html">Skill 10, Fetching data in React</a>.</p>
+<p>The components in Skill 08 were static: they drew data and stopped. This skill makes them come alive — remember things, respond to clicks and typing, and redraw themselves when something changes. The mechanism is <strong>state</strong>, accessed through <strong>hooks</strong>, and it is where React's real model clicks into place.</p>
+<h2>Why this matters for a product designer</h2>
+<p>The daily.dev hiring guide says a Design Engineer needs "technical depth to architect component APIs and manage state." Cursor's role is built on making interactive product UI quickly. "Manage state" is the phrase that recurs, and it is precisely what this skill is. A component that cannot hold state is a picture; a component that can is a product.</p>
+<p>For a designer, state is a concept you already own under a different name. Every prototype you have made in Figma has states — default, hover, loading, error, selected. You draw the states and the transitions between them. React state is the same idea, made real: the component holds which state it is in, and re-renders itself when that changes. This skill is where "I designed the interaction" becomes "I built the interaction."</p>
+<h2>What "state" means, precisely</h2>
+<p><strong>State</strong> is data a component remembers between renders, and that — when it changes — causes the component to redraw. The count in a counter, the text in a search box, whether a menu is open, which forecast is loaded: all state.</p>
+<p>The crucial mental shift from Phase 0: in vanilla JavaScript you <em>reached into the page and changed it</em> — <code>results.innerHTML = html</code>, <code>status.textContent = "Loading"</code>. You commanded the DOM directly. React works the opposite way. You do not touch the page. You change the *state*, and React works out what the page should look like for that state and updates it for you. You describe the destination; React drives.</p>
+<p>This is why React is called *declarative*. You declare "for this state, the UI looks like this," and React keeps the screen in sync. It is exactly how you think as a designer — you define what each state looks like, not the step-by-step DOM surgery to get there.</p>
+<h2><code>useState</code>: the first hook</h2>
+<p>A <strong>hook</strong> is a special function React provides, always named starting with <code>use</code>, that lets a component tap into React features. The first and most important is <code>useState</code>.</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">tsx</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-tsx">import { useState } from "react";
+
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    &lt;button onClick={() =&gt; setCount(count + 1)}&gt;
+      Clicked {count} times
+    &lt;/button&gt;
+  );
+}</code></pre>
+</div>
+<p>Read <code>useState</code> carefully, because this one line is the heart of React.</p>
+<ul>
+<li><code>useState(0)</code> declares a piece of state with an initial value of <code>0</code>.</li>
+<li>It returns an array of exactly two things, which you destructure (Skill 01): the <strong>current value</strong> (<code>count</code>) and a <strong>function to change it</strong> (<code>setCount</code>). The naming convention is always <code>[thing, setThing]</code>.</li>
+<li>You never assign to <code>count</code> directly. You call <code>setCount(newValue)</code>. Calling the setter does two things: it updates the value, and it tells React to re-render the component. On the new render, <code>count</code> holds the new value, and the button text updates.</li>
+</ul>
+<p>That last point is the whole trick. <code>count = count + 1</code> would change a variable and nothing would happen on screen — React would not know. <code>setCount(count + 1)</code> changes the state <em>and</em> triggers the redraw. State is the only thing you are allowed to change; everything visible follows from it.</p>
+<h2>Handling events</h2>
+<p>You wire up interaction with event props on JSX elements — <code>onClick</code>, <code>onChange</code>, <code>onSubmit</code>. They take a function to run when the event happens. You met <code>addEventListener</code> in Phase 0; this is the same idea, attached declaratively in the markup.</p>
+<p>A controlled text input — the pattern behind your weather app's search box — ties the input's value *to state*:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">tsx</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-tsx">function SearchBar() {
+  const [city, setCity] = useState("");
+
+  return (
+    &lt;div&gt;
+      &lt;input
+        value={city}
+        onChange={(e) =&gt; setCity(e.target.value)}
+        placeholder="Berlin"
+      /&gt;
+      &lt;p&gt;You typed: {city}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+</div>
+<p>This is a <strong>controlled input</strong>: the input's <code>value</code> comes <em>from</em> state, and every keystroke fires <code>onChange</code>, which updates state, which re-renders with the new value. The state is the single source of truth for what is in the box. It feels circular at first, and then it feels inevitable — because now the rest of your component can read <code>city</code> and trust it is exactly what is on screen.</p>
+<h2>The rules of hooks</h2>
+<p>Two rules, and breaking them causes confusing bugs, so learn them now:</p>
+<ol>
+<li><strong>Only call hooks at the top level of a component</strong> — never inside an <code>if</code>, a loop, or a nested function. React tracks hooks by call order, so it must be the same every render.</li>
+<li><strong>Only call hooks inside React components</strong> (or inside other hooks). Not in plain functions.</li>
+</ol>
+<p>Your editor's React linter enforces both and will warn you. Follow the warnings.</p>
+<h2><code>useEffect</code>: reaching outside React</h2>
+<p>Sometimes a component needs to do something beyond rendering: set the page title, start a timer, or — the big one, next skill — fetch data. These are called <strong>side effects</strong>, and the hook for them is <code>useEffect</code>. You are meeting it here so the concept is not new when you fetch data in Skill 10.</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">tsx</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-tsx">import { useState, useEffect } from "react";
+
+function Title() {
+  const [count, setCount] = useState(0);
+
+  useEffect(() =&gt; {
+    document.title = `Clicked ${count} times`;
+  }, [count]);   // &lt;- the dependency array
+
+  return &lt;button onClick={() =&gt; setCount(count + 1)}&gt;Click&lt;/button&gt;;
+}</code></pre>
+</div>
+<p><code>useEffect</code> takes a function to run, and a <strong>dependency array</strong> (<code>[count]</code>). The function runs after render, and re-runs only when something in the array changes. <code>[count]</code> means "run this whenever <code>count</code> changes." An empty array <code>[]</code> means "run once, after the first render" — which is exactly what you want for fetching initial data. Understanding the dependency array is understanding <code>useEffect</code>; that is the piece to slow down on.</p>
+<h2>A worked example</h2>
+<p>A small unit-toggle forecast panel using state, events and a derived value. Drop it into <code>src/App.tsx</code> in a Vite React-TS app.</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-lang">tsx</span>
+    <button type="button" class="copy-button" aria-label="Copy code to clipboard"><span class="copy-button-label">Copy</span></button>
+  </div>
+  <pre><code class="language-tsx">import { useState } from "react";
+
+interface Day { date: string; celsius: number; }
+
+const week: Day[] = [
+  { date: "Mon", celsius: 25 },
+  { date: "Tue", celsius: 26 },
+  { date: "Wed", celsius: 19 },
+  { date: "Thu", celsius: 31 },
+  { date: "Fri", celsius: 22 },
+];
+
+type Unit = "C" | "F";
+
+export default function App() {
+  const [unit, setUnit] = useState&lt;Unit&gt;("C");   // state: which unit
+
+  // a value derived from state — not stored, computed each render
+  const toDisplay = (c: number) =&gt;
+    unit === "C" ? `${c}°C` : `${Math.round(c * 9 / 5 + 32)}°F`;
+
+  return (
+    &lt;main style={{ fontFamily: "system-ui", maxWidth: 480, margin: "40px auto" }}&gt;
+      &lt;h1&gt;Seven Day Weather&lt;/h1&gt;
+
+      &lt;button onClick={() =&gt; setUnit(unit === "C" ? "F" : "C")}&gt;
+        Show in {unit === "C" ? "Fahrenheit" : "Celsius"}
+      &lt;/button&gt;
+
+      &lt;ul&gt;
+        {week.map((d) =&gt; (
+          &lt;li key={d.date}&gt;{d.date}: {toDisplay(d.celsius)}&lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+    &lt;/main&gt;
+  );
+}</code></pre>
+</div>
+<p>Press the button. Every temperature flips between Celsius and Fahrenheit. Look at *why*: you never touched a single <code>&lt;li&gt;</code>. You changed one piece of state — <code>unit</code> — and React re-rendered the whole list, recomputing each temperature through <code>toDisplay</code>. That is the entire model: change state, and the UI that depends on it redraws itself. Notice also <code>useState&lt;Unit&gt;("C")</code> — the TypeScript from Skill 07, telling React this state is one of exactly two allowed values. This is the Phase 0 "add a unit switch" challenge from Chapter 9, now trivial, because state does the work that <code>innerHTML</code> juggling used to.</p>
+<h2>Common mistakes</h2>
+<p><strong>Nothing updates when you change a variable</strong> — you assigned to a plain variable instead of calling a state setter. Only <code>setState</code> triggers a re-render.</p>
+<p><strong>"Too many re-renders"</strong> — you called a setter directly in the render body (<code>setCount(count + 1)</code> not inside a handler), creating a loop. Setters belong in event handlers or effects, never in the render itself.</p>
+<p><strong>The input will not let you type</strong> — you set <code>value={city}</code> but forgot <code>onChange</code>, so state never updates and the box is frozen at its initial value. A controlled input needs both.</p>
+<p><strong><code>useEffect</code> runs endlessly</strong> — you left out the dependency array, so it runs after every render, and if it sets state it loops. Add the array, with the right dependencies.</p>
+<p><strong>Called a hook inside an <code>if</code></strong> — breaks the rules of hooks. Move it to the top level and put the condition inside.</p>
+<h2>Resources</h2>
+<ul>
+<li><strong>Written — <a href="https://react.dev/learn/adding-interactivity">react.dev: Adding Interactivity</a></strong>. The official guide to state, events and rendering, with live editable examples. Chosen because it explains the "change state, not the DOM" mental model directly, which is the one thing that must click.</li>
+<li><strong>Video — <a href="https://www.youtube.com/watch?v=qRkSWHbGkEU">Basic React Hooks Crash Course (Web Dev Simplified)</a></strong>. A tight tour of <code>useState</code> and <code>useEffect</code> from a teacher known for clear explanations. Chosen because it focuses on exactly the two hooks you need now, without drowning you in the dozen you do not yet.</li>
+</ul>
+<h2>Exercise</h2>
+<p>Build a small interactive component that manages its own state.</p>
+<p>Acceptance criteria — you are done when:</p>
+<ul class="checklist">
+<li><input id="check-s09-1" type="checkbox"><label for="check-s09-1">You have a component using <code>useState</code> where clicking or typing visibly updates the UI.</label></li>
+<li><input id="check-s09-2" type="checkbox"><label for="check-s09-2">You have at least one <strong>controlled input</strong> (its <code>value</code> from state, updated via <code>onChange</code>).</label></li>
+<li><input id="check-s09-3" type="checkbox"><label for="check-s09-3">You render something that is <strong>derived</strong> from state (computed during render, like the Celsius/Fahrenheit conversion) rather than stored as separate state.</label></li>
+<li><input id="check-s09-4" type="checkbox"><label for="check-s09-4">You use <code>useEffect</code> with a dependency array to do one side effect (e.g. update <code>document.title</code> when state changes) and can explain when it runs.</label></li>
+<li><input id="check-s09-5" type="checkbox"><label for="check-s09-5">Your state has a TypeScript type, and there are no rules-of-hooks warnings in the console.</label></li>
+</ul>
+<h2>By now you should be able to</h2>
+<ul class="checklist">
+<li><input id="check-s09-6" type="checkbox"><label for="check-s09-6">Explain the difference between changing the DOM directly and changing state.</label></li>
+<li><input id="check-s09-7" type="checkbox"><label for="check-s09-7">Use <code>useState</code> and describe what its two returned values are.</label></li>
+<li><input id="check-s09-8" type="checkbox"><label for="check-s09-8">Wire up <code>onClick</code> and a controlled <code>onChange</code> input.</label></li>
+<li><input id="check-s09-9" type="checkbox"><label for="check-s09-9">Explain what <code>useEffect</code> and its dependency array do.</label></li>
+<li><input id="check-s09-10" type="checkbox"><label for="check-s09-10">State the two rules of hooks.</label></li>
+</ul>
+<div class="my-notes">
+<h2>My notes</h2>
+<p><em>Fill these in by hand as you go.</em></p>
+<ul>
+<li><strong>Date learned:</strong></li>
+<li><strong>What clicked:</strong></li>
+<li><strong>Still unclear:</strong></li>
+</ul>
+</div>
+        </article>
+    <nav class="chapter-nav" aria-label="Chapter navigation">
+      <a class="nav-prev" href="08-react-fundamentals.html"><span class="nav-direction">Previous</span>Thinking in components, and React fundamentals</a>
+      <a class="nav-next" href="10-fetching-data-in-react.html"><span class="nav-direction">Next</span>Fetching data in React</a>
+    </nav>
+
+      </main>
+    </div>
+    <script src="../assets/copy.js"></script>
+    <script src="../assets/theme.js"></script>
+    <script src="../assets/nav.js"></script>
+  </body>
+</html>
